@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit User - AgriTech Admin</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" th:href="@{admin.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header">
+        <div class="admin-sidebar-logo">
+          <h1>AgriTech</h1>
+        </div>
+        <button class="admin-sidebar-toggle" id="sidebarToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <nav class="admin-sidebar-menu">
+        <ul>
+          <li>
+            <a th:href="@{adminDashboard}">
+              <i class="fas fa-tachometer-alt"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{users}" class="active">
+              <i class="fas fa-users"></i>
+              <span>User Management</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{content}">
+              <i class="fas fa-file-alt"></i>
+              <span>Content Management</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{adminGuides}">
+              <i class="fas fa-book"></i>
+              <span>Farming Guides</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{forums}">
+              <i class="fas fa-comments"></i>
+              <span>Forums</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{marketData}">
+              <i class="fas fa-chart-line"></i>
+              <span>Market Data</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{adminMachinery}">
+              <i class="fas fa-tractor"></i>
+              <span>Machinery Listings</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="admin-sidebar-divider"></div>
+
+        <ul>
+          <li>
+            <a href="analytics.html">
+              <i class="fas fa-chart-bar"></i>
+              <span>Analytics</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{settings}">
+              <i class="fas fa-cog"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="admin-content">
+      <!-- Header -->
+      <header class="admin-header">
+        <div class="admin-header-title">
+          <h1>Edit User</h1>
+          <div class="admin-header-breadcrumb">
+            <a href="dashboard.html">Home</a>
+            <span>/</span>
+            <a href="users.html">User Management</a>
+            <span>/</span>
+            <span>Edit User</span>
+          </div>
+        </div>
+        
+        <div class="admin-header-actions">
+          <div class="admin-user-menu" id="userMenu">
+            <button class="admin-user-button" id="userMenuButton">
+              <div class="admin-user-avatar">
+                <span>JD</span>
+              </div>
+              <div class="admin-user-info">
+                <div class="admin-user-name">John Doe</div>
+                <div class="admin-user-role">Administrator</div>
+              </div>
+            </button>
+            
+            <div class="admin-user-dropdown" id="userDropdown">
+              <ul>
+                <li>
+                  <a href="profile.html">
+                    <i class="fas fa-user"></i>
+                    Profile
+                  </a>
+                </li>
+                <li>
+                  <a href="settings.html">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                  </a>
+                </li>
+                <div class="admin-user-dropdown-divider"></div>
+                <li>
+                  <a href="login.html">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Edit User Form -->
+      <div class="admin-form-container">
+        <div class="admin-form-header">
+          <h2 class="admin-form-title">Edit User Information</h2>
+          <p class="admin-form-description">Update user details and permissions</p>
+        </div>
+        
+        <form class="admin-form" id="editUserForm">
+          <div class="admin-form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" value="Sarah" required>
+          </div>
+          
+          <div class="admin-form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" value="Johnson" required>
+          </div>
+          
+          <div class="admin-form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="sarah.johnson@example.com" required>
+          </div>
+          
+          <div class="admin-form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" value="(555) 123-4567">
+          </div>
+          
+          <div class="admin-form-group">
+            <label for="role">Role</label>
+            <select id="role" name="role" required>
+              <option value="administrator" selected>Administrator</option>
+              <option value="editor">Editor</option>
+              <option value="contributor">Contributor</option>
+              <option value="subscriber">Subscriber</option>
+            </select>
+          </div>
+          
+          <div class="admin-form-group">
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+              <option value="active" selected>Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+          
+          <div class="admin-form-group">
+            <label for="newPassword">New Password</label>
+            <input type="password" id="newPassword" name="newPassword">
+            <div class="hint">Leave blank to keep current password</div>
+          </div>
+          
+          <div class="admin-form-group">
+            <label for="confirmPassword">Confirm New Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword">
+          </div>
+          
+          <div class="admin-form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes">Main administrator responsible for content approval and user management.</textarea>
+          </div>
+          
+          <div class="admin-form-actions">
+            <a href="users.html" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script th:src="@{admin.js}"></script>
+</body>
+</html>

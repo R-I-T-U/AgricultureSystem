@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Data Management - AgriTech Admin</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" th:href="@{admin.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header">
+        <div class="admin-sidebar-logo">
+          <h1>AgriTech</h1>
+        </div>
+        <button class="admin-sidebar-toggle" id="sidebarToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <nav class="admin-sidebar-menu">
+        <ul>
+          <li>
+            <a th:href="@{adminDashboard}">
+              <i class="fas fa-tachometer-alt"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{users}">
+              <i class="fas fa-users"></i>
+              <span>User Management</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{content}">
+              <i class="fas fa-file-alt"></i>
+              <span>Content Management</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{adminGuides}">
+              <i class="fas fa-book"></i>
+              <span>Farming Guides</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{forums}">
+              <i class="fas fa-comments"></i>
+              <span>Forums</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{marketData}" class="active">
+              <i class="fas fa-chart-line"></i>
+              <span>Market Data</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{adminMachinery}">
+              <i class="fas fa-tractor"></i>
+              <span>Machinery Listings</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="admin-sidebar-divider"></div>
+
+        <ul>
+          <li>
+            <a href="analytics.html">
+              <i class="fas fa-chart-bar"></i>
+              <span>Analytics</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{settings}">
+              <i class="fas fa-cog"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+      <!-- Header -->
+      <header class="admin-header">
+        <div class="admin-header-title">
+          <h1>Market Data Management</h1>
+          <div class="admin-header-breadcrumb">
+            <a href="dashboard.html">Home</a>
+            <span>/</span>
+            <span>Market Data</span>
+          </div>
+        </div>
+        
+        <div class="admin-header-actions">
+          <div class="admin-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search commodities...">
+          </div>
+          
+          <div class="admin-user-menu" id="userMenu">
+            <button class="admin-user-button" id="userMenuButton">
+              <div class="admin-user-avatar">
+                <span>JD</span>
+              </div>
+              <div class="admin-user-info">
+                <div class="admin-user-name">John Doe</div>
+                <div class="admin-user-role">Administrator</div>
+              </div>
+            </button>
+            
+            <div class="admin-user-dropdown" id="userDropdown">
+              <ul>
+                <li>
+                  <a href="profile.html">
+                    <i class="fas fa-user"></i>
+                    Profile
+                  </a>
+                </li>
+                <li>
+                  <a href="settings.html">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                  </a>
+                </li>
+                <div class="admin-user-dropdown-divider"></div>
+                <li>
+                  <a href="login.html">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Market Data Dashboard -->
+      <div class="admin-dashboard-grid">
+        <!-- Price Trends Chart -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">Price Trends</h3>
+            <div class="admin-card-actions">
+              <select class="admin-select" id="trendTimeframe">
+                <option value="week">Last Week</option>
+                <option value="month" selected>Last Month</option>
+                <option value="quarter">Last Quarter</option>
+                <option value="year">Last Year</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="admin-chart-container" id="priceTrendsChart">
+            <!-- Chart will be rendered here by JavaScript -->
+          </div>
+        </div>
+        
+        <!-- Market Insights -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">Market Insights</h3>
+            <div class="admin-card-actions">
+              <button class="btn btn-primary" id="addInsightBtn">
+                <i class="fas fa-plus"></i> Add Insight
+              </button>
+            </div>
+          </div>
+          
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Date</th>
+                  <th>Author</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Corn Price Forecast Q3 2025</td>
+                  <td>June 18, 2025</td>
+                  <td>Robert Wilson</td>
+                  <td><span class="admin-status active">Published</span></td>
+                  <td>
+                    <div class="admin-table-actions">
+                      <button class="admin-table-action edit">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="admin-table-action">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button class="admin-table-action delete">
+                        <i class="fas fa-trash-alt"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Impact of Recent Weather on Wheat Prices</td>
+                  <td>June 15, 2025</td>
+                  <td>Sarah Johnson</td>
+                  <td><span class="admin-status active">Published</span></td>
+                  <td>
+                    <div class="admin-table-actions">
+                      <button class="admin-table-action edit">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="admin-table-action">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button class="admin-table-action delete">
+                        <i class="fas fa-trash-alt"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Dairy Market Trends for Summer 2025</td>
+                  <td>June 12, 2025</td>
+                  <td>Emily Davis</td>
+                  <td><span class="admin-status pending">Draft</span></td>
+                  <td>
+                    <div class="admin-table-actions">
+                      <button class="admin-table-action edit">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="admin-table-action">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button class="admin-table-action delete">
+                        <i class="fas fa-trash-alt"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Commodity Prices Section -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 class="admin-card-title">Commodity Prices</h3>
+          <div class="admin-card-actions">
+            <button class="btn btn-primary" id="updatePricesBtn">
+              <i class="fas fa-sync-alt"></i> Update Prices
+            </button>
+            <button class="btn btn-secondary" id="importPricesBtn">
+              <i class="fas fa-file-import"></i> Import Data
+            </button>
+          </div>
+        </div>
+        
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Commodity</th>
+                <th>Category</th>
+                <th>Current Price</th>
+                <th>Previous Price</th>
+                <th>Change</th>
+                <th>Last Updated</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Corn</td>
+                <td>Grains</td>
+                <td>$5.78/bushel</td>
+                <td>$5.65/bushel</td>
+                <td><span class="admin-stat-change positive">+2.3%</span></td>
+                <td>June 18, 2025</td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-chart-line"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Soybeans</td>
+                <td>Grains</td>
+                <td>$13.45/bushel</td>
+                <td>$13.62/bushel</td>
+                <td><span class="admin-stat-change negative">-1.2%</span></td>
+                <td>June 18, 2025</td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-chart-line"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Wheat</td>
+                <td>Grains</td>
+                <td>$6.92/bushel</td>
+                <td>$6.85/bushel</td>
+                <td><span class="admin-stat-change positive">+1.0%</span></td>
+                <td>June 18, 2025</td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-chart-line"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Cattle (Live)</td>
+                <td>Livestock</td>
+                <td>$1.85/lb</td>
+                <td>$1.82/lb</td>
+                <td><span class="admin-stat-change positive">+1.6%</span></td>
+                <td>June 18, 2025</td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-chart-line"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Hogs (Lean)</td>
+                <td>Livestock</td>
+                <td>$0.92/lb</td>
+                <td>$0.95/lb</td>
+                <td><span class="admin-stat-change negative">-3.2%</span></td>
+                <td>June 18, 2025</td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-chart-line"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Milk (Class III)</td>
+                <td>Dairy</td>
+                <td>$18.75/cwt</td>
+                <td>$18.42/cwt</td>
+                <td><span class="admin-stat-change positive">+1.8%</span></td>
+                <td>June 18, 2025</td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-chart-line"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Cotton</td>
+                <td>Fibers</td>
+                <td>$0.85/lb</td>
+                <td>$0.83/lb</td>
+                <td><span class="admin-stat-change positive">+2.4%</span></td>
+                <td>June 18, 2025</td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-chart-line"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="admin-pagination">
+          <div class="admin-pagination-info">
+            Showing 1 to 7 of 28 entries
+          </div>
+          <div class="admin-pagination-buttons">
+            <button class="admin-pagination-button" disabled>
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="admin-pagination-button active">1</button>
+            <button class="admin-pagination-button">2</button>
+            <button class="admin-pagination-button">3</button>
+            <button class="admin-pagination-button">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Market Reports Section -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 class="admin-card-title">Market Reports</h3>
+          <div class="admin-card-actions">
+            <button class="btn btn-primary" id="addReportBtn">
+              <i class="fas fa-plus"></i> Add Report
+            </button>
+          </div>
+        </div>
+        
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Report Title</th>
+                <th>Type</th>
+                <th>Published Date</th>
+                <th>Source</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>USDA Crop Production Report - June 2025</td>
+                <td>Monthly Report</td>
+                <td>June 15, 2025</td>
+                <td>USDA</td>
+                <td><span class="admin-status active">Published</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>World Agricultural Supply and Demand Estimates</td>
+                <td>Monthly Report</td>
+                <td>June 10, 2025</td>
+                <td>USDA</td>
+                <td><span class="admin-status active">Published</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Livestock, Dairy, and Poultry Outlook</td>
+                <td>Monthly Report</td>
+                <td>June 5, 2025</td>
+                <td>USDA ERS</td>
+                <td><span class="admin-status active">Published</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Grain Market Outlook - Q3 2025</td>
+                <td>Quarterly Report</td>
+                <td>June 1, 2025</td>
+                <td>AgriTech Analysis</td>
+                <td><span class="admin-status active">Published</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Global Agricultural Trade Report</td>
+                <td>Monthly Report</td>
+                <td>May 28, 2025</td>
+                <td>FAO</td>
+                <td><span class="admin-status active">Published</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="admin-pagination">
+          <div class="admin-pagination-info">
+            Showing 1 to 5 of 32 entries
+          </div>
+          <div class="admin-pagination-buttons">
+            <button class="admin-pagination-button" disabled>
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="admin-pagination-button active">1</button>
+            <button class="admin-pagination-button">2</button>
+            <button class="admin-pagination-button">3</button>
+            <button class="admin-pagination-button">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Data Sources Section -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 class="admin-card-title">Data Sources</h3>
+          <div class="admin-card-actions">
+            <button class="btn btn-primary" id="addSourceBtn">
+              <i class="fas fa-plus"></i> Add Source
+            </button>
+          </div>
+        </div>
+        
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Source Name</th>
+                <th>Type</th>
+                <th>Update Frequency</th>
+                <th>Last Sync</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>USDA Market News</td>
+                <td>API</td>
+                <td>Daily</td>
+                <td>June 18, 2025 08:15 AM</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-cog"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>CME Group</td>
+                <td>API</td>
+                <td>Hourly</td>
+                <td>June 18, 2025 09:00 AM</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-cog"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>FAO Price Database</td>
+                <td>API</td>
+                <td>Weekly</td>
+                <td>June 15, 2025 10:30 AM</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-cog"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Local Market Survey</td>
+                <td>Manual Entry</td>
+                <td>Weekly</td>
+                <td>June 14, 2025 02:45 PM</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-cog"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Bloomberg Agricultural Data</td>
+                <td>API</td>
+                <td>Daily</td>
+                <td>June 18, 2025 07:30 AM</td>
+                <td><span class="admin-status inactive">Inactive</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-cog"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script th:src="@{admin.js}"></script>
+  <script>
+    // Additional JavaScript for the Market Data page
+    document.addEventListener("DOMContentLoaded", () => {
+      // Initialize the price trends chart if it exists
+      const priceTrendsChart = document.getElementById("priceTrendsChart");
+      
+      if (priceTrendsChart) {
+        new Chart(priceTrendsChart, {
+          type: "line",
+          data: {
+            labels: ["May 18", "May 25", "Jun 1", "Jun 8", "Jun 15", "Jun 18"],
+            datasets: [
+              {
+                label: "Corn",
+                data: [5.42, 5.48, 5.55, 5.60, 5.65, 5.78],
+                borderColor: "#4caf50",
+                backgroundColor: "rgba(76, 175, 80, 0.1)",
+                tension: 0.3,
+                fill: false,
+              },
+              {
+                label: "Soybeans",
+                data: [13.25, 13.40, 13.52, 13.58, 13.62, 13.45],
+                borderColor: "#ff9800",
+                backgroundColor: "rgba(255, 152, 0, 0.1)",
+                tension: 0.3,
+                fill: false,
+              },
+              {
+                label: "Wheat",
+                data: [6.75, 6.80, 6.78, 6.82, 6.85, 6.92],
+                borderColor: "#2196f3",
+                backgroundColor: "rgba(33, 150, 243, 0.1)",
+                tension: 0.3,
+                fill: false,
+              }
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "top",
+              },
+              tooltip: {
+                mode: "index",
+                intersect: false,
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: false,
+                grid: {
+                  drawBorder: false,
+                },
+                title: {
+                  display: true,
+                  text: 'Price ($/bushel)'
+                }
+              },
+              x: {
+                grid: {
+                  display: false,
+                },
+              },
+            },
+          },
+        });
+      }
+      
+      // Trend timeframe selector functionality
+      const trendTimeframe = document.getElementById("trendTimeframe");
+      if (trendTimeframe) {
+        trendTimeframe.addEventListener("change", () => {
+          // In a real application, this would update the chart with new data
+          const selectedTimeframe = trendTimeframe.value;
+          alert(`Changing timeframe to: ${selectedTimeframe}`);
+        });
+      }
+      
+      // Add Insight button functionality
+      const addInsightBtn = document.getElementById("addInsightBtn");
+      if (addInsightBtn) {
+        addInsightBtn.addEventListener("click", () => {
+          // In a real application, this would open a form to add a new insight
+          alert("Add Market Insight functionality would be implemented here");
+        });
+      }
+      
+      // Update Prices button functionality
+      const updatePricesBtn = document.getElementById("updatePricesBtn");
+      if (updatePricesBtn) {
+        updatePricesBtn.addEventListener("click", () => {
+          // In a real application, this would trigger a data refresh
+          alert("Updating commodity prices from data sources...");
+        });
+      }
+      
+      // Import Prices button functionality
+      const importPricesBtn = document.getElementById("importPricesBtn");
+      if (importPricesBtn) {
+        importPricesBtn.addEventListener("click", () => {
+          // In a real application, this would open a file upload dialog
+          alert("Import commodity prices data functionality would be implemented here");
+        });
+      }
+      
+      // Add Report button functionality
+      const addReportBtn = document.getElementById("addReportBtn");
+      if (addReportBtn) {
+        addReportBtn.addEventListener("click", () => {
+          // In a real application, this would open a form to add a new report
+          alert("Add Market Report functionality would be implemented here");
+        });
+      }
+      
+      // Add Source button functionality
+      const addSourceBtn = document.getElementById("addSourceBtn");
+      if (addSourceBtn) {
+        addSourceBtn.addEventListener("click", () => {
+          // In a real application, this would open a form to add a new data source
+          alert("Add Data Source functionality would be implemented here");
+        });
+      }
+      
+      // Chart action buttons
+      const chartButtons = document.querySelectorAll(".admin-table-action i.fa-chart-line");
+      if (chartButtons.length > 0) {
+        chartButtons.forEach((button) => {
+          button.parentElement.addEventListener("click", function() {
+            const commodity = this.closest("tr").querySelector("td:first-child").textContent;
+            alert(`Viewing detailed price chart for ${commodity}`);
+          });
+        });
+      }
+      
+      // Sync buttons for data sources
+      const syncButtons = document.querySelectorAll(".admin-table-action i.fa-sync-alt");
+      if (syncButtons.length > 0) {
+        syncButtons.forEach((button) => {
+          button.parentElement.addEventListener("click", function() {
+            const source = this.closest("tr").querySelector("td:first-child").textContent;
+            alert(`Syncing data from ${source}...`);
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
