@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Farm Machinery Catalog - AgriTech</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/farm-machinery.css">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" th:href="@{/css/farm-machinery.css}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
@@ -21,11 +21,11 @@
               <span class="bar"></span>
           </div>
           <ul class="nav-menu">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="guides.html">Farming Guides</a></li>
-            <li><a href="farm-machinery.html" class="active">Machinery Guides</a></li>
-            <li><a href="weather-forecast.html">Weather Forecast</a></li>
-            <li><a href="market-forecast.html">Market Forecast</a></li>
+              <li><a th:href="@{/}">Home</a></li>
+              <li><a th:href="@{/guides}">Farming Guides</a></li>
+              <li><a th:href="@{/machinery}" class="active">Machinery</a></li>
+              <li><a th:href="@{/weatherForecast}">Weather</a></li>
+              <li><a th:href="@{/marketForecast}">Market</a></li>
             <li class="dropdown">
                 <a href="#" class="dropbtn">Profile ▼</a>
                 <ul class="dropdown-content">
@@ -1143,8 +1143,7 @@
         <p>&copy; 2025 AgriTech. All rights reserved.</p>
     </div>
 </footer>
-
-  <script src="js/farm-machinery.js"></script>
+  <script th:src="@{/js/farm-machinery.js}"></script>
 </body>
 </html>
 

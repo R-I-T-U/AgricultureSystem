@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forums Management - AgriTech Admin</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" th:href="@{admin.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header">
+        <div class="admin-sidebar-logo">
+          <h1>AgriTech</h1>
+        </div>
+        <button class="admin-sidebar-toggle" id="sidebarToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <nav class="admin-sidebar-menu">
+        <ul>
+          <li>
+            <a th:href="@{adminDashboard}">
+              <i class="fas fa-tachometer-alt"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{users}">
+              <i class="fas fa-users"></i>
+              <span>User Management</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{content}">
+              <i class="fas fa-file-alt"></i>
+              <span>Content Management</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{adminGuides}">
+              <i class="fas fa-book"></i>
+              <span>Farming Guides</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{forums}" class="active">
+              <i class="fas fa-comments"></i>
+              <span>Forums</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{marketData}">
+              <i class="fas fa-chart-line"></i>
+              <span>Market Data</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{adminMachinery}">
+              <i class="fas fa-tractor"></i>
+              <span>Machinery Listings</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="admin-sidebar-divider"></div>
+
+        <ul>
+          <li>
+            <a href="analytics.html">
+              <i class="fas fa-chart-bar"></i>
+              <span>Analytics</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{settings}">
+              <i class="fas fa-cog"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="admin-content">
+      <!-- Header -->
+      <header class="admin-header">
+        <div class="admin-header-title">
+          <h1>Forums Management</h1>
+          <div class="admin-header-breadcrumb">
+            <a href="dashboard.html">Home</a>
+            <span>/</span>
+            <span>Forums</span>
+          </div>
+        </div>
+        
+        <div class="admin-header-actions">
+          <div class="admin-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search forums...">
+          </div>
+          
+          <div class="admin-user-menu" id="userMenu">
+            <button class="admin-user-button" id="userMenuButton">
+              <div class="admin-user-avatar">
+                <span>JD</span>
+              </div>
+              <div class="admin-user-info">
+                <div class="admin-user-name">John Doe</div>
+                <div class="admin-user-role">Administrator</div>
+              </div>
+            </button>
+            
+            <div class="admin-user-dropdown" id="userDropdown">
+              <ul>
+                <li>
+                  <a href="profile.html">
+                    <i class="fas fa-user"></i>
+                    Profile
+                  </a>
+                </li>
+                <li>
+                  <a href="settings.html">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                  </a>
+                </li>
+                <div class="admin-user-dropdown-divider"></div>
+                <li>
+                  <a href="login.html">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Forums Management Content -->
+      <div class="admin-dashboard-grid">
+        <!-- Forum Statistics Section -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">Forum Statistics</h3>
+          </div>
+          
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon success">
+              <i class="fas fa-comments"></i>
+            </div>
+            <div class="admin-stat-content">
+              <h3 class="admin-stat-value">1,287</h3>
+              <p class="admin-stat-label">Total Posts</p>
+              <div class="admin-stat-change positive">
+                <i class="fas fa-arrow-up"></i>
+                <span>24% from last month</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="admin-chart-container" id="forumActivityChart">
+            <!-- Chart will be rendered here by JavaScript -->
+          </div>
+        </div>
+        
+        <!-- Moderation Queue Section -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">Moderation Queue</h3>
+            <div class="admin-card-actions">
+              <button class="btn btn-primary" id="moderateAllBtn">
+                <i class="fas fa-check-double"></i> Moderate All
+              </button>
+            </div>
+          </div>
+          
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Post</th>
+                  <th>Author</th>
+                  <th>Date</th>
+                  <th>Reason</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Is this pesticide safe for organic farming?</td>
+                  <td>Michael Brown</td>
+                  <td>June 18, 2025</td>
+                  <td>Flagged by users</td>
+                  <td>
+                    <div class="admin-table-actions">
+                      <button class="admin-table-action">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button class="admin-table-action edit">
+                        <i class="fas fa-check"></i>
+                      </button>
+                      <button class="admin-table-action delete">
+                        <i class="fas fa-ban"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Looking for recommendations on irrigation systems</td>
+                  <td>Jennifer Lee</td>
+                  <td>June 17, 2025</td>
+                  <td>New user</td>
+                  <td>
+                    <div class="admin-table-actions">
+                      <button class="admin-table-action">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button class="admin-table-action edit">
+                        <i class="fas fa-check"></i>
+                      </button>
+                      <button class="admin-table-action delete">
+                        <i class="fas fa-ban"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Contact me for discount farm equipment</td>
+                  <td>Robert Wilson</td>
+                  <td>June 16, 2025</td>
+                  <td>Potential spam</td>
+                  <td>
+                    <div class="admin-table-actions">
+                      <button class="admin-table-action">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button class="admin-table-action edit">
+                        <i class="fas fa-check"></i>
+                      </button>
+                      <button class="admin-table-action delete">
+                        <i class="fas fa-ban"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Forum Categories Section -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 class="admin-card-title">Forum Categories</h3>
+          <div class="admin-card-actions">
+            <button class="btn btn-primary" id="addCategoryBtn">
+              <i class="fas fa-plus"></i> Add Category
+            </button>
+          </div>
+        </div>
+        
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Category Name</th>
+                <th>Description</th>
+                <th>Topics</th>
+                <th>Posts</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Crop Farming</td>
+                <td>Discussions about growing crops</td>
+                <td>124</td>
+                <td>458</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Livestock</td>
+                <td>Discussions about animal husbandry</td>
+                <td>98</td>
+                <td>342</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Equipment & Machinery</td>
+                <td>Discussions about farm equipment</td>
+                <td>87</td>
+                <td>276</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Sustainable Practices</td>
+                <td>Discussions about eco-friendly farming</td>
+                <td>65</td>
+                <td>211</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Market & Economics</td>
+                <td>Discussions about agricultural markets</td>
+                <td>42</td>
+                <td>156</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>General Discussion</td>
+                <td>General farming topics</td>
+                <td>38</td>
+                <td>124</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- Recent Forum Topics Section -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 class="admin-card-title">Recent Topics</h3>
+          <div class="admin-card-actions">
+            <select class="admin-select" id="categoryFilter">
+              <option value="all">All Categories</option>
+              <option value="crop-farming">Crop Farming</option>
+              <option value="livestock">Livestock</option>
+              <option value="equipment">Equipment & Machinery</option>
+              <option value="sustainable">Sustainable Practices</option>
+              <option value="market">Market & Economics</option>
+              <option value="general">General Discussion</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Topic Title</th>
+                <th>Category</th>
+                <th>Author</th>
+                <th>Replies</th>
+                <th>Views</th>
+                <th>Last Activity</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Best practices for irrigation systems</td>
+                <td>Crop Farming</td>
+                <td>Michael Brown</td>
+                <td>24</td>
+                <td>342</td>
+                <td>June 18, 2025</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-lock"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Organic feed options for dairy cattle</td>
+                <td>Livestock</td>
+                <td>Emily Davis</td>
+                <td>18</td>
+                <td>276</td>
+                <td>June 17, 2025</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-lock"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Comparing tractor brands for small farms</td>
+                <td>Equipment & Machinery</td>
+                <td>Robert Wilson</td>
+                <td>32</td>
+                <td>415</td>
+                <td>June 16, 2025</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-lock"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Crop rotation strategies for soil health</td>
+                <td>Sustainable Practices</td>
+                <td>Sarah Johnson</td>
+                <td>15</td>
+                <td>248</td>
+                <td>June 15, 2025</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-lock"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Current corn price trends and forecasts</td>
+                <td>Market & Economics</td>
+                <td>Jennifer Lee</td>
+                <td>27</td>
+                <td>356</td>
+                <td>June 14, 2025</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-lock"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Introducing myself - new farmer from Iowa</td>
+                <td>General Discussion</td>
+                <td>Thomas Clark</td>
+                <td>12</td>
+                <td>187</td>
+                <td>June 13, 2025</td>
+                <td><span class="admin-status active">Active</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-lock"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Weather patterns affecting crop yields</td>
+                <td>Crop Farming</td>
+                <td>Michael Brown</td>
+                <td>8</td>
+                <td>142</td>
+                <td>June 12, 2025</td>
+                <td><span class="admin-status inactive">Locked</span></td>
+                <td>
+                  <div class="admin-table-actions">
+                    <button class="admin-table-action">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="admin-table-action edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="admin-table-action">
+                      <i class="fas fa-unlock"></i>
+                    </button>
+                    <button class="admin-table-action delete">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="admin-pagination">
+          <div class="admin-pagination-info">
+            Showing 1 to 7 of 245 entries
+          </div>
+          <div class="admin-pagination-buttons">
+            <button class="admin-pagination-button" disabled>
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="admin-pagination-button active">1</button>
+            <button class="admin-pagination-button">2</button>
+            <button class="admin-pagination-button">3</button>
+            <button class="admin-pagination-button">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Forum Settings Section -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 class="admin-card-title">Forum Settings</h3>
+        </div>
+        
+        <form class="admin-form">
+          <div class="admin-form-group">
+            <label for="postsPerPage">Posts Per Page</label>
+            <input type="number" id="postsPerPage" name="postsPerPage" value="20">
+          </div>
+          
+          <div class="admin-form-group">
+            <label for="moderationLevel">Moderation Level</label>
+            <select id="moderationLevel" name="moderationLevel">
+              <option value="low">Low - Only flag reported content</option>
+              <option value="medium" selected>Medium - New users' posts require approval</option>
+              <option value="high">High - All posts require approval</option>
+            </select>
+          </div>
+          
+          <div class="admin-form-group">
+            <label for="allowAttachments">Allow Attachments</label>
+            <select id="allowAttachments" name="allowAttachments">
+              <option value="yes" selected>Yes</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+          
+          <div class="admin-form-group">
+            <label for="maxAttachmentSize">Maximum Attachment Size (MB)</label>
+            <input type="number" id="maxAttachmentSize" name="maxAttachmentSize" value="5">
+          </div>
+          
+          <div class="admin-form-group">
+            <label for="allowedFileTypes">Allowed File Types</label>
+            <input type="text" id="allowedFileTypes" name="allowedFileTypes" value="jpg, jpeg, png, gif, pdf, doc, docx">
+          </div>
+          
+          <div class="admin-form-actions">
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script th:src="@{admin.js}"></script>
+  <script>
+    // Additional JavaScript for the Forums page
+    document.addEventListener("DOMContentLoaded", () => {
+      // Initialize the forum activity chart if it exists
+      const forumActivityChart = document.getElementById("forumActivityChart");
+      
+      if (forumActivityChart) {
+        new Chart(forumActivityChart, {
+          type: "bar",
+          data: {
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+            datasets: [
+              {
+                label: "Topics",
+                data: [45, 52, 68, 75, 92, 108],
+                backgroundColor: "#4caf50",
+              },
+              {
+                label: "Posts",
+                data: [210, 245, 320, 380, 450, 520],
+                backgroundColor: "#ff9800",
+              }
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "top",
+              },
+              tooltip: {
+                mode: "index",
+                intersect: false,
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: {
+                  drawBorder: false,
+                },
+              },
+              x: {
+                grid: {
+                  display: false,
+                },
+              },
+            },
+          },
+        });
+      }
+      
+      // Add Category button functionality
+      const addCategoryBtn = document.getElementById("addCategoryBtn");
+      if (addCategoryBtn) {
+        addCategoryBtn.addEventListener("click", () => {
+          // In a real application, this would open a modal or redirect to a form
+          alert("Add Category functionality would be implemented here");
+        });
+      }
+      
+      // Moderate All button functionality
+      const moderateAllBtn = document.getElementById("moderateAllBtn");
+      if (moderateAllBtn) {
+        moderateAllBtn.addEventListener("click", () => {
+          // In a real application, this would process all items in the moderation queue
+          alert("Moderate All functionality would be implemented here");
+        });
+      }
+      
+      // Category filter functionality
+      const categoryFilter = document.getElementById("categoryFilter");
+      if (categoryFilter) {
+        categoryFilter.addEventListener("change", () => {
+          // In a real application, this would filter the topics table
+          const selectedCategory = categoryFilter.value;
+          alert(`Filtering by category: ${selectedCategory}`);
+        });
+      }
+      
+      // Forum settings form submission
+      const forumSettingsForm = document.querySelector(".admin-form");
+      if (forumSettingsForm) {
+        forumSettingsForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          // In a real application, this would save the settings to the server
+          alert("Forum settings saved successfully!");
+        });
+      }
+    });
+  </script>
+</body>
+</html>
