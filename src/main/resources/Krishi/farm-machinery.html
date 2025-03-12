@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Machinery Catalog - AgriTech</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/farm-machinery.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <header>
+      <nav class="navbar">
+          <div class="logo">
+              <h1>AgriTech</h1>
+              <span class="tagline">Smart Farming Solutions</span>
+          </div>
+          <div class="menu-toggle" id="mobile-menu">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="guides.html">Farming Guides</a></li>
+            <li><a href="farm-machinery.html" class="active">Machinery Guides</a></li>
+            <li><a href="weather-forecast.html">Weather Forecast</a></li>
+            <li><a href="market-forecast.html">Market Forecast</a></li>
+            <li class="dropdown">
+                <a href="#" class="dropbtn">Profile ▼</a>
+                <ul class="dropdown-content">
+                    <li><a href="#">View Profile</a></li>
+                    <li><a href="#">Settings</a></li>
+                    <li><a href="forum.html">Community</a></li>
+                    <li><a href="#">Logout</a></li>
+                </ul>
+            </li>
+        </ul>
+      </nav>
+  </header>
+
+  <section class="machinery-hero">
+      <div class="machinery-hero-content">
+          <h1>Farm Machinery Catalog</h1>
+          <p>Explore agricultural equipment options with detailed specifications and cost ranges</p>
+          <div class="machinery-search-container">
+              <input type="text" id="machinerySearch" placeholder="Search for equipment...">
+              <button id="searchButton"><i class="fas fa-search"></i></button>
+          </div>
+      </div>
+  </section>
+
+  <section class="machinery-filters">
+      <div class="container">
+          <div class="filter-container">
+              <div class="filter-group">
+                  <label for="equipmentType">Equipment Type:</label>
+                  <select id="equipmentType">
+                      <option value="all">All Equipment</option>
+                      <option value="tractors">Tractors</option>
+                      <option value="harvesters">Harvesters & Combines</option>
+                      <option value="planters">Planters & Seeders</option>
+                      <option value="tillage">Tillage Equipment</option>
+                      <option value="sprayers">Sprayers & Applicators</option>
+                      <option value="irrigation">Irrigation Systems</option>
+                      <option value="hay">Hay & Forage Equipment</option>
+                      <option value="loaders">Loaders & Material Handling</option>
+                  </select>
+              </div>
+              <div class="filter-group">
+                  <label for="priceRange">Price Range:</label>
+                  <select id="priceRange">
+                      <option value="all">All Prices</option>
+                      <option value="under25k">Under $25,000</option>
+                      <option value="25k-50k">$25,000 - $50,000</option>
+                      <option value="50k-100k">$50,000 - $100,000</option>
+                      <option value="100k-250k">$100,000 - $250,000</option>
+                      <option value="250k-500k">$250,000 - $500,000</option>
+                      <option value="over500k">Over $500,000</option>
+                  </select>
+              </div>
+              <div class="filter-group">
+                  <label for="manufacturer">Manufacturer:</label>
+                  <select id="manufacturer">
+                      <option value="all">All Manufacturers</option>
+                      <option value="johndeere">John Deere</option>
+                      <option value="caseih">Case IH</option>
+                      <option value="newholland">New Holland</option>
+                      <option value="kubota">Kubota</option>
+                      <option value="masseyferguson">Massey Ferguson</option>
+                      <option value="claas">CLAAS</option>
+                      <option value="agco">AGCO</option>
+                      <option value="other">Other</option>
+                  </select>
+              </div>
+              <div class="filter-group">
+                  <label for="condition">Condition:</label>
+                  <select id="condition">
+                      <option value="all">All Conditions</option>
+                      <option value="new">New</option>
+                      <option value="used">Used</option>
+                      <option value="certified">Certified Pre-Owned</option>
+                  </select>
+              </div>
+              <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+              <button id="resetFilters" class="btn btn-secondary">Reset</button>
+          </div>
+      </div>
+  </section>
+
+  <section class="machinery-categories">
+      <div class="container">
+          <h2>Browse by Category</h2>
+          <div class="category-cards">
+              <a href="#tractors" class="category-card">
+                  <div class="category-icon">
+                      <i class="fas fa-tractor"></i>
+                  </div>
+                  <h3>Tractors</h3>
+              </a>
+              <a href="#harvesters" class="category-card">
+                  <div class="category-icon">
+                      <i class="fas fa-truck-monster"></i>
+                  </div>
+                  <h3>Harvesters & Combines</h3>
+              </a>
+              <a href="#planters" class="category-card">
+                  <div class="category-icon">
+                      <i class="fas fa-seedling"></i>
+                  </div>
+                  <h3>Planters & Seeders</h3>
+              </a>
+              <a href="#tillage" class="category-card">
+                  <div class="category-icon">
+                      <i class="fas fa-mountain"></i>
+                  </div>
+                  <h3>Tillage Equipment</h3>
+              </a>
+              <a href="#sprayers" class="category-card">
+                  <div class="category-icon">
+                      <i class="fas fa-spray-can"></i>
+                  </div>
+                  <h3>Sprayers & Applicators</h3>
+              </a>
+              <a href="#irrigation" class="category-card">
+                  <div class="category-icon">
+                      <i class="fas fa-water"></i>
+                  </div>
+                  <h3>Irrigation Systems</h3>
+              </a>
+          </div>
+      </div>
+  </section>
+
+  <section id="tractors" class="machinery-section">
+      <div class="container">
+          <div class="section-header">
+              <h2>Tractors</h2>
+              <p>From compact utility tractors to high-horsepower row crop models</p>
+          </div>
+          <div class="machinery-grid" id="tractorsGrid">
+              <div class="machinery-card" data-type="tractors" data-price="50k-100k" data-manufacturer="johndeere" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="John Deere 5E Series Tractor">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>John Deere 5E Series Utility Tractor</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Horsepower:</span>
+                              <span class="spec-value">75-100 HP</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Transmission:</span>
+                              <span class="spec-value">PowerReverser™</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Lift Capacity:</span>
+                              <span class="spec-value">3,700 lbs</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$55,000 - $75,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Lease from $1,200/month</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Find Dealers</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="tractors" data-price="25k-50k" data-manufacturer="kubota" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="Kubota L Series Tractor">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>Kubota L Series Compact Tractor</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Horsepower:</span>
+                              <span class="spec-value">24-47 HP</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Transmission:</span>
+                              <span class="spec-value">HST Plus</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Lift Capacity:</span>
+                              <span class="spec-value">2,310 lbs</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$25,000 - $45,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Lease from $550/month</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Find Dealers</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="tractors" data-price="100k-250k" data-manufacturer="caseih" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="Case IH Magnum Tractor">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>Case IH Magnum Series Tractor</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Horsepower:</span>
+                              <span class="spec-value">180-240 HP</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Transmission:</span>
+                              <span class="spec-value">PowerDrive</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Lift Capacity:</span>
+                              <span class="spec-value">15,000 lbs</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$180,000 - $240,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Lease from $3,800/month</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Find Dealers</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="tractors" data-price="50k-100k" data-manufacturer="masseyferguson" data-condition="used">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="Massey Ferguson Tractor">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>Massey Ferguson 6700 Series Tractor</h3>
+                          <span class="machinery-condition used">Used (2020)</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Horsepower:</span>
+                              <span class="spec-value">100-130 HP</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Transmission:</span>
+                              <span class="spec-value">Dyna-4</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Hours:</span>
+                              <span class="spec-value">1,250 hrs</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price:</span>
+                              <span class="price-value">$65,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="financing-option">Financing Available</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Contact Seller</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section id="harvesters" class="machinery-section">
+      <div class="container">
+          <div class="section-header">
+              <h2>Harvesters & Combines</h2>
+              <p>Efficient harvesting solutions for all crop types</p>
+          </div>
+          <div class="machinery-grid" id="harvestersGrid">
+              <div class="machinery-card" data-type="harvesters" data-price="250k-500k" data-manufacturer="johndeere" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="John Deere S Series Combine">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>John Deere S700 Series Combine</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Engine:</span>
+                              <span class="spec-value">473 HP</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Grain Tank:</span>
+                              <span class="spec-value">400 bushels</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Technology:</span>
+                              <span class="spec-value">ActiveVision™ Cameras</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$450,000 - $550,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Lease from $9,500/month</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Find Dealers</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="harvesters" data-price="250k-500k" data-manufacturer="claas" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="CLAAS LEXION Combine">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>CLAAS LEXION 8000 Series Combine</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Engine:</span>
+                              <span class="spec-value">507 HP</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Grain Tank:</span>
+                              <span class="spec-value">420 bushels</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Technology:</span>
+                              <span class="spec-value">CEMOS AUTO THRESHING</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$475,000 - $580,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Lease from $10,000/month</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Find Dealers</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="harvesters" data-price="100k-250k" data-manufacturer="caseih" data-condition="used">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="Case IH Axial-Flow Combine">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>Case IH 7150 Axial-Flow Combine</h3>
+                          <span class="machinery-condition used">Used (2018)</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Engine:</span>
+                              <span class="spec-value">410 HP</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Separator Hours:</span>
+                              <span class="spec-value">1,200 hrs</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Included:</span>
+                              <span class="spec-value">30ft Draper Head</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price:</span>
+                              <span class="price-value">$225,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="financing-option">Financing Available</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Contact Seller</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section id="planters" class="machinery-section">
+      <div class="container">
+          <div class="section-header">
+              <h2>Planters & Seeders</h2>
+              <p>Precision planting equipment for optimal seed placement</p>
+          </div>
+          <div class="machinery-grid" id="plantersGrid">
+              <div class="machinery-card" data-type="planters" data-price="100k-250k" data-manufacturer="johndeere" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="John Deere ExactEmerge Planter">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>John Deere ExactEmerge™ 1775NT Planter</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Rows:</span>
+                              <span class="spec-value">16 Row, 30" Spacing</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Technology:</span>
+                              <span class="spec-value">ExactEmerge™ Row Units</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Features:</span>
+                              <span class="spec-value">Individual Row Hydraulic Downforce</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$180,000 - $220,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Lease from $3,800/month</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Find Dealers</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="planters" data-price="50k-100k" data-manufacturer="caseih" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="Case IH 2000 Series Planter">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>Case IH 2150 Early Riser Planter</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Rows:</span>
+                              <span class="spec-value">12 Row, 30" Spacing</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Technology:</span>
+                              <span class="spec-value">vSet® Seed Meters</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Features:</span>
+                              <span class="spec-value">DeltaForce® Hydraulic Downforce</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$95,000 - $130,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Lease from $2,100/month</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Find Dealers</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="planters" data-price="25k-50k" data-manufacturer="other" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="Great Plains Grain Drill">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>Great Plains 3S-3000HD Grain Drill</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Width:</span>
+                              <span class="spec-value">30 ft</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Row Spacing:</span>
+                              <span class="spec-value">7.5"</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Features:</span>
+                              <span class="spec-value">00 Series Opener Disks</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$45,000 - $55,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Lease from $950/month</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Find Dealers</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section id="tillage" class="machinery-section">
+      <div class="container">
+          <div class="section-header">
+              <h2>Tillage Equipment</h2>
+              <p>Conventional, conservation, and vertical tillage solutions</p>
+          </div>
+          <div class="machinery-grid" id="tillageGrid">
+              <div class="machinery-card" data-type="tillage" data-price="50k-100k" data-manufacturer="johndeere" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="John Deere 2660VT Vertical Tillage">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>John Deere 2660VT Vertical Tillage</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Working Width:</span>
+                              <span class="spec-value">30 ft</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Blade Diameter:</span>
+                              <span class="spec-value">22"</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Transport Width:</span>
+                              <span class="spec-value">12 ft</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$75,000 - $95,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Lease from $1,600/month</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Find Dealers</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="tillage" data-price="25k-50k" data-manufacturer="caseih" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="Case IH True-Tandem Disk Harrow">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>Case IH True-Tandem 335 Vertical Tillage</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Working Width:</span>
+                              <span class="spec-value">25 ft</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Blade Design:</span>
+                              <span class="spec-value">Crimping Wave Blades</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Features:</span>
+                              <span class="spec-value">Earth Metal® Blades</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$45,000 - $65,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Lease from $950/month</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Find Dealers</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="tillage" data-price="under25k" data-manufacturer="other" data-condition="used">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="Sunflower Disc Harrow">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>Sunflower 1435 Disc Harrow</h3>
+                          <span class="machinery-condition used">Used (2019)</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Working Width:</span>
+                              <span class="spec-value">21 ft</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Blade Size:</span>
+                              <span class="spec-value">22" Notched Front</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Condition:</span>
+                              <span class="spec-value">Excellent, Low Acres</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price:</span>
+                              <span class="price-value">$22,500</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="financing-option">Financing Available</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Contact Seller</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section id="sprayers" class="machinery-section">
+      <div class="container">
+          <div class="section-header">
+              <h2>Sprayers & Applicators</h2>
+              <p>Self-propelled and pull-behind spraying equipment</p>
+          </div>
+          <div class="machinery-grid" id="sprayersGrid">
+              <div class="machinery-card" data-type="sprayers" data-price="250k-500k" data-manufacturer="johndeere" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="John Deere R4060 Sprayer">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>John Deere R4060 Self-Propelled Sprayer</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Tank Capacity:</span>
+                              <span class="spec-value">1,600 gallons</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Boom Width:</span>
+                              <span class="spec-value">120 ft</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Technology:</span>
+                              <span class="spec-value">ExactApply™ Nozzle Control</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$450,000 - $520,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Lease from $9,500/month</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Find Dealers</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="sprayers" data-price="100k-250k" data-manufacturer="caseih" data-condition="used">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="Case IH Patriot Sprayer">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>Case IH Patriot 4440 Sprayer</h3>
+                          <span class="machinery-condition used">Used (2021)</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Tank Capacity:</span>
+                              <span class="spec-value">1,200 gallons</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Boom Width:</span>
+                              <span class="spec-value">100 ft</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Hours:</span>
+                              <span class="spec-value">850 hrs</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price:</span>
+                              <span class="price-value">$195,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="financing-option">Financing Available</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Contact Seller</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="sprayers" data-price="50k-100k" data-manufacturer="other" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="Demco Pull-Type Sprayer">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>Demco Conquest Pull-Type Sprayer</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Tank Capacity:</span>
+                              <span class="spec-value">1,600 gallons</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Boom Width:</span>
+                              <span class="spec-value">90 ft</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Features:</span>
+                              <span class="spec-value">Hydraulic Suspension</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$65,000 - $85,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Lease from $1,400/month</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Find Dealers</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section id="irrigation" class="machinery-section">
+      <div class="container">
+          <div class="section-header">
+              <h2>Irrigation Systems</h2>
+              <p>Center pivots, drip systems, and water management solutions</p>
+          </div>
+          <div class="machinery-grid" id="irrigationGrid">
+              <div class="machinery-card" data-type="irrigation" data-price="50k-100k" data-manufacturer="other" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="Valley Center Pivot">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>Valley 8000 Series Center Pivot</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Length:</span>
+                              <span class="spec-value">1/4 Mile (5 spans)</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Coverage:</span>
+                              <span class="spec-value">~125 acres</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Features:</span>
+                              <span class="spec-value">Variable Rate Irrigation</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$75,000 - $95,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Financing Available</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Request Quote</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="irrigation" data-price="25k-50k" data-manufacturer="other" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="T-L Irrigation System">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>T-L Hydraulic Drive Pivot System</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Drive Type:</span>
+                              <span class="spec-value">Hydraulic</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Length:</span>
+                              <span class="spec-value">3 Spans (530 ft)</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Features:</span>
+                              <span class="spec-value">Continuous Movement</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$45,000 - $60,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="lease-option">Financing Available</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Request Quote</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="machinery-card" data-type="irrigation" data-price="under25k" data-manufacturer="other" data-condition="new">
+                  <div class="machinery-image">
+                      <img src="/placeholder.svg?height=250&width=400" alt="Drip Irrigation System">
+                  </div>
+                  <div class="machinery-content">
+                      <div class="machinery-header">
+                          <h3>Netafim Precision Drip Irrigation System</h3>
+                          <span class="machinery-condition new">New</span>
+                      </div>
+                      <div class="machinery-specs">
+                          <div class="spec-item">
+                              <span class="spec-label">Coverage:</span>
+                              <span class="spec-value">40 Acre System</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Type:</span>
+                              <span class="spec-value">Sub-Surface Drip</span>
+                          </div>
+                          <div class="spec-item">
+                              <span class="spec-label">Features:</span>
+                              <span class="spec-value">Pressure Compensating</span>
+                          </div>
+                      </div>
+                      <div class="machinery-price">
+                          <div class="price-range">
+                              <span class="price-label">Price Range:</span>
+                              <span class="price-value">$15,000 - $25,000</span>
+                          </div>
+                          <div class="price-options">
+                              <span class="note">Price per installed acre: $375-$625</span>
+                          </div>
+                      </div>
+                      <div class="machinery-actions">
+                          <a href="#" class="btn btn-primary">View Details</a>
+                          <a href="#" class="btn btn-secondary">Request Quote</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section class="machinery-calculator">
+      <div class="container">
+          <div class="section-header">
+              <h2>Machinery Investment Calculator</h2>
+              <p>Evaluate the financial impact of your equipment purchase</p>
+          </div>
+          <div class="calculator-container">
+              <div class="calculator-form">
+                  <div class="form-group">
+                      <label for="equipmentCost">Equipment Cost ($)</label>
+                      <input type="number" id="equipmentCost" value="100000">
+                  </div>
+                  <div class="form-group">
+                      <label for="downPayment">Down Payment (%)</label>
+                      <input type="number" id="downPayment" value="20" min="0" max="100">
+                  </div>
+                  <div class="form-group">
+                      <label for="interestRate">Interest Rate (%)</label>
+                      <input type="number" id="interestRate" value="5.5" step="0.1" min="0">
+                  </div>
+                  <div class="form-group">
+                      <label for="loanTerm">Loan Term (years)</label>
+                      <input type="number" id="loanTerm" value="5" min="1" max="10">
+                  </div>
+                  <div class="form-group">
+                      <label for="annualUsage">Annual Usage (hours)</label>
+                      <input type="number" id="annualUsage" value="500" min="1">
+                  </div>
+                  <div class="form-group">
+                      <label for="fuelCost">Fuel Cost ($/gallon)</label>
+                      <input type="number" id="fuelCost" value="3.50" step="0.01" min="0">
+                  </div>
+                  <div class="form-group">
+                      <label for="maintenanceCost">Annual Maintenance (%)</label>
+                      <input type="number" id="maintenanceCost" value="2" step="0.1" min="0">
+                  </div>
+                  <div class="form-group">
+                      <label for="usefulLife">Useful Life (years)</label>
+                      <input type="number" id="usefulLife" value="10" min="1">
+                  </div>
+                  <button id="calculateBtn" class="btn btn-primary">Calculate</button>
+              </div>
+              <div class="calculator-results" id="calculatorResults">
+                  <!-- Results will be populated by JavaScript -->
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section class="financing-options">
+      <div class="container">
+          <div class="section-header">
+              <h2>Financing & Leasing Options</h2>
+              <p>Flexible payment solutions to fit your farm's budget</p>
+          </div>
+          <div class="financing-cards">
+              <div class="financing-card">
+                  <div class="financing-icon">
+                      <i class="fas fa-dollar-sign"></i>
+                  </div>
+                  <h3>Traditional Financing</h3>
+                  <ul class="financing-features">
+                      <li>Rates as low as 4.9% APR</li>
+                      <li>Terms from 3-7 years</li>
+                      <li>Flexible payment schedules</li>
+                      <li>No prepayment penalties</li>
+                      <li>Equipment ownership</li>
+                  </ul>
+                  <div class="financing-note">
+                      <p>Best for: Long-term equipment needs and building equity</p>
+                  </div>
+                  <a href="#" class="btn btn-primary">Learn More</a>
+              </div>
+              <div class="financing-card">
+                  <div class="financing-icon">
+                      <i class="fas fa-file-contract"></i>
+                  </div>
+                  <h3>Operating Lease</h3>
+                  <ul class="financing-features">
+                      <li>Lower monthly payments</li>
+                      <li>Terms from 2-5 years</li>
+                      <li>Seasonal payment structures</li>
+                      <li>Return or purchase at end of term</li>
+                      <li>100% tax deductible payments*</li>
+                  </ul>
+                  <div class="financing-note">
+                      <p>Best for: Minimizing upfront costs and regular equipment upgrades</p>
+                  </div>
+                  <a href="#" class="btn btn-primary">Learn More</a>
+              </div>
+              <div class="financing-card">
+                  <div class="financing-icon">
+                      <i class="fas fa-percentage"></i>
+                  </div>
+                  <h3>0% Financing Programs</h3>
+                  <ul class="financing-features">
+                      <li>0% APR for qualified buyers</li>
+                      <li>Terms up to 60 months</li>
+                      <li>Available on select new equipment</li>
+                      <li>Seasonal payment options</li>
+                      <li>Limited-time manufacturer offers</li>
+                  </ul>
+                  <div class="financing-note">
+                      <p>Best for: Taking advantage of manufacturer incentives</p>
+                  </div>
+                  <a href="#" class="btn btn-primary">View Current Offers</a>
+              </div>
+          </div>
+          <div class="financing-disclaimer">
+              <p>* Consult your tax advisor for details on tax deductibility. Financing subject to credit approval and dealer participation. Rates and terms may vary based on creditworthiness and equipment type.</p>
+          </div>
+      </div>
+  </section>
+
+  <section class="dealer-locator">
+      <div class="container">
+          <div class="section-header">
+              <h2>Find Equipment Dealers</h2>
+              <p>Locate authorized dealers and equipment sellers in your area</p>
+          </div>
+          <div class="dealer-search">
+              <div class="dealer-search-form">
+                  <div class="form-group">
+                      <label for="dealerZip">Enter ZIP Code or City</label>
+                      <input type="text" id="dealerZip" placeholder="e.g., 50266 or Des Moines, IA">
+                  </div>
+                  <div class="form-group">
+                      <label for="dealerRadius">Search Radius</label>
+                      <select id="dealerRadius">
+                          <option value="25">25 miles</option>
+                          <option value="50" selected>50 miles</option>
+                          <option value="100">100 miles</option>
+                          <option value="200">200 miles</option>
+                      </select>
+                  </div>
+                  <div class="form-group">
+                      <label for="dealerBrand">Brand (Optional)</label>
+                      <select id="dealerBrand">
+                          <option value="all">All Brands</option>
+                          <option value="johndeere">John Deere</option>
+                          <option value="caseih">Case IH</option>
+                          <option value="newholland">New Holland</option>
+                          <option value="kubota">Kubota</option>
+                          <option value="masseyferguson">Massey Ferguson</option>
+                      </select>
+                  </div>
+                  <button id="findDealersBtn" class="btn btn-primary">Find Dealers</button>
+              </div>
+          </div>
+          <div class="dealer-map-container">
+              <div id="dealerMap" class="dealer-map">
+                  <!-- Map will be loaded by JavaScript -->
+                  <img src="/placeholder.svg?height=400&width=800" alt="Map placeholder" class="map-placeholder">
+              </div>
+          </div>
+      </div>
+  </section>
+
+  
+  <footer>
+    <div class="footer-content">
+        <div class="footer-logo">
+            <h2><i class="fas fa-leaf"></i> AgriTech</h2>
+            <p>Smart Farming Solutions</p><br>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="guides.html">Farming Guides</a></li>
+                    <li><a href="weather-forecast.html">Weather Forecast</a></li>
+                    <li><a href="forum.html">Community Forum</a></li>
+                    <li><a href="market-forecast.html">Market Insights</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</li>
+                    <li><i class="fas fa-phone"></i> 9800000000</li>
+                    <li><i class="fas fa-envelope"></i> AgriTech@gmail.com</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 AgriTech. All rights reserved.</p>
+    </div>
+</footer>
+
+  <script src="js/farm-machinery.js"></script>
+</body>
+</html>
+

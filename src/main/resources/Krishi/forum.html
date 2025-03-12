@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Community Forums - AgriTech</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/forum.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>AgriTech</h1>
+                <span class="tagline">Smart Farming Solutions</span>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="guides.html">Farming Guides</a></li>
+                <li><a href="farm-machinery.html">Machinery Guides</a></li>
+                <li><a href="weather-forecast.html">Weather Forecast</a></li>
+                <li><a href="market-forecast.html">Market Forecast</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Profile ▼</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">View Profile</a></li>
+                        <li><a href="#">Settings</a></li>
+                        <li><a href="forum.html" class="active">Community</a></li>
+                        <li><a href="#">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="forum-hero">
+        <div class="forum-hero-content">
+            <h1>Farmer Community Forums</h1>
+            <p>Connect, share knowledge, and learn from farmers around the world</p>
+            <div class="forum-search-container">
+                <input type="text" id="forumSearch" placeholder="Search discussions...">
+                <button id="searchButton"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="forum-main">
+        <div class="container">
+            <div class="forum-header">
+                <h2>Discussion Forums</h2>
+                <div class="forum-actions">
+                    <button id="newTopicBtn" class="btn btn-primary"><i class="fas fa-plus"></i> New Topic</button>
+                    <div class="forum-sort">
+                        <label for="sortSelect">Sort by:</label>
+                        <select id="sortSelect">
+                            <option value="recent">Most Recent</option>
+                            <option value="popular">Most Popular</option>
+                            <option value="replies">Most Replies</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="forum-categories">
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="all">All Topics</button>
+                    <button class="category-tab" data-category="crops">Crop Farming</button>
+                    <button class="category-tab" data-category="livestock">Livestock</button>
+                    <button class="category-tab" data-category="equipment">Equipment</button>
+                    <button class="category-tab" data-category="sustainable">Sustainable Farming</button>
+                    <button class="category-tab" data-category="market">Market & Prices</button>
+                    <button class="category-tab" data-category="questions">Q&A</button>
+                </div>
+
+                <div class="forum-topics" id="forumTopics">
+                    <!-- Forum topics will be populated by JavaScript -->
+                </div>
+
+                <div class="forum-pagination">
+                    <button class="pagination-btn" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+                    <span class="pagination-info">Page 1 of 5</span>
+                    <button class="pagination-btn">Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="forum-sidebar">
+                <div class="sidebar-section">
+                    <h3>Community Stats</h3>
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <div class="stat-info">
+                                <span class="stat-value">12,458</span>
+                                <span class="stat-label">Members</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-comments"></i>
+                            <div class="stat-info">
+                                <span class="stat-value">45,729</span>
+                                <span class="stat-label">Posts</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-file-alt"></i>
+                            <div class="stat-info">
+                                <span class="stat-value">8,342</span>
+                                <span class="stat-label">Topics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Active Members</h3>
+                    <ul class="active-members">
+                        <li>
+                            <div class="member-avatar" style="background-image: url('/placeholder.svg?height=50&width=50')"></div>
+                            <div class="member-info">
+                                <span class="member-name">John Smith</span>
+                                <span class="member-posts">243 posts</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="member-avatar" style="background-image: url('/placeholder.svg?height=50&width=50')"></div>
+                            <div class="member-info">
+                                <span class="member-name">Maria Garcia</span>
+                                <span class="member-posts">187 posts</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="member-avatar" style="background-image: url('/placeholder.svg?height=50&width=50')"></div>
+                            <div class="member-info">
+                                <span class="member-name">Robert Johnson</span>
+                                <span class="member-posts">156 posts</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="member-avatar" style="background-image: url('/placeholder.svg?height=50&width=50')"></div>
+                            <div class="member-info">
+                                <span class="member-name">Sarah Williams</span>
+                                <span class="member-posts">132 posts</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="member-avatar" style="background-image: url('/placeholder.svg?height=50&width=50')"></div>
+                            <div class="member-info">
+                                <span class="member-name">David Brown</span>
+                                <span class="member-posts">118 posts</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Hot Topics</h3>
+                    <ul class="hot-topics">
+                        <li>
+                            <a href="forum-topic.html">Drought-resistant corn varieties for 2025</a>
+                            <span class="topic-stats">24 replies</span>
+                        </li>
+                        <li>
+                            <a href="#">Best practices for organic pest control</a>
+                            <span class="topic-stats">18 replies</span>
+                        </li>
+                        <li>
+                            <a href="#">New regulations on water usage - discussion</a>
+                            <span class="topic-stats">32 replies</span>
+                        </li>
+                        <li>
+                            <a href="#">Comparing tractor models for small farms</a>
+                            <span class="topic-stats">15 replies</span>
+                        </li>
+                        <li>
+                            <a href="#">Market prices forecast for wheat</a>
+                            <span class="topic-stats">21 replies</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="forum-join">
+        <div class="container">
+            <div class="join-content">
+                <h2>Join Our Farming Community</h2>
+                <p>Connect with thousands of farmers, share your experiences, and get answers to your farming questions.</p>
+                <div class="join-buttons">
+                    <button id="signupBtn" class="btn btn-primary">Sign Up</button>
+                    <button id="loginBtn" class="btn btn-secondary">Log In</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2><i class="fas fa-leaf"></i> AgriTech</h2>
+                <p>Smart Farming Solutions</p><br>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="guides.html">Farming Guides</a></li>
+                        <li><a href="weather-forecast.html">Weather Forecast</a></li>
+                        <li><a href="forum.html">Community Forum</a></li>
+                        <li><a href="market-forecast.html">Market Insights</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</li>
+                        <li><i class="fas fa-phone"></i> 9800000000</li>
+                        <li><i class="fas fa-envelope"></i> AgriTech@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AgriTech. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- New Topic Modal -->
+    <div id="newTopicModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Create New Topic</h2>
+            <form id="newTopicForm">
+                <div class="form-group">
+                    <label for="topicTitle">Title</label>
+                    <input type="text" id="topicTitle" name="topicTitle" placeholder="Enter a descriptive title" required>
+                </div>
+                <div class="form-group">
+                    <label for="topicCategory">Category</label>
+                    <select id="topicCategory" name="topicCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="crops">Crop Farming</option>
+                        <option value="livestock">Livestock</option>
+                        <option value="equipment">Equipment</option>
+                        <option value="sustainable">Sustainable Farming</option>
+                        <option value="market">Market & Prices</option>
+                        <option value="questions">Q&A</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="topicContent">Content</label>
+                    <textarea id="topicContent" name="topicContent" rows="8" placeholder="Share your thoughts, questions, or experiences..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="topicTags">Tags (optional)</label>
+                    <input type="text" id="topicTags" name="topicTags" placeholder="Enter tags separated by commas">
+                    <small>Example: corn, irrigation, organic</small>
+                </div>
+                <button type="submit" class="btn btn-primary">Post Topic</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Log In</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="loginPassword" required>
+                </div>
+                <div class="form-group remember-me">
+                    <input type="checkbox" id="rememberMe" name="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+                <button type="submit" class="btn btn-primary">Log In</button>
+                <div class="form-footer">
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                    <span>Don't have an account? <a href="#" id="showSignupBtn">Sign up</a></span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Create an Account</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" name="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" name="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" name="signupPassword" required>
+                    <small>Password must be at least 8 characters long</small>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" name="signupConfirmPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="farmType">Farm Type (Optional)</label>
+                    <select id="farmType" name="farmType">
+                        <option value="">Select farm type</option>
+                        <option value="crop">Crop Farm</option>
+                        <option value="livestock">Livestock Farm</option>
+                        <option value="mixed">Mixed Farm</option>
+                        <option value="organic">Organic Farm</option>
+                        <option value="hobby">Hobby Farm</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group terms-checkbox">
+                    <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                    <label for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+                <div class="form-footer">
+                    <span>Already have an account? <a href="#" id="showLoginBtn">Log in</a></span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/forum.js"></script>
+</body>
+</html>

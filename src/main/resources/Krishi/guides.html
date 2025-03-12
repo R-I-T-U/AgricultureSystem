@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farming Guides & Resources - AgriTech</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/guides.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>AgriTech</h1>
+                <span class="tagline">Smart Farming Solutions</span>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="guides.html" class="active">Farming Guides</a></li>
+                <li><a href="farm-machinery.html">Machinery Guides</a></li>
+                <li><a href="weather-forecast.html">Weather Forecast</a></li>
+                <li><a href="market-forecast.html">Market Forecast</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Profile ▼</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">View Profile</a></li>
+                        <li><a href="#">Settings</a></li>
+                        <li><a href="forum.html">Community</a></li>
+                        <li><a href="#">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="guides-hero">
+        <div class="guides-hero-content">
+            <h1>Farming Guides & Resources</h1>
+            <p>Expert knowledge and practical advice to help you succeed in agriculture</p>
+            <div class="guides-search-container">
+                <input type="text" id="guidesSearch" placeholder="Search for guides...">
+                <button id="searchButton"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="guides-featured">
+        <div class="container">
+            <h2>Featured Guides</h2>
+            <div class="featured-guides-container">
+                <div class="featured-guide">
+                    <div class="featured-guide-image" style="background-image: url('/placeholder.svg?height=300&width=500')"></div>
+                    <div class="featured-guide-content">
+                        <span class="guide-category">Seasonal</span>
+                        <h3>Spring Planting Guide 2025</h3>
+                        <p>Get your fields ready for the growing season with our comprehensive spring planting guide, covering soil preparation, seed selection, and optimal planting times.</p>
+                        <a href="guide-spring-planting.html" class="btn btn-primary">Read Guide</a>
+                    </div>
+                </div>
+                <div class="featured-guide">
+                    <div class="featured-guide-image" style="background-image: url('/placeholder.svg?height=300&width=500')"></div>
+                    <div class="featured-guide-content">
+                        <span class="guide-category">Sustainable Farming</span>
+                        <h3>Water Conservation Techniques</h3>
+                        <p>Learn effective water management strategies to reduce usage while maintaining crop health and yield, including drip irrigation, rainwater harvesting, and soil moisture monitoring.</p>
+                        <a href="guide-water-conservation.html" class="btn btn-primary">Read Guide</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guides-categories">
+        <div class="container">
+            <h2>Browse by Category</h2>
+            <div class="categories-container">
+                <a href="#crop-guides" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Crop Guides</h3>
+                    <p>Specific guides for different crops</p>
+                </a>
+                <a href="#soil-management" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Soil Management</h3>
+                    <p>Soil health and fertility guides</p>
+                </a>
+                <a href="#pest-control" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3>Pest Control</h3>
+                    <p>Managing pests and diseases</p>
+                </a>
+                <a href="#sustainable-farming" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Sustainable Farming</h3>
+                    <p>Eco-friendly farming practices</p>
+                </a>
+                <a href="#equipment-guides" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <h3>Equipment Guides</h3>
+                    <p>Farm machinery and tools</p>
+                </a>
+                <a href="#seasonal-guides" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Seasonal Guides</h3>
+                    <p>Season-specific farming advice</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="seasonal-guides" class="guides-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Seasonal Guides</h2>
+                <p>Timely advice for each growing season</p>
+            </div>
+            <div class="guides-filter">
+                <button class="filter-btn active" data-season="all">All Seasons</button>
+                <button class="filter-btn" data-season="spring">Spring</button>
+                <button class="filter-btn" data-season="summer">Summer</button>
+                <button class="filter-btn" data-season="fall">Fall</button>
+                <button class="filter-btn" data-season="winter">Winter</button>
+            </div>
+            <div class="guides-grid" id="seasonalGuides">
+                <!-- Seasonal guides will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section id="crop-guides" class="guides-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Crop Guides</h2>
+                <p>Detailed guides for specific crops</p>
+            </div>
+            <div class="guides-filter">
+                <button class="filter-btn active" data-crop="all">All Crops</button>
+                <button class="filter-btn" data-crop="grains">Grains</button>
+                <button class="filter-btn" data-crop="vegetables">Vegetables</button>
+                <button class="filter-btn" data-crop="fruits">Fruits</button>
+                <button class="filter-btn" data-crop="specialty">Specialty Crops</button>
+            </div>
+            <div class="guides-grid" id="cropGuides">
+                <!-- Crop guides will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section id="soil-management" class="guides-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Soil Management</h2>
+                <p>Maintain healthy and productive soil</p>
+            </div>
+            <div class="guides-grid" id="soilGuides">
+                <!-- Soil guides will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section id="pest-control" class="guides-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pest Control</h2>
+                <p>Protect your crops from pests and diseases</p>
+            </div>
+            <div class="guides-grid" id="pestGuides">
+                <!-- Pest control guides will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section id="sustainable-farming" class="guides-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sustainable Farming</h2>
+                <p>Environmentally friendly farming practices</p>
+            </div>
+            <div class="guides-grid" id="sustainableGuides">
+                <!-- Sustainable farming guides will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section id="equipment-guides" class="guides-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Equipment Guides</h2>
+                <p>Get the most from your farm machinery</p>
+            </div>
+            <div class="guides-grid" id="equipmentGuides">
+                <!-- Equipment guides will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to our newsletter for the latest farming tips, weather alerts, and market updates.</p>
+                <form id="newsletterForm" class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+   
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2><i class="fas fa-leaf"></i> AgriTech</h2>
+                <p>Smart Farming Solutions</p><br>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="guides.html">Farming Guides</a></li>
+                        <li><a href="weather-forecast.html">Weather Forecast</a></li>
+                        <li><a href="forum.html">Community Forum</a></li>
+                        <li><a href="market-forecast.html">Market Insights</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</li>
+                        <li><i class="fas fa-phone"></i> 9800000000</li>
+                        <li><i class="fas fa-envelope"></i> AgriTech@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AgriTech. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/guides.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Forecasting - AgriTech</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/weather-forecast.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <header>
+      <nav class="navbar">
+          <div class="logo">
+              <h1>AgriTech</h1>
+              <span class="tagline">Smart Farming Solutions</span>
+          </div>
+          <div class="menu-toggle" id="mobile-menu">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+          </div>
+           <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="guides.html">Farming Guides</a></li>
+                <li><a href="farm-machinery.html">Machinery Guides</a></li>
+                <li><a href="weather-forecast.html" class="active">Weather Forecast</a></li>
+                <li><a href="market-forecast.html">Market Forecast</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Profile ▼</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">View Profile</a></li>
+                        <li><a href="#">Settings</a></li>
+                        <li><a href="forum.html">Community</a></li>
+                        <li><a href="#">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+      </nav>
+  </header>
+
+  <section class="weather-hero">
+      <div class="weather-hero-content">
+          <h1>Agricultural Weather Forecasting</h1>
+          <p>Make informed farming decisions with accurate, farm-specific weather data</p>
+          <div class="location-search">
+              <input type="text" id="locationSearch" placeholder="Enter your farm location">
+              <button id="searchButton"><i class="fas fa-search"></i></button>
+              <button id="useCurrentLocation"><i class="fas fa-map-marker-alt"></i></button>
+          </div>
+      </div>
+  </section>
+
+  <section class="current-weather-section">
+      <div class="container">
+          <div class="current-weather-card" id="currentWeatherCard">
+              <!-- Current weather will be populated by JavaScript -->
+              <div class="weather-loading">
+                  <i class="fas fa-spinner fa-pulse"></i>
+                  <p>Loading weather data...</p>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section class="forecast-section">
+      <div class="container">
+          <h2>7-Day Forecast</h2>
+          <div class="forecast-container" id="forecastContainer">
+              <!-- Forecast will be populated by JavaScript -->
+          </div>
+      </div>
+  </section>
+
+  <section class="weather-alerts-section">
+      <div class="container">
+          <h2>Weather Alerts</h2>
+          <div class="alerts-container" id="alertsContainer">
+              <!-- Alerts will be populated by JavaScript -->
+          </div>
+      </div>
+  </section>
+
+  <section class="weather-impact-section">
+      <div class="container">
+          <h2>Weather Impact Analysis</h2>
+          <div class="impact-tabs">
+              <button class="impact-tab active" data-crop="all">All Crops</button>
+              <button class="impact-tab" data-crop="corn">Corn</button>
+              <button class="impact-tab" data-crop="wheat">Wheat</button>
+              <button class="impact-tab" data-crop="soybeans">Soybeans</button>
+              <button class="impact-tab" data-crop="vegetables">Vegetables</button>
+          </div>
+          <div class="impact-container" id="impactContainer">
+              <!-- Impact analysis will be populated by JavaScript -->
+          </div>
+      </div>
+  </section>
+
+  <section class="weather-data-section">
+      <div class="container">
+          <div class="weather-data-header">
+              <h2>Historical Weather Data</h2>
+              <div class="date-range-selector">
+                  <label for="dateRange">Select Period:</label>
+                  <select id="dateRange">
+                      <option value="7">Last 7 Days</option>
+                      <option value="30" selected>Last 30 Days</option>
+                      <option value="90">Last 90 Days</option>
+                      <option value="365">Last Year</option>
+                  </select>
+              </div>
+          </div>
+          <div class="weather-charts">
+              <div class="chart-container">
+                  <h3>Temperature Trends</h3>
+                  <canvas id="temperatureChart"></canvas>
+              </div>
+              <div class="chart-container">
+                  <h3>Precipitation</h3>
+                  <canvas id="precipitationChart"></canvas>
+              </div>
+              <div class="chart-container">
+                  <h3>Growing Degree Days</h3>
+                  <canvas id="gddChart"></canvas>
+              </div>
+              <div class="chart-container">
+                  <h3>Soil Moisture</h3>
+                  <canvas id="soilMoistureChart"></canvas>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section class="weather-maps-section">
+      <div class="container">
+          <h2>Weather Maps</h2>
+          <div class="maps-controls">
+              <div class="map-type-selector">
+                  <button class="map-type-btn active" data-map="precipitation">Precipitation</button>
+                  <button class="map-type-btn" data-map="temperature">Temperature</button>
+                  <button class="map-type-btn" data-map="wind">Wind</button>
+                  <button class="map-type-btn" data-map="humidity">Humidity</button>
+              </div>
+              <div class="map-time-slider">
+                  <label for="timeSlider">Forecast Time:</label>
+                  <input type="range" id="timeSlider" min="0" max="24" value="0" step="3">
+                  <span id="timeDisplay">Now</span>
+              </div>
+          </div>
+          <div class="weather-map-container">
+              <div id="weatherMap">
+                  <!-- Weather map will be displayed here -->
+                  <img src="/placeholder.svg?height=400&width=800" alt="Weather Map" class="placeholder-map">
+                  <div class="map-overlay">
+                      <div class="map-legend">
+                          <h4>Precipitation (mm)</h4>
+                          <div class="legend-gradient precipitation-gradient"></div>
+                          <div class="legend-values">
+                              <span>0</span>
+                              <span>5</span>
+                              <span>10</span>
+                              <span>25</span>
+                              <span>50+</span>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section class="weather-notifications-section">
+      <div class="container">
+          <h2>Custom Weather Notifications</h2>
+          <p class="section-description">Set up personalized alerts for specific weather conditions that affect your farm operations.</p>
+          
+          <div class="notifications-container">
+              <div class="notification-settings">
+                  <h3>Alert Settings</h3>
+                  <form id="notificationForm">
+                      <div class="form-group">
+                          <label for="alertType">Alert Type</label>
+                          <select id="alertType" required>
+                              <option value="">Select Alert Type</option>
+                              <option value="frost">Frost Warning</option>
+                              <option value="precipitation">Precipitation</option>
+                              <option value="temperature">Temperature Threshold</option>
+                              <option value="wind">High Wind</option>
+                              <option value="humidity">Humidity Level</option>
+                          </select>
+                      </div>
+                      <div class="form-group">
+                          <label for="thresholdValue">Threshold Value</label>
+                          <input type="number" id="thresholdValue" placeholder="Enter value" required>
+                          <span id="thresholdUnit">°C</span>
+                      </div>
+                      <div class="form-group">
+                          <label for="notificationMethod">Notification Method</label>
+                          <select id="notificationMethod" required>
+                              <option value="email">Email</option>
+                              <option value="sms">SMS</option>
+                              <option value="app">App Notification</option>
+                          </select>
+                      </div>
+                      <button type="submit" class="btn btn-primary">Save Alert</button>
+                  </form>
+              </div>
+              <div class="active-notifications">
+                  <h3>Active Alerts</h3>
+                  <div class="notifications-list" id="notificationsList">
+                      <!-- Active notifications will be populated by JavaScript -->
+                      <div class="empty-notifications">
+                          <i class="fas fa-bell-slash"></i>
+                          <p>No active alerts. Set up an alert to get started.</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+
+  <footer>
+    <div class="footer-content">
+        <div class="footer-logo">
+            <h2><i class="fas fa-leaf"></i> AgriTech</h2>
+            <p>Smart Farming Solutions</p><br>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="guides.html">Farming Guides</a></li>
+                    <li><a href="weather-forecast.html">Weather Forecast</a></li>
+                    <li><a href="forum.html">Community Forum</a></li>
+                    <li><a href="market-forecast.html">Market Insights</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</li>
+                    <li><i class="fas fa-phone"></i> 9800000000</li>
+                    <li><i class="fas fa-envelope"></i> AgriTech@gmail.com</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 AgriTech. All rights reserved.</p>
+    </div>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/weather-forecast.js"></script>
+</body>
+</html>
