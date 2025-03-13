@@ -30,9 +30,9 @@
       <li class="dropdown">
         <a href="#" class="dropbtn">Profile ▼</a>
         <ul class="dropdown-content">
-          <li><a href="#">View Profile</a></li>
+          <li><a th:href="@{/profile}">View Profile</a></li>
           <li><a href="#">Settings</a></li>
-          <li><a th:href="@{forum}">Community</a></li>
+          <li><a th:href="@{/forum}">Community</a></li>
           <li><a href="#">Logout</a></li>
         </ul>
       </li>
@@ -47,7 +47,7 @@
     </p>
     <div class="cta-buttons">
       <a href="#features" class="btn btn-primary">Explore Features</a>
-      <a href="forum.html" class="btn btn-secondary">Join Community</a>
+      <a th:href="@{/forum}" class="btn btn-secondary">Join Community</a>
     </div>
   </div>
 </section>
