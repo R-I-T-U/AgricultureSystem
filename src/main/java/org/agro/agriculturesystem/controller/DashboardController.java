@@ -1,5 +1,6 @@
 package org.agro.agriculturesystem.controller;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -36,8 +37,22 @@ public class DashboardController {
     }
 
     // for admin
+    @GetMapping("/login")
+    public String showLoginPage() {
+        return "login";
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/login";
+    }
+
     @GetMapping("/adminDashboard")
-    public String adminDashboard(){
+    public String adminDashboard(HttpSession session){
+        if (session.getAttribute("userId") == null) {
+            return "redirect:/login";
+        }
         return "admin/dashboard";
     }
 
@@ -74,5 +89,13 @@ public class DashboardController {
     @GetMapping("settings")
     public String settings(){
         return "admin/settings";
+    }
+
+    @GetMapping("/profile")
+    public String profile(HttpSession session) {
+        if (session.getAttribute("userId") == null) {
+            return "redirect:/login";
+        }
+        return "profile";
     }
 }
