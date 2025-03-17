@@ -36,7 +36,11 @@ public class DashboardController {
         return "forum";
     }
 
-    // for admin
+    @GetMapping("/register")
+    public String showRegisterPage() {
+        return "register";
+    }
+
     @GetMapping("/login")
     public String showLoginPage() {
         return "login";
@@ -45,13 +49,15 @@ public class DashboardController {
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();
-        return "redirect:/login";
+        return "login";
     }
+
+    // for admin
 
     @GetMapping("/adminDashboard")
     public String adminDashboard(HttpSession session){
         if (session.getAttribute("userId") == null) {
-            return "redirect:/login";
+            return "admin/login";
         }
         return "admin/dashboard";
     }
