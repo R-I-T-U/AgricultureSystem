@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farmer Community Forums - AgriTech</title>
+    <title>Farmer Community Forums - KrishiTech</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" th:href="@{/css/forum.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -12,7 +12,7 @@
     <header>
         <nav class="navbar">
             <div class="logo">
-                <h1>AgriTech</h1>
+                <h1>KrishiTech</h1>
                 <span class="tagline">Smart Farming Solutions</span>
             </div>
             <div class="menu-toggle" id="mobile-menu">
@@ -26,14 +26,20 @@
                 <li><a th:href="@{/machinery}">Machinery</a></li>
                 <li><a th:href="@{/weatherForecast}">Weather</a></li>
                 <li><a th:href="@{/marketForecast}">Market</a></li>
-                <li class="dropdown">
+                <!-- Show Profile Dropdown If User Is Logged In -->
+                <li class="dropdown" th:if="${session.userId}">
                     <a href="#" class="dropbtn">Profile ▼</a>
                     <ul class="dropdown-content">
-                        <li><a href="#">View Profile</a></li>
+                        <li><a th:href="@{/profile}">View Profile</a></li>
                         <li><a href="#">Settings</a></li>
-                        <li><a href="forum.html" class="active">Community</a></li>
-                        <li><a href="#">Logout</a></li>
+                        <li><a th:href="@{/forum}">Community</a></li>
+                        <li><a th:href="@{/logout}">Logout</a></li>
                     </ul>
+                </li>
+
+                <!-- Show Login Option If User Is NOT Logged In -->
+                <li th:if="${session.userId == null}">
+                    <a th:href="@{/login}">Login</a>
                 </li>
             </ul>
         </nav>
@@ -204,7 +210,7 @@
     <footer>
         <div class="footer-content">
             <div class="footer-logo">
-                <h2><i class="fas fa-leaf"></i> AgriTech</h2>
+                <h2><i class="fas fa-leaf"></i> KrishiTech</h2>
                 <p>Smart Farming Solutions</p><br>
                 <div class="social-links">
                     <a href="#"><i class="fab fa-facebook"></i></a>
@@ -228,7 +234,7 @@
                     <ul>
                         <li><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</li>
                         <li><i class="fas fa-phone"></i> 9800000000</li>
-                        <li><i class="fas fa-envelope"></i> AgriTech@gmail.com</li>
+                        <li><i class="fas fa-envelope"></i> KrishiTech@gmail.com</li>
                     </ul>
                 </div>
                 <div class="footer-column">
@@ -242,7 +248,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 AgriTech. All rights reserved.</p>
+            <p>&copy; 2025 KrishiTech. All rights reserved.</p>
         </div>
     </footer>
 
