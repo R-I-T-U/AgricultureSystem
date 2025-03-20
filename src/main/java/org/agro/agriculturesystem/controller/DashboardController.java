@@ -63,44 +63,65 @@ public class DashboardController {
     }
 
     @GetMapping("/users")
-    public String users() {
+    public String users(HttpSession session) {
+        if (session.getAttribute("userId") == null) {
+            return "admin/login";
+        }
         return "admin/users";
     }
 
     @GetMapping("/content")
-    public String content() {
+    public String content(HttpSession session) {
+        if (session.getAttribute("userId") == null) {
+            return "admin/login";
+        }
         return "admin/content";
     }
 
     @GetMapping("adminGuides")
-    public String adminGuides(){
+    public String adminGuides(HttpSession session) {
+        if (session.getAttribute("userId") == null) {
+            return "admin/login";
+        }
         return "admin/guides";
     }
 
     @GetMapping("forums")
-    public String forums(){
+    public String forums(HttpSession session) {
+        if (session.getAttribute("userId") == null) {
+            return "admin/login";
+        }
         return "admin/forums";
     }
 
     @GetMapping("marketData")
-    public String marketData(){
+    public String marketData(HttpSession session) {
+        if (session.getAttribute("userId") == null) {
+            return "admin/login";
+        }
         return "admin/market-data";
     }
 
     @GetMapping("adminMachinery")
-    public String adminMachinery(){
+    public String adminMachinery(HttpSession session) {
+        if (session.getAttribute("userId") == null) {
+            return "admin/login";
+        }
         return "admin/machinery";
     }
 
     @GetMapping("settings")
-    public String settings(){
+    public String settings(HttpSession session) {
+        if (session.getAttribute("userId") == null) {
+            return "admin/login";
+        }
         return "admin/settings";
     }
 
     @GetMapping("/profile")
     public String profile(HttpSession session) {
         if (session.getAttribute("userId") == null) {
-            return "redirect:/login";
+            return "login";
         }
         return "profile";
     }
