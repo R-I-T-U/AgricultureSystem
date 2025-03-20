@@ -1,36 +1,32 @@
 package org.agro.agriculturesystem.controller;
 
-
-import ch.qos.logback.core.model.Model;
-import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.model.User;
 import org.agro.agriculturesystem.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-@Controller
+@RestController
 @RequestMapping("/auth")
 public class AuthController {
+
     @Autowired
     private UserService userService;
 
+    // User Registration Endpoint
     @PostMapping("/register")
-    public String registerUser(@RequestParam String name, @RequestParam String email, @RequestParam String password, Model model) {
-        User user = new User(name, email, password);
-        userService.saveUser(user);
-        return "redirect:/login";
+    public ResponseEntity<User> registerUser(@RequestParam String name,
+                                             @RequestParam String email,
+                                             @RequestParam String password) {
+        User user = userService.registerUser(name, email, password);
+        return ResponseEntity.ok(user);
     }
 
-    @PostMapping("/login")
-    public String loginUser(@RequestParam String name, @RequestParam String email, @RequestParam String password, HttpSession session) {
-        User user = userService.findUserByEmail(email);
-        if (user != null && user.getPassword().equals(password)) {
-            session.setAttribute("userId", user.getId());
-            return "redirect:/profile";
-        }
-        return "redirect:/login?error";
-    }
+    // User Login Endpoint
+//    @PostMapping("/login")
+//    public ResponseEntity<User> loginUser(@RequestParam String email,
+//                                          @RequestParam String password) {
+//        User user = userService.authenticateUser(email, password);
+//        return ResponseEntity.ok(user);
+//    }
 }
