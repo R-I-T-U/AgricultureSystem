@@ -43,7 +43,7 @@
     <div class="login-form-container">
         <h2>Sign Up</h2>
 
-        <form id="RegisterForm" class="login-form">
+        <form id="RegisterForm" class="login-form" th:action ="@{/register}" th:object="${user}" method="post" role="form">
             <div class="form-group">
                 <label for="name">Name</label>
                 <div class="input-with-icon">

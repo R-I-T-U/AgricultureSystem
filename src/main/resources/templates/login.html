@@ -45,7 +45,7 @@
     <div class="login-form-container">
       <h2>Sign In</h2>
 
-      <form id="LoginForm" class="login-form">
+      <form id="LoginForm" class="login-form" th:action = "@{/login}" th:object="${user}" method="post" role="form">
         <div class="form-group">
           <label for="email">Email</label>
           <div class="input-with-icon">
