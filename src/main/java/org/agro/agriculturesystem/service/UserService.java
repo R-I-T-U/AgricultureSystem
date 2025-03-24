@@ -1,5 +1,6 @@
 package org.agro.agriculturesystem.service;
 
+import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import org.agro.agriculturesystem.dto.UserDTO;
 import org.agro.agriculturesystem.model.User;
@@ -25,7 +26,6 @@ public class UserService {
     @Transactional
     public User registerUser(UserDTO userDTO) {
         try {
-            logger.info("Registering user: {}", userDTO.getEmail());
 
             if (userRepository.findByEmail(userDTO.getEmail()).isPresent()) {
                 logger.error("Email is already in use: {}", userDTO.getEmail());
@@ -40,7 +40,6 @@ public class UserService {
             user.setJoinedDate(LocalDate.now());
 
             User savedUser = userRepository.save(user);
-            logger.info("User saved with ID: {}", savedUser.getId());
             return savedUser;
         } catch (Exception e) {
             logger.error("Error registering user: {}", e.getMessage(), e);
@@ -48,24 +47,29 @@ public class UserService {
         }
     }
 
-    public User loginUser(String email, String password) {
-        try{
-            logger.info("Attempt to Login user: {}", email);
+    public User loginUser(String email, String password, HttpSession session) {
+        try {
+            logger.info("Attempting login for user: {}", email);
+
             Optional<User> userOptional = userRepository.findByEmail(email);
             if (userOptional.isEmpty()) {
                 logger.error("User not found with email: {}", email);
-                throw new RuntimeException("User not found");
+                throw new RuntimeException("User not found!");
             }
+
             User user = userOptional.get();
+
             if (!passwordEncoder.matches(password, user.getPassword())) {
-                logger.error("Wrong password for user: {}", email);
-                throw new RuntimeException("Wrong password");
+                logger.error("Invalid password for user: {}", email);
+                throw new RuntimeException("Invalid password!");
             }
-            logger.info("User successfully logged in: {}", email);
-            return user;
-        }
-        catch(Exception e){
-            logger.error("Error logging in: {}", e.getMessage());
+            session.setAttribute("userId", user.getId());
+            System.out.println("id is "+user.getId());
+
+            logger.info("Login successful for user: {}", email);
+            return user; // Return the authenticated user
+        } catch (Exception e) {
+            logger.error("Error during login: {}", e.getMessage(), e);
             throw e;
         }
     }

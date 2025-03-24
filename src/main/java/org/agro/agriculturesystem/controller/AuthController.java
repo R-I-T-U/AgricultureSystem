@@ -1,5 +1,6 @@
 package org.agro.agriculturesystem.controller;
 
+import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.dto.UserDTO;
 import org.agro.agriculturesystem.model.User;
 import org.agro.agriculturesystem.service.UserService;
@@ -26,10 +27,10 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public String loginUser(@RequestParam String email, @RequestParam String password) {
+    public String loginUser(@RequestParam String email, @RequestParam String password, HttpSession session) {
         try {
-            userService.loginUser(email, password);
-            return "redirect:/login?success";
+            userService.loginUser(email, password, session);
+            return "index";
         } catch (Exception e) {
             return "redirect:/login?error=" + e.getMessage();
         }
