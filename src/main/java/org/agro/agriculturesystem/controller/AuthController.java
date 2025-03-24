@@ -2,10 +2,8 @@ package org.agro.agriculturesystem.controller;
 
 import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.dto.UserDTO;
-import org.agro.agriculturesystem.model.User;
 import org.agro.agriculturesystem.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,5 +34,13 @@ public class AuthController {
         }
     }
 
-
+    @PostMapping("/adminLogin")
+    public String loginAdmin(@RequestParam String email, @RequestParam String password, HttpSession session) {
+        try {
+            userService.loginUser(email, password, session);
+            return "admin/dashboard";
+        } catch (Exception e) {
+            return "redirect:/login?error=" + e.getMessage();
+        }
+    }
 }

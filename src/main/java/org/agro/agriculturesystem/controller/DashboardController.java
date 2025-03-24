@@ -56,15 +56,16 @@ public class DashboardController {
 
     @GetMapping("/adminDashboard")
     public String adminDashboard(HttpSession session){
-        if (session.getAttribute("userId") == null) {
+        if (session.getAttribute("userId") == null || !"ADMIN".equals(session.getAttribute("role"))) {
             return "admin/login";
         }
+
         return "admin/dashboard";
     }
 
     @GetMapping("/users")
     public String users(HttpSession session) {
-        if (session.getAttribute("userId") == null) {
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";
         }
         return "admin/users";
@@ -72,7 +73,7 @@ public class DashboardController {
 
     @GetMapping("/content")
     public String content(HttpSession session) {
-        if (session.getAttribute("userId") == null) {
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";
         }
         return "admin/content";
@@ -80,7 +81,7 @@ public class DashboardController {
 
     @GetMapping("adminGuides")
     public String adminGuides(HttpSession session) {
-        if (session.getAttribute("userId") == null) {
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";
         }
         return "admin/guides";
@@ -88,7 +89,7 @@ public class DashboardController {
 
     @GetMapping("forums")
     public String forums(HttpSession session) {
-        if (session.getAttribute("userId") == null) {
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";
         }
         return "admin/forums";
@@ -96,7 +97,7 @@ public class DashboardController {
 
     @GetMapping("marketData")
     public String marketData(HttpSession session) {
-        if (session.getAttribute("userId") == null) {
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";
         }
         return "admin/market-data";
@@ -104,7 +105,7 @@ public class DashboardController {
 
     @GetMapping("adminMachinery")
     public String adminMachinery(HttpSession session) {
-        if (session.getAttribute("userId") == null) {
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";
         }
         return "admin/machinery";
@@ -112,7 +113,7 @@ public class DashboardController {
 
     @GetMapping("settings")
     public String settings(HttpSession session) {
-        if (session.getAttribute("userId") == null) {
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";
         }
         return "admin/settings";
@@ -120,7 +121,7 @@ public class DashboardController {
 
     @GetMapping("/profile")
     public String profile(HttpSession session) {
-        if (session.getAttribute("userId") == null) {
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "login";
         }
         return "profile";
