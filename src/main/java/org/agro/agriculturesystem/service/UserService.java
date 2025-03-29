@@ -71,7 +71,7 @@ public class UserService {
             System.out.println("id is " + user.getId());
 
             logger.info("Login successful for user: {}", email);
-            return user; // Return the authenticated user
+            return user;
         } catch (Exception e) {
             logger.error("Error during login: {}", e.getMessage(), e);
             throw e;
@@ -89,22 +89,22 @@ public class UserService {
                         return new UsernameNotFoundException("Invalid credentials");
                     });
 
-            // 2. Verify ADMIN role
+            // 🚨 FIRST CHECK ROLE BEFORE PASSWORD
             if (!"ADMIN".equals(user.getRole())) {
                 logger.warn("Unauthorized access attempt by non-admin user: {}", email);
                 throw new AccessDeniedException("Administrator access only");
             }
 
-            // 3. Verify password
+            // 2. Verify password
             if (!passwordEncoder.matches(password, user.getPassword())) {
                 logger.error("Invalid password attempt for admin: {}", email);
                 throw new BadCredentialsException("Invalid credentials");
             }
 
-            // 4. Set session attributes
+            // 3. Set session attributes
             session.setAttribute("userId", user.getId());
             session.setAttribute("role", user.getRole());
-            session.setMaxInactiveInterval(30 * 60); // 30 minute session timeout
+            session.setMaxInactiveInterval(30 * 60);
 
             logger.info("Admin login successful for: {} (ID: {})", email, user.getId());
             return user;
@@ -114,6 +114,7 @@ public class UserService {
             throw e;
         }
     }
+
 }
 
     
