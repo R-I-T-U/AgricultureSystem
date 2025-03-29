@@ -37,7 +37,7 @@ public class AuthController {
     @PostMapping("/adminLogin")
     public String loginAdmin(@RequestParam String email, @RequestParam String password, HttpSession session) {
         try {
-            userService.loginUser(email, password, session);
+            userService.loginAdmin(email, password, session);
             return "admin/dashboard";
         } catch (Exception e) {
             return "redirect:/login?error=" + e.getMessage();
