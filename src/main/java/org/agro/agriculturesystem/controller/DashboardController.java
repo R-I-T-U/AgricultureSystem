@@ -56,74 +56,73 @@ public class DashboardController {
 
     @GetMapping("/adminDashboard")
     public String adminDashboard(HttpSession session){
-        if (session.getAttribute("userId") == null || !"ADMIN".equals(session.getAttribute("role"))) {
-            return "admin/login";
-        }
-
+//        if (session.getAttribute("userId") == null || !"ADMIN".equals(session.getAttribute("role"))) {
+//            return "admin/login";
+//        }
         return "admin/dashboard";
     }
 
     @GetMapping("/users")
     public String users(HttpSession session) {
-        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-            return "admin/login";
-        }
+//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+//            return "admin/login";
+//        }
         return "admin/users";
     }
 
     @GetMapping("/content")
     public String content(HttpSession session) {
-        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-            return "admin/login";
-        }
+//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+//            return "admin/login";
+//        }
         return "admin/content";
     }
 
     @GetMapping("adminGuides")
     public String adminGuides(HttpSession session) {
-        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-            return "admin/login";
-        }
+//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+//            return "admin/login";
+//        }
         return "admin/guides";
     }
 
     @GetMapping("forums")
     public String forums(HttpSession session) {
-        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-            return "admin/login";
-        }
+//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+//            return "admin/login";
+//        }
         return "admin/forums";
     }
 
     @GetMapping("marketData")
     public String marketData(HttpSession session) {
-        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-            return "admin/login";
-        }
+//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+//            return "admin/login";
+//        }
         return "admin/market-data";
     }
 
     @GetMapping("adminMachinery")
     public String adminMachinery(HttpSession session) {
-        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-            return "admin/login";
-        }
+//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+//            return "admin/login";
+//        }
         return "admin/machinery";
     }
 
     @GetMapping("settings")
     public String settings(HttpSession session) {
-        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-            return "admin/login";
-        }
+//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+//            return "admin/login";
+//        }
         return "admin/settings";
     }
 
     @GetMapping("/profile")
     public String profile(HttpSession session) {
-        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-            return "login";
-        }
+//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+//            return "login";
+//        }
         return "profile";
     }
 }
