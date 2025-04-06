@@ -1,8 +1,13 @@
 package org.agro.agriculturesystem.controller;
 
 import jakarta.servlet.http.HttpSession;
+import org.agro.agriculturesystem.dto.GuideDTO;
+import org.agro.agriculturesystem.model.GuideCategory;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+
+import java.util.List;
 
 @Controller
 public class DashboardController {
@@ -76,14 +81,6 @@ public class DashboardController {
 //            return "admin/login";
 //        }
         return "admin/content";
-    }
-
-    @GetMapping("adminGuides")
-    public String adminGuides(HttpSession session) {
-//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-//            return "admin/login";
-//        }
-        return "admin/guides";
     }
 
     @GetMapping("forums")

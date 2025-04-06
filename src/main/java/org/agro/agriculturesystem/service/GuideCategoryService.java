@@ -44,4 +44,29 @@ public class GuideCategoryService {
     public List<GuideCategory> getAllCategories() {
         return guideCatRepo.findAll();
     }
+
+    @Transactional
+    public void deleteGuideCategory(int id) throws CategoryDeletionException {
+        GuideCategory category = guideCatRepo.findById(id)
+                .orElseThrow(() -> new CategoryDeletionException("Category not found with id: " + id));
+
+        // Business rule: Can't delete if it has guides
+        if (category.getGuidesCount() > 0) {
+            throw new CategoryDeletionException(
+                    "Cannot delete category with existing guides. Move or delete guides first.");
+        }
+
+        try {
+            guideCatRepo.delete(category);
+            log.info("Deleted category ID: {}, Name: {}", id, category.getName());
+        } catch (Exception e) {
+            log.error("Error deleting category ID: {}", id, e);
+            throw new CategoryDeletionException("Database error while deleting category");
+        }
+    }
+    public class CategoryDeletionException extends Exception {
+        public CategoryDeletionException(String message) {
+            super(message);
+        }
+    }
 }
