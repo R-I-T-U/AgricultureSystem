@@ -216,3 +216,50 @@ function initCharts() {
   }
 }
 
+function deleteGuideCategory(button) {
+  const categoryId = button.getAttribute('data-id');
+
+  Swal.fire({
+    title: 'Are you sure?',
+    text: "You won't be able to revert this!",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Yes, delete it!'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      // AJAX delete request
+      fetch('/admin/deleteGuideCategory/' + categoryId, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-TOKEN': document.querySelector('meta[name="_csrf"]').content
+        }
+      })
+          .then(response => {
+            if (!response.ok) {
+              return response.json().then(err => { throw new Error(err.message); });
+            }
+            return response.json();
+          })
+          .then(data => {
+            Swal.fire(
+                'Deleted!',
+                'Your category has been deleted.',
+                'success'
+            ).then(() => {
+              // Reload the page or remove the row
+              window.location.reload();
+            });
+          })
+          .catch(error => {
+            Swal.fire(
+                'Error!',
+                error.message,
+                'error'
+            );
+          });
+    }
+  });
+}
