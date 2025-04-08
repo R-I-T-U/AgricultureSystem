@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class GuideCategoryService {
@@ -69,4 +70,25 @@ public class GuideCategoryService {
             super(message);
         }
     }
+
+    //hjj
+    public GuideCategory getCategoryById(int id) {
+        return guideCatRepo.findById(id).orElseThrow(() -> new RuntimeException("Category not found"));
+    }
+
+    @Transactional
+    public void updateGuideCategory(int id, GuideDTO dto) {
+        GuideCategory category = guideCatRepo.findById(id)
+                .orElseThrow(() -> new RuntimeException("Category not found"));
+
+        category.setName(dto.getName());
+        category.setDescription(dto.getDescription());
+        category.setStatus(dto.getStatus());
+        category.setCreatedAt(LocalDateTime.now());
+
+        guideCatRepo.save(category);
+    }
+
+
+
 }
