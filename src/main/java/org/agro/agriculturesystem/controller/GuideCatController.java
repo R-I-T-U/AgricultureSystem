@@ -46,27 +46,27 @@ public class GuideCatController {
         return "admin/guides";
     }
 
+    // DELETE category
     @DeleteMapping("/deleteGuideCategory/{id}")
-    @ResponseBody
-    public ResponseEntity<?> deleteGuideCategory(@PathVariable("id") int id,
-                                                 @RequestHeader("X-CSRF-TOKEN") String csrfToken) {
+    public ResponseEntity<String> deleteGuideCategory(@PathVariable int id) {
         try {
             guideCategoryService.deleteGuideCategory(id);
-            return ResponseEntity.ok().body(Map.of(
-                    "status", "success",
-                    "message", "Category deleted successfully"
-            ));
-        } catch (GuideCategoryService.CategoryDeletionException e) {
-            return ResponseEntity.badRequest().body(Map.of(
-                    "status", "error",
-                    "message", e.getMessage()
-            ));
+            return ResponseEntity.ok("Category deleted successfully");
         } catch (Exception e) {
-            return ResponseEntity.internalServerError().body(Map.of(
-                    "status", "error",
-                    "message", "Failed to delete category"
-            ));
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error: " + e.getMessage());
         }
+    }
+
+    @GetMapping("/getGuideCategory/{id}")
+    @ResponseBody
+    public GuideCategory getGuideCategoryById(@PathVariable int id) {
+        return guideCategoryService.getCategoryById(id);
+    }
+    @PostMapping("/updateGuideCategory/{id}")
+    public String updateCategory(@PathVariable int id, @ModelAttribute("guide") GuideDTO guideDTO) {
+        guideCategoryService.updateGuideCategory(id, guideDTO);
+        return "redirect:/adminGuides";
     }
 
 }
