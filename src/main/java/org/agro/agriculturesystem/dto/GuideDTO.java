@@ -9,5 +9,6 @@ public class GuideDTO {
     public String name;
     public String description;
     public int guidesCount = 0;
-    public String status = "Active";
+    public String status;
+    public String iconClass;
 }
