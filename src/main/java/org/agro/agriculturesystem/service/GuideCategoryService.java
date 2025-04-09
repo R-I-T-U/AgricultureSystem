@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -31,7 +32,8 @@ public class GuideCategoryService {
             guideCategory.setName(guideDTO.getName());
             guideCategory.setDescription(guideDTO.getDescription());
             guideCategory.setGuidesCount(guideDTO.getGuidesCount());
-            guideCategory.setStatus(guideDTO.getStatus());
+            guideCategory.setStatus(Objects.equals(guideDTO.getStatus(), "on") ? guideDTO.getStatus() : "off");
+            guideCategory.setIconClass(guideDTO.getIconClass());
             guideCategory.setCreatedAt(LocalDateTime.now());
 
             return guideCatRepo.save(guideCategory);
@@ -78,17 +80,14 @@ public class GuideCategoryService {
 
     @Transactional
     public void updateGuideCategory(int id, GuideDTO dto) {
-        GuideCategory category = guideCatRepo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Category not found"));
+        GuideCategory category = guideCatRepo.findById(id).orElseThrow(() -> new RuntimeException("Category not found"));
 
         category.setName(dto.getName());
         category.setDescription(dto.getDescription());
-        category.setStatus(dto.getStatus());
+        category.setStatus(Objects.equals(dto.getStatus(), "on") ? dto.getStatus() : "off");
         category.setCreatedAt(LocalDateTime.now());
+        category.setIconClass(dto.getIconClass());
 
         guideCatRepo.save(category);
     }
-
-
-
 }

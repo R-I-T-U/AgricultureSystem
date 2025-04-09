@@ -160,6 +160,7 @@
             <table class="admin-table">
               <thead>
                 <tr>
+                  <th>Icon</th>
                   <th>Category Name</th>
                   <th>Description</th>
                   <th>Guides Count</th>
@@ -169,10 +170,13 @@
               </thead>
               <tbody>
                 <tr th:each="category: ${categories}">
+                  <td> <i th:class="${category.iconClass}"></i></td>
                   <td th:text="${category.name}"></td>
                   <td th:text="${category.description}"></td>
                   <td th:text="${category.guidesCount}"></td>
-                  <td><span class="admin-status active" th:text="${category.status == 'on' ? 'Active' : 'Inactive'}"></span></td>
+                  <td><span class="admin-status" th:classappend="${category.status == 'on'} ? ' active' : ' inactive'"
+                            th:text="${category.status == 'on'} ? 'Active' : 'Inactive'"></span></td>
+
                   <td>
                     <div class="admin-table-actions">
                       <button th:onclick="'editCategory(' + ${category.id} + ')'" class="admin-table-action edit">
@@ -533,6 +537,10 @@
             <textarea id="categoryDescription" rows="3" name="description"></textarea>
           </div>
           <div class="admin-form-group">
+            <label for="CategoryIcon">Icon</label>
+            <input type="text" id="CategoryIcon" name="iconClass" placeholder="For eg: fas fa-seedling">
+          </div>
+          <div class="admin-form-group">
             <label class="admin-switch">
               <input type="checkbox" id="categoryStatus" name="status" checked>
               <span class="admin-slider round"></span>
@@ -664,6 +672,7 @@
                 // Set form values
                 document.getElementById('categoryName').value = data.name;
                 document.getElementById('categoryDescription').value = data.description;
+                document.getElementById('CategoryIcon').value = data.iconClass;
                 document.getElementById('categoryStatus').checked = data.status === 'on';
                 document.getElementById('editId').value = data.id;
 
