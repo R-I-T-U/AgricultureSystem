@@ -1,7 +1,7 @@
 package org.agro.agriculturesystem.service;
 
 import jakarta.transaction.Transactional;
-import org.agro.agriculturesystem.dto.GuideDTO;
+import org.agro.agriculturesystem.dto.GuideCatDTO;
 import org.agro.agriculturesystem.model.GuideCategory;
 import org.agro.agriculturesystem.repository.GuideCatRepo;
 import org.slf4j.Logger;
@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 
 @Service
 public class GuideCategoryService {
@@ -21,7 +20,7 @@ public class GuideCategoryService {
     private GuideCatRepo guideCatRepo;
 
     @Transactional
-    public GuideCategory saveGuideCat(GuideDTO guideDTO) {
+    public GuideCategory saveGuideCat(GuideCatDTO guideDTO) {
         try{
             if(guideCatRepo.findByName(guideDTO.getName()).isPresent()){
                 log.error("Category name is already in use: {}", guideDTO.getName());
@@ -79,7 +78,7 @@ public class GuideCategoryService {
     }
 
     @Transactional
-    public void updateGuideCategory(int id, GuideDTO dto) {
+    public void updateGuideCategory(int id, GuideCatDTO dto) {
         GuideCategory category = guideCatRepo.findById(id).orElseThrow(() -> new RuntimeException("Category not found"));
 
         category.setName(dto.getName());

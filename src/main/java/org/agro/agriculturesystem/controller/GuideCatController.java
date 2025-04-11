@@ -1,7 +1,7 @@
 package org.agro.agriculturesystem.controller;
 
 import jakarta.servlet.http.HttpSession;
-import org.agro.agriculturesystem.dto.GuideDTO;
+import org.agro.agriculturesystem.dto.GuideCatDTO;
 import org.agro.agriculturesystem.model.GuideCategory;
 import org.agro.agriculturesystem.service.GuideCategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,10 +10,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
-import java.util.Map;
 
 @Controller
 public class GuideCatController {
@@ -22,7 +20,7 @@ public class GuideCatController {
     private GuideCategoryService guideCategoryService;
 
     @PostMapping("/addGuideCategory")
-    public String addGuideCatgory(@ModelAttribute("guide") GuideDTO guideDTO) {
+    public String addGuideCatgory(@ModelAttribute("guide") GuideCatDTO guideDTO) {
         try{
             guideCategoryService.saveGuideCat(guideDTO);
             return "redirect:/adminGuides";
@@ -40,9 +38,9 @@ public class GuideCatController {
     public String adminGuides(Model model, HttpSession session) {
         List<GuideCategory> categories = guideCategoryService.getAllCategories();
         model.addAttribute("categories", categories);
-//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-//            return "admin/login";
-//        }
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+            return "admin/login";
+        }
         return "admin/guides";
     }
 
@@ -64,7 +62,7 @@ public class GuideCatController {
         return guideCategoryService.getCategoryById(id);
     }
     @PostMapping("/updateGuideCategory/{id}")
-    public String updateCategory(@PathVariable int id, @ModelAttribute("guide") GuideDTO guideDTO) {
+    public String updateCategory(@PathVariable int id, @ModelAttribute("guide") GuideCatDTO guideDTO) {
         guideCategoryService.updateGuideCategory(id, guideDTO);
         return "redirect:/adminGuides";
     }
