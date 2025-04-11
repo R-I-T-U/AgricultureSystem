@@ -2,13 +2,11 @@ package org.agro.agriculturesystem.dto;
 
 import lombok.Data;
 
-import java.time.LocalDateTime;
-
 @Data
-public class GuideDTO {
+public class GuideCatDTO {
     public String name;
     public String description;
-    public int guidesCount = 0;
+    public int guidesCount;
     public String status;
     public String iconClass;
 }
