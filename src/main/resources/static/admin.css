@@ -740,7 +740,15 @@
     margin-top: 1.5rem;
   }
 
+
 /* Modal Styles */
+#addGuideModal .admin-modal-content {
+  margin: 0 10px 0 12%;
+  width: 100%;
+  height: 100%;
+  max-width: 88%;
+}
+
 .admin-modal {
   display: none;
   position: fixed;

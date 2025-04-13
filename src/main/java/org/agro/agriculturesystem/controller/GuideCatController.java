@@ -38,9 +38,9 @@ public class GuideCatController {
     public String adminGuides(Model model, HttpSession session) {
         List<GuideCategory> categories = guideCategoryService.getAllCategories();
         model.addAttribute("categories", categories);
-        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-            return "admin/login";
-        }
+//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+//            return "admin/login";
+//        }
         return "admin/guides";
     }
 

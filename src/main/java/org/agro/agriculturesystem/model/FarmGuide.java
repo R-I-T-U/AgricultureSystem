@@ -57,7 +57,10 @@ public class FarmGuide {
     private LocalDateTime updatedAt;
 
     @Column(name = "is_featured")
-    private boolean isFeatured;
+    private boolean featured;
+
+    @Column(name = "featured_position")
+    private int featuredPosition;
 
     public enum GuideStatus { published, draft, pending_review }
     @Enumerated(EnumType.STRING)
