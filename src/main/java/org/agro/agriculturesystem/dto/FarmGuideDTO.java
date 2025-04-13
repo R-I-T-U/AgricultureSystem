@@ -1,0 +1,25 @@
+package org.agro.agriculturesystem.dto;
+
+import lombok.Data;
+import org.agro.agriculturesystem.model.User;
+
+import java.time.LocalDateTime;
+
+@Data
+public class FarmGuideDTO {
+    private String title;
+    private String slug;
+    private String excerpt;
+    private String content;
+    private String featuredImage;
+    private String category;
+    private String subcategory;
+    private User authorId;
+    private Integer viewCount;
+    private String metaTitle;
+    private String metaDescription;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+    private Boolean featured;
+    private String status;
+}

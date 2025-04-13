@@ -225,12 +225,12 @@
         <div class="admin-card-header">
           <h3 class="admin-card-title">Farming Guides</h3>
           <div class="admin-card-actions">
-            <a href="guide-add.html" class="btn btn-primary">
+            <button class="btn btn-primary" id="addFarmGuideBtn" type="submit">
               <i class="fas fa-plus"></i> Add New Guide
-            </a>
+            </button>
           </div>
         </div>
-        
+
         <div class="admin-table-container">
           <table class="admin-table">
             <thead>
@@ -520,6 +520,7 @@
     </main>
   </div>
 
+<!--  category adding modal-->
   <div id="addCategoryModal" class="admin-modal">
     <div class="admin-modal-content">
       <div class="admin-modal-header">
@@ -547,6 +548,51 @@
             </label>
           </div>
           <input type="hidden" id="editId" name="id">
+          <div class="admin-form-actions">
+            <button type="reset" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<!--  // for new guides addition-->
+  <div id="addGuideModal" class="admin-modal">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h3>Add New Category</h3>
+        <button class="admin-modal-close">&times;</button>
+      </div>
+      <div class="admin-modal-body">
+        <form id="addGuideForm" th:action ="@{/createFarmGuide}" method="post" th:object="${farmGuide}">
+          <div class="admin-form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" required>
+          </div>
+          <div class="admin-form-group">
+            <label for="excerpt">Excerpt</label>
+            <textarea id="excerpt" rows="3" name="excerpt"></textarea>
+          </div>
+          <div class="admin-form-group">
+            <label for="content">Content</label>
+            <textarea id="content" rows="3" name="content"></textarea>
+          </div>
+          <div class="admin-form-group">
+            <label for="featuredImage">Image</label>
+            <input type="file" id="featuredImage" name="featuredImage">
+          </div>
+
+
+
+          <div class="admin-form-group">
+            <label class="admin-switch">
+              Published <input type="radio" id="published" name="status" value="published">
+              Draft <input type="radio" id="draft" name="status" value="draft">
+              Pending Review <input type="radio" id="pending_review" name="status" value="pending_review">
+            </label>
+          </div>
+          <input type="hidden" id="editFarmId" name="id">
           <div class="admin-form-actions">
             <button type="reset" class="btn btn-secondary">Cancel</button>
             <button type="submit" class="btn btn-primary">Save</button>
@@ -641,6 +687,28 @@
             statusText.textContent = 'Inactive';
             statusText.classList.remove('active');
             statusText.classList.add('inactive');
+          }
+        });
+      }
+
+      // GuideModal functionality
+      const addGuideBtn = document.getElementById('addFarmGuideBtn');
+      const guideModal = document.getElementById('addGuideModal');
+
+      if (addGuideBtn && guideModal) {
+        addGuideBtn.addEventListener('click', () => {
+          guideModal.style.display = 'block';
+        });
+
+        closeButtons.forEach(button => {
+          button.addEventListener('click', () => {
+            guideModal.style.display = 'none';
+          });
+        });
+
+        window.addEventListener('click', (event) => {
+          if (event.target === guideModal) {
+            guideModal.style.display = 'none';
           }
         });
       }
