@@ -702,7 +702,7 @@
     font-weight: 500;
     color: var(--admin-text);
   }
-  
+
   .admin-form-group input,
   .admin-form-group select,
   .admin-form-group textarea {
@@ -740,13 +740,42 @@
     margin-top: 1.5rem;
   }
 
+.same-row{
+  display: flex;
+  justify-content: space-around;
+}
+
+.same-row .admin-form-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.same-row .admin-form-group label {
+  min-width: 100px;
+  top: 5px;
+}
+.same-row .admin-form-group input {
+  flex: 1;
+}
+
+.radio-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.radio-row label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
 
 /* Modal Styles */
 #addGuideModal .admin-modal-content {
-  margin: 0 10px 0 12%;
+  margin: 1% 0 2% 14%;
   width: 100%;
-  height: 100%;
-  max-width: 88%;
+  max-width: 80%;
 }
 
 .admin-modal {

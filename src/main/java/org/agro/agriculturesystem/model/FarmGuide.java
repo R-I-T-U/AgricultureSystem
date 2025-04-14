@@ -65,4 +65,7 @@ public class FarmGuide {
     public enum GuideStatus { published, draft, pending_review }
     @Enumerated(EnumType.STRING)
     private GuideStatus status;
+
+    @Column(name = "keywords")
+    private String keywords;
 }

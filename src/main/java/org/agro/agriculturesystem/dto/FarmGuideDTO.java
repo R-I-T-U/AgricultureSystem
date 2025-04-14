@@ -21,5 +21,7 @@ public class FarmGuideDTO {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private Boolean featured;
+    private int featuredPosition;
     private String status;
+    private String keywords;
 }
