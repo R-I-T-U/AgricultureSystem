@@ -572,7 +572,7 @@
           </div>
           <div class="admin-form-group">
             <label for="excerpt">Excerpt</label>
-            <textarea id="excerpt" rows="3" name="excerpt"></textarea>
+            <textarea id="excerpt" rows="2" name="excerpt" style="min-height: 40px;"></textarea>
           </div>
           <div class="admin-form-group">
             <label for="content">Content</label>
@@ -580,18 +580,47 @@
           </div>
           <div class="admin-form-group">
             <label for="featuredImage">Image</label>
-            <input type="file" id="featuredImage" name="featuredImage">
+            <input type="file" id="featuredImage" name="featuredImage" accept="image/*">
           </div>
 
 
 
+          <div class="same-row">
           <div class="admin-form-group">
-            <label class="admin-switch">
-              Published <input type="radio" id="published" name="status" value="published">
-              Draft <input type="radio" id="draft" name="status" value="draft">
-              Pending Review <input type="radio" id="pending_review" name="status" value="pending_review">
-            </label>
+            <label>Category</label>
+            <select>
+              <option value="">Choose Category</option>
+              <option value=""></option>
+            </select>
           </div>
+          <div class="admin-form-group">
+            <label>Subcategory</label>
+            <select>
+              <option value="">Choose Subcategory</option>
+              <option value=""></option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label>Status</label>
+            <select>
+              <option value="pending_review">Pending Review</option>
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select>
+          </div>
+          </div>
+          <div class="admin-form-group">
+            <label for="keywords">Keywords</label>
+            <input type="text" id="keywords" name="keywords">
+          </div>
+          <div class="admin-form-group">
+            <label>Is Featured?</label>
+            <div class="radio-row">
+              <label><input type="radio" name="isFeatured" value="yes"> Yes</label>
+              <label><input type="radio" name="isFeatured" value="no"> No</label>
+            </div>
+          </div>
+
           <input type="hidden" id="editFarmId" name="id">
           <div class="admin-form-actions">
             <button type="reset" class="btn btn-secondary">Cancel</button>
