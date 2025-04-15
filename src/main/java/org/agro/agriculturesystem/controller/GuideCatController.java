@@ -2,7 +2,10 @@ package org.agro.agriculturesystem.controller;
 
 import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.dto.GuideCatDTO;
+import org.agro.agriculturesystem.model.FarmGuide;
 import org.agro.agriculturesystem.model.GuideCategory;
+import org.agro.agriculturesystem.repository.FarmGuideRepo;
+import org.agro.agriculturesystem.service.FarmGuideService;
 import org.agro.agriculturesystem.service.GuideCategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -34,9 +37,19 @@ public class GuideCatController {
         this.guideCategoryService = categoryService;
     }
 
+    @Autowired
+    private FarmGuideService farmGuideService;
+
+    @Autowired
+    private FarmGuideRepo farmGuideRepo;
+
     @GetMapping("adminGuides")
     public String adminGuides(Model model, HttpSession session) {
         List<GuideCategory> categories = guideCategoryService.getAllCategories();
+        List<FarmGuide> guides = farmGuideService.getAllFarmGuides();
+        List<FarmGuide> featuredGuides = farmGuideRepo.findByFeaturedTrue();
+        model.addAttribute("featuredGuides", featuredGuides);
+        model.addAttribute("guides", guides);
         model.addAttribute("categories", categories);
 //        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
 //            return "admin/login";

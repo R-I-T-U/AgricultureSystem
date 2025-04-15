@@ -38,7 +38,7 @@ public class FarmGuide {
     private String subcategory;
 
     @ManyToOne
-    @JoinColumn(name = "author_id", nullable = false)
+    @JoinColumn(name = "author_id")
     private User authorId;
 
     @Column(name = "view_count")
