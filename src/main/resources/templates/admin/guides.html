@@ -245,13 +245,23 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Organic Pest Control Methods</td>
-                <td>Pest Control</td>
-                <td>Sarah Johnson</td>
-                <td>June 18, 2025</td>
-                <td>1,245</td>
-                <td><span class="admin-status active">Published</span></td>
+            <tbody>
+<!--            <tr th:each="category: ${categories}">-->
+<!--              <td> <i th:class="${category.iconClass}"></i></td>-->
+<!--              <td th:text="${category.name}"></td>-->
+<!--              <td th:text="${category.description}"></td>-->
+              <tr th:each="guide: ${guides}">
+                <td th:text="${guide.title}"></td>
+                <td th:text="${guide.category}"></td>
+                <td>session author name</td>
+
+                <td th:text="${#temporals.format(guide.createdAt, 'MMMM d, yyyy')}"></td>
+                <td th:text="${guide.viewCount}"></td>
+                <td>
+                  <span class="admin-status"
+                          th:classappend="${guide.status == 'published'}? ' active' : ' pending'"
+                          th:text="${guide.status == 'published'}? 'Published' : (${guide.status == 'draft'}? 'Draft' : ' Pending Review')"></span>
+                </td>
                 <td>
                   <div class="admin-table-actions">
                     <a href="guide-edit.html?id=1" class="admin-table-action edit">
@@ -266,132 +276,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
-                <td>Soil Preparation for Corn Planting</td>
-                <td>Crop Cultivation</td>
-                <td>Michael Brown</td>
-                <td>June 15, 2025</td>
-                <td>982</td>
-                <td><span class="admin-status active">Published</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <a href="guide-edit.html?id=2" class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </a>
-                    <button class="admin-table-action">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Dairy Cattle Nutrition Guide</td>
-                <td>Livestock Management</td>
-                <td>Emily Davis</td>
-                <td>June 12, 2025</td>
-                <td>876</td>
-                <td><span class="admin-status active">Published</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <a href="guide-edit.html?id=3" class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </a>
-                    <button class="admin-table-action">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Tractor Maintenance Essentials</td>
-                <td>Farm Equipment</td>
-                <td>Robert Wilson</td>
-                <td>June 10, 2025</td>
-                <td>754</td>
-                <td><span class="admin-status active">Published</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <a href="guide-edit.html?id=4" class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </a>
-                    <button class="admin-table-action">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Water Conservation Techniques</td>
-                <td>Sustainable Farming</td>
-                <td>Jennifer Lee</td>
-                <td>June 8, 2025</td>
-                <td>689</td>
-                <td><span class="admin-status active">Published</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <a href="guide-edit.html?id=5" class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </a>
-                    <button class="admin-table-action">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Greenhouse Management for Beginners</td>
-                <td>Crop Cultivation</td>
-                <td>Michael Brown</td>
-                <td>June 5, 2025</td>
-                <td>542</td>
-                <td><span class="admin-status pending">Draft</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <a href="guide-edit.html?id=6" class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </a>
-                    <button class="admin-table-action">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Poultry Housing Best Practices</td>
-                <td>Livestock Management</td>
-                <td>Emily Davis</td>
-                <td>June 3, 2025</td>
-                <td>0</td>
-                <td><span class="admin-status pending">Pending Review</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <a href="guide-edit.html?id=7" class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </a>
-                    <button class="admin-table-action">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
+
             </tbody>
           </table>
         </div>
@@ -437,8 +322,8 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Organic Pest Control Methods</td>
+              <tr th:each="featuredGuide :${featuredGuides}">
+                <td th:text="${featuredGuide.title}"></td>
                 <td>Pest Control</td>
                 <td>1</td>
                 <td>June 18, 2025</td>
@@ -456,64 +341,7 @@
                   </div>
                 </td>
               </tr>
-              <tr>
-                <td>Soil Preparation for Corn Planting</td>
-                <td>Crop Cultivation</td>
-                <td>2</td>
-                <td>June 15, 2025</td>
-                <td>
-                  <div class="admin-table-actions">
-                    <button class="admin-table-action">
-                      <i class="fas fa-arrow-up"></i>
-                    </button>
-                    <button class="admin-table-action">
-                      <i class="fas fa-arrow-down"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-times"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Dairy Cattle Nutrition Guide</td>
-                <td>Livestock Management</td>
-                <td>3</td>
-                <td>June 12, 2025</td>
-                <td>
-                  <div class="admin-table-actions">
-                    <button class="admin-table-action">
-                      <i class="fas fa-arrow-up"></i>
-                    </button>
-                    <button class="admin-table-action">
-                      <i class="fas fa-arrow-down"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-times"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Water Conservation Techniques</td>
-                <td>Sustainable Farming</td>
-                <td>4</td>
-                <td>June 8, 2025</td>
-                <td>
-                  <div class="admin-table-actions">
-                    <button class="admin-table-action">
-                      <i class="fas fa-arrow-up"></i>
-                    </button>
-                    <button class="admin-table-action" disabled>
-                      <i class="fas fa-arrow-down"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-times"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
+              </tbody>
           </table>
         </div>
       </div>
@@ -543,13 +371,13 @@
           </div>
           <div class="admin-form-group">
             <label class="admin-switch">
-              <input type="checkbox" id="categoryStatus" name="status" checked>
+              <input type="checkbox" id="categoryStatus" name="status">
               <span class="admin-slider round"></span>
             </label>
           </div>
           <input type="hidden" id="editId" name="id">
           <div class="admin-form-actions">
-            <button type="reset" class="btn btn-secondary">Cancel</button>
+            <button type="reset" class="btn btn-secondary">Clear</button>
             <button type="submit" class="btn btn-primary">Save</button>
           </div>
         </form>
@@ -561,7 +389,7 @@
   <div id="addGuideModal" class="admin-modal">
     <div class="admin-modal-content">
       <div class="admin-modal-header">
-        <h3>Add New Category</h3>
+        <h3>Add New Farming Guide</h3>
         <button class="admin-modal-close">&times;</button>
       </div>
       <div class="admin-modal-body">
@@ -572,11 +400,11 @@
           </div>
           <div class="admin-form-group">
             <label for="excerpt">Excerpt</label>
-            <textarea id="excerpt" rows="2" name="excerpt" style="min-height: 40px;"></textarea>
+            <textarea id="excerpt" rows="2" name="excerpt" style="min-height: 40px;" required></textarea>
           </div>
           <div class="admin-form-group">
             <label for="content">Content</label>
-            <textarea id="content" rows="3" name="content"></textarea>
+            <textarea id="content" rows="3" name="content" required></textarea>
           </div>
           <div class="admin-form-group">
             <label for="featuredImage">Image</label>
@@ -588,21 +416,20 @@
           <div class="same-row">
           <div class="admin-form-group">
             <label>Category</label>
-            <select>
+            <select name="category">
               <option value="">Choose Category</option>
-              <option value=""></option>
+              <option th:each="category : ${categories}"
+                      th:value="${category.name}"
+                      th:text="${category.name}">
             </select>
           </div>
-          <div class="admin-form-group">
-            <label>Subcategory</label>
-            <select>
-              <option value="">Choose Subcategory</option>
-              <option value=""></option>
-            </select>
-          </div>
+            <div class="admin-form-group">
+              <label for="subcategory">Subcategory</label>
+              <input type="text" id="subcategory" name="subcategory">
+            </div>
           <div class="admin-form-group">
             <label>Status</label>
-            <select>
+            <select name="status">
               <option value="pending_review">Pending Review</option>
               <option value="draft">Draft</option>
               <option value="published">Published</option>
@@ -616,14 +443,14 @@
           <div class="admin-form-group">
             <label>Is Featured?</label>
             <div class="radio-row">
-              <label><input type="radio" name="isFeatured" value="yes"> Yes</label>
-              <label><input type="radio" name="isFeatured" value="no"> No</label>
+              <label><input type="radio" name="isFeatured" value="true"> Yes</label>
+              <label><input type="radio" name="isFeatured" value="false" checked> No</label>
             </div>
           </div>
 
           <input type="hidden" id="editFarmId" name="id">
           <div class="admin-form-actions">
-            <button type="reset" class="btn btn-secondary">Cancel</button>
+            <button type="reset" class="btn btn-secondary">Clear</button>
             <button type="submit" class="btn btn-primary">Save</button>
           </div>
         </form>
@@ -791,8 +618,6 @@
       document.getElementById('categoryDescription').value = '';
       document.getElementById('categoryStatus').checked = true;
     });
-
-
   </script>
 </body>
 </html>

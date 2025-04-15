@@ -66,6 +66,7 @@ public class GuideCategoryService {
             throw new CategoryDeletionException("Database error while deleting category");
         }
     }
+
     public class CategoryDeletionException extends Exception {
         public CategoryDeletionException(String message) {
             super(message);

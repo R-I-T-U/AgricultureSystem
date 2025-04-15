@@ -5,9 +5,11 @@ import org.agro.agriculturesystem.model.FarmGuide;
 import org.agro.agriculturesystem.repository.FarmGuideRepo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class FarmGuideService {
@@ -18,6 +20,8 @@ public class FarmGuideService {
 //    The logger will automatically identify the class name in log messages.
 
     private static final Logger log = LoggerFactory.getLogger(FarmGuideService.class);
+
+    @Autowired
     private FarmGuideRepo farmGuideRepo;
 
     @Transactional
@@ -31,7 +35,7 @@ public class FarmGuideService {
 
             FarmGuide farmGuide = new FarmGuide();
             farmGuide.setTitle(farmGuideDTO.getTitle());
-            farmGuide.setSlug(generateSlug(farmGuideDTO.getTitle())); // Auto-generate slug
+            farmGuide.setSlug(generateSlug(farmGuideDTO.getTitle()));
             farmGuide.setExcerpt(farmGuideDTO.getExcerpt());
             farmGuide.setContent(farmGuideDTO.getContent());
             farmGuide.setFeaturedImage(farmGuideDTO.getFeaturedImage());
@@ -56,7 +60,6 @@ public class FarmGuideService {
         }
     }
 
-    // Helper: Generate a URL-friendly slug from title
     private String generateSlug(String title) {
         return title.toLowerCase()
                 .replaceAll("[^a-z0-9\\s-]", "") // Remove special chars
@@ -69,4 +72,11 @@ public class FarmGuideService {
                 status.equals("published") ||
                 status.equals("pending_review");
     }
+
+    public List<FarmGuide> getAllFarmGuides() {
+        return farmGuideRepo.findAll();
+    }
+
+
+
 }
