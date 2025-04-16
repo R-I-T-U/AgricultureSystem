@@ -1,7 +1,9 @@
 package org.agro.agriculturesystem.service;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.agro.agriculturesystem.dto.FarmGuideDTO;
 import org.agro.agriculturesystem.model.FarmGuide;
+import org.agro.agriculturesystem.model.GuideCategory;
 import org.agro.agriculturesystem.repository.FarmGuideRepo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -77,6 +79,47 @@ public class FarmGuideService {
         return farmGuideRepo.findAll();
     }
 
+   @Transactional
+    public void deleteFarmGuide(int id) {
+       FarmGuide f = farmGuideRepo.findById(id).orElseThrow(() -> new EntityNotFoundException("FarmGuide not found with id: " + id));
+       try{
+           farmGuideRepo.delete(f);
+           log.info("");
+       }catch (Exception e) {
+           log.error("Error deleting guide ID: {}", id, e);
+       }
+    }
+
+    public FarmGuide getFarmGuideById(int id) {
+        return farmGuideRepo.findById(id).orElseThrow(() -> new RuntimeException("Guide not found"));
+    }
+
+    @Transactional
+    public void updateFarmGuide(FarmGuideDTO dto, int id) {
+        FarmGuide guide = farmGuideRepo.findById(id).orElseThrow(() -> new RuntimeException("Guide not found"));
+        guide.setTitle(dto.getTitle());
+        guide.setSlug(dto.getSlug());
+        guide.setExcerpt(dto.getExcerpt());
+        guide.setContent(dto.getContent());
+        guide.setFeaturedImage(dto.getFeaturedImage());
+        guide.setCategory(dto.getCategory());
+        guide.setSubcategory(dto.getSubcategory());
+        guide.setAuthorId(dto.getAuthorId());// session bata
+        guide.setViewCount(dto.getViewCount());
+        guide.setMetaTitle(dto.getMetaTitle());
+        guide.setMetaDescription(dto.getMetaDescription());
+        guide.setUpdatedAt(LocalDateTime.now());
+        guide.setFeatured(dto.getFeatured() != null ? dto.getFeatured() : false);
+        guide.setFeaturedPosition(dto.getFeaturedPosition() + 1);
+        guide.setKeywords(dto.getKeywords());
+
+// Suggested (add validation like in add method)
+        if (dto.getStatus() != null && !isValidStatus(dto.getStatus())) {
+            throw new IllegalArgumentException("Invalid status");
+        }
+        guide.setStatus(FarmGuide.GuideStatus.valueOf(dto.getStatus()));
 
 
+        farmGuideRepo.save(guide);
+    }
 }

@@ -49,8 +49,7 @@ public class GuideCategoryService {
 
     @Transactional
     public void deleteGuideCategory(int id) throws CategoryDeletionException {
-        GuideCategory category = guideCatRepo.findById(id)
-                .orElseThrow(() -> new CategoryDeletionException("Category not found with id: " + id));
+        GuideCategory category = guideCatRepo.findById(id).orElseThrow(() -> new CategoryDeletionException("Category not found with id: " + id));
 
         // Business rule: Can't delete if it has guides
         if (category.getGuidesCount() > 0) {
@@ -60,7 +59,7 @@ public class GuideCategoryService {
 
         try {
             guideCatRepo.delete(category);
-            log.info("Deleted category ID: {}, Name: {}", id, category.getName());
+//            log.info("Deleted category ID: {}, Name: {}", id, category.getName());
         } catch (Exception e) {
             log.error("Error deleting category ID: {}", id, e);
             throw new CategoryDeletionException("Database error while deleting category");

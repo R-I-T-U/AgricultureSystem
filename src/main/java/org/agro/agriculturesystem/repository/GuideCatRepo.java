@@ -9,5 +9,4 @@ import java.util.Optional;
 @Repository
 public interface GuideCatRepo extends JpaRepository<GuideCategory, Integer> {
     Optional<GuideCategory> findByName(String name);
-
 }
