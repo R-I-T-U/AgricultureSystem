@@ -263,6 +263,12 @@
                           th:text="${guide.status == 'published'}? 'Published' : (${guide.status == 'draft'}? 'Draft' : ' Pending Review')"></span>
                 </td>
                 <td>
+<!--                  <button th:onclick="'editCategory(' + ${category.id} + ')'" class="admin-table-action edit">-->
+<!--                    <i class="fas fa-edit"></i>-->
+<!--                  </button>
+ <button th:onclick="'deleteCategory(' + ${category.id} + ')'" class="admin-table-action delete">
+                        <i class="fas fa-trash-alt"></i>
+                      </button>-->
                   <div class="admin-table-actions">
                     <a href="guide-edit.html?id=1" class="admin-table-action edit">
                       <i class="fas fa-edit"></i>

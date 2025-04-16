@@ -2,10 +2,13 @@ package org.agro.agriculturesystem.controller;
 
 import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.dto.FarmGuideDTO;
+import org.agro.agriculturesystem.dto.GuideCatDTO;
 import org.agro.agriculturesystem.model.FarmGuide;
 import org.agro.agriculturesystem.model.GuideCategory;
 import org.agro.agriculturesystem.service.FarmGuideService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -26,6 +29,30 @@ public class FarmGuideController {
         }catch (Exception e){
             return "error"+e.getMessage();
         }
+    }
+
+    // DELETE category
+    @DeleteMapping("/deleteFarmGuide/{id}")
+    public ResponseEntity<String> deleteFarmGuide(@PathVariable int id) {
+        try {
+            farmGuideService.deleteFarmGuide(id);
+            return ResponseEntity.ok("Guide deleted successfully");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("/getFarmGuide/{id}")
+    @ResponseBody
+    public FarmGuide getFarmGuideById(@PathVariable int id) {
+        return farmGuideService.getFarmGuideById(id);
+    }
+
+    @PostMapping("/updateFarmGuide/{id}")
+    public String updateFarmGuideById(@PathVariable int id, @ModelAttribute("guide") FarmGuideDTO farmGuideDTO) {
+        farmGuideService.updateFarmGuide(farmGuideDTO, id);
+        return "redirect:/adminGuides";
     }
 
 }
