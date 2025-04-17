@@ -31,7 +31,7 @@ public class FarmGuide {
     @Column(name ="featured_image")
     private String featuredImage;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String category;
 
     @Column
