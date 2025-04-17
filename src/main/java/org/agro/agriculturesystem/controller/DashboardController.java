@@ -117,4 +117,9 @@ public class DashboardController {
         }
         return "profile";
     }
+
+    @GetMapping("/readAGuide")
+    public String readAGuide() {
+        return "admin/readAGuide";
+    }
 }

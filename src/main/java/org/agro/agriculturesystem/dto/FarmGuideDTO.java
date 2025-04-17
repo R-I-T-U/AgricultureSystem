@@ -15,7 +15,7 @@ public class FarmGuideDTO {
     private String category;
     private String subcategory;
     private User authorId;
-    private Integer viewCount;
+    private Integer viewCount = 0;
     private String metaTitle;
     private String metaDescription;
     private LocalDateTime createdAt;
