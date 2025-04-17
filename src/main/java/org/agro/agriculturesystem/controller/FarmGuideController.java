@@ -1,19 +1,13 @@
 package org.agro.agriculturesystem.controller;
 
-import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.dto.FarmGuideDTO;
-import org.agro.agriculturesystem.dto.GuideCatDTO;
 import org.agro.agriculturesystem.model.FarmGuide;
-import org.agro.agriculturesystem.model.GuideCategory;
 import org.agro.agriculturesystem.service.FarmGuideService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @Controller
 public class FarmGuideController {

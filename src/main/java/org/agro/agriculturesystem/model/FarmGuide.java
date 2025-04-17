@@ -42,7 +42,7 @@ public class FarmGuide {
     private User authorId;
 
     @Column(name = "view_count")
-    private int viewCount;
+    private int viewCount =0;
 
     @Column(name = "meta_title")
     private String metaTitle;

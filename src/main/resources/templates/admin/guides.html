@@ -205,12 +205,20 @@
               <i class="fas fa-book"></i>
             </div>
             <div class="admin-stat-content">
-              <h3 class="admin-stat-value">156</h3>
+              <h3 class="admin-stat-value" th:text="${guides.size()}"></h3>
               <p class="admin-stat-label">Total Guides</p>
-              <div class="admin-stat-change positive">
+              <div th:if="${percentChange > 0}" class="admin-stat-change positive">
                 <i class="fas fa-arrow-up"></i>
-                <span>8% from last month</span>
+                <span th:text="${percentChange} + '% from last month'"> 8% from last month</span>
               </div>
+              <div th:if="${percentChange < 0}" class="admin-stat-change positive">
+                <i class="fas fa-arrow-down"></i>
+                <span th:text="${T(java.lang.Math).abs(percentChange)} + '% from last month'" style="color: red;"> 8% from last month</span>
+              </div>
+              <div th:if="${percentChange == 0}" class="admin-stat-change positive">
+                <span>No change from last month</span>
+              </div>
+
             </div>
           </div>
           
@@ -253,7 +261,6 @@
 
                 <td th:text="${#temporals.format(guide.createdAt, 'MMMM d, yyyy')}"></td>
                 <td th:text="${guide.viewCount}"></td>
-                <td th:text="${guide.status}"></td>
                 <td>
                  <span class="admin-status"
                        th:classappend="${#strings.trim(guide.status) == 'published'} ? ' active' : (${#strings.trim(guide.status) == 'draft'} ? ' inactive' : ' pending')"
@@ -414,7 +421,7 @@
           <div class="same-row">
           <div class="admin-form-group">
             <label>Category</label>
-            <select name="category">
+            <select name="category" id="category">
               <option value="">Choose Category</option>
               <option th:each="category : ${categories}"
                       th:value="${category.name}"
@@ -427,7 +434,7 @@
             </div>
           <div class="admin-form-group">
             <label>Status</label>
-            <select name="status">
+            <select name="status" id="status">
               <option value="pending_review">Pending Review</option>
               <option value="draft">Draft</option>
               <option value="published">Published</option>
@@ -617,6 +624,37 @@
                 document.getElementById('addCategoryModal').style.display = 'block';
               })
               .catch(err => alert("Failed to load category: " + err));
+    }
+
+    function editFarmGuide(id) {
+      fetch(`/getFarmGuide/${id}`)
+              .then(res => res.json())
+              .then(data => {
+                document.getElementById('title').value = data.title;
+                document.getElementById('excerpt').value = data.excerpt;
+                document.getElementById('content').value = data.content;
+                document.getElementById('featuredImage').value = data.featuredImage;
+                document.getElementById('category').value = data.category;
+                document.getElementById('subcategory').value = data.subcategory;
+                document.getElementById('status').value = data.status;
+                document.getElementById('keywords').value = data.keywords;
+                document.getElementById('editFarmId').value = data.id;
+
+                if (data.featured) {
+                  document.querySelector('input[name="isFeatured"][value="true"]').checked = true;
+                } else {
+                  document.querySelector('input[name="isFeatured"][value="false"]').checked = true;
+                }
+
+
+                // Change form action to update endpoint
+                const form = document.getElementById('addGuideForm');
+                form.action = `/updateFarmGuide/${id}`;
+
+                // Show modal
+                document.getElementById('addGuideModal').style.display = 'block';
+              })
+              .catch(err => alert("Failed to load guide: " + err));
     }
 
     // Optional: Reset form on "Cancel"
