@@ -122,4 +122,9 @@ public class FarmGuideService {
 
         farmGuideRepo.save(guide);
     }
+
+    // In FarmGuideService.java
+    public FarmGuide getFarmGuideBySlug(String slug) {
+        return farmGuideRepo.findBySlug(slug).orElseThrow(() -> new EntityNotFoundException("Guide not found"));
+    }
 }

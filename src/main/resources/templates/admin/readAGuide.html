@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farming Guides Management - KrishiTech Admin</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
-    <link rel="stylesheet" th:href="@{admin.css}">
+    <title th:text="${guide.slug} + ' | KrishiTech Admin'"></title>
+    <link rel="stylesheet" th:href="@{/admin.css}">
     <link rel="stylesheet" th:href="@{/css/guides.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
@@ -60,12 +60,12 @@
                         <span>Market Data</span>
                     </a>
                 </li>
-                <li>
-                    <a th:href="@{adminMachinery}">
-                        <i class="fas fa-tractor"></i>
-                        <span>Machinery Listings</span>
-                    </a>
-                </li>
+<!--                <li>-->
+<!--                    <a th:href="@{adminMachinery}">-->
+<!--                        <i class="fas fa-tractor"></i>-->
+<!--                        <span>Machinery Listings</span>-->
+<!--                    </a>-->
+<!--                </li>-->
             </ul>
 
             <div class="admin-sidebar-divider"></div>
@@ -298,6 +298,6 @@
 </div>
 
 <script th:src="@{admin.js}"></script>
-<script th:src="@{/js/guides.js}"></script>
+<script th:src="@{js/guides.js}"></script>
 </body>
 </html>

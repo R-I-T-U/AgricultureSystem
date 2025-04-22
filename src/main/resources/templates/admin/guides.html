@@ -59,12 +59,12 @@
               <span>Market Data</span>
             </a>
           </li>
-          <li>
-            <a th:href="@{adminMachinery}">
-              <i class="fas fa-tractor"></i>
-              <span>Machinery Listings</span>
-            </a>
-          </li>
+<!--          <li>-->
+<!--            <a th:href="@{adminMachinery}">-->
+<!--              <i class="fas fa-tractor"></i>-->
+<!--              <span>Machinery Listings</span>-->
+<!--            </a>-->
+<!--          </li>-->
         </ul>
 
         <div class="admin-sidebar-divider"></div>
@@ -272,9 +272,9 @@
                     <button th:onclick="'editFarmGuide('+${guide.id}+')'" class="admin-table-action edit">
                       <i class="fas fa-edit"></i>
                     </button>
-                    <button th:onclick="'readFarmGuide('+${guide.id}+')'" class="admin-table-action">
+                    <a th:href="@{'/guides/' + ${guide.slug}}" class="admin-table-action">
                       <i class="fas fa-eye"></i>
-                    </button>
+                    </a>
                     <button th:onclick="'deleteFarmGuide('+${guide.id}+')'" class="admin-table-action delete">
                       <i class="fas fa-trash-alt"></i>
                     </button>
@@ -453,6 +453,7 @@
             </div>
           </div>
 
+          <input type="hidden" id="slug" name="slug">
           <input type="hidden" id="editFarmId" name="id">
           <div class="admin-form-actions">
             <button type="reset" class="btn btn-secondary">Clear</button>
@@ -646,6 +647,9 @@
                   document.querySelector('input[name="isFeatured"][value="false"]').checked = true;
                 }
 
+                const slug = generateSlug(data.title);
+                document.getElementById('slug').value = slug;
+
 
                 // Change form action to update endpoint
                 const form = document.getElementById('addGuideForm');
@@ -655,6 +659,15 @@
                 document.getElementById('addGuideModal').style.display = 'block';
               })
               .catch(err => alert("Failed to load guide: " + err));
+    }
+
+
+    // Helper function to generate slug (matches Java backend logic)
+    function generateSlug(title) {
+      return title.toLowerCase()
+              .replace(/[^a-z0-9\s-]/g, "")  // Remove special chars
+              .replace(/\s+/g, "-")          // Replace spaces with hyphens
+              .replace(/-+/g, "-");           // Collapse multiple hyphens
     }
 
     // Optional: Reset form on "Cancel"

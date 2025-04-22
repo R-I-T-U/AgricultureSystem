@@ -2,6 +2,7 @@ package org.agro.agriculturesystem.service;
 
 import jakarta.transaction.Transactional;
 import org.agro.agriculturesystem.dto.GuideCatDTO;
+import org.agro.agriculturesystem.model.FarmGuide;
 import org.agro.agriculturesystem.model.GuideCategory;
 import org.agro.agriculturesystem.repository.GuideCatRepo;
 import org.slf4j.Logger;
@@ -89,4 +90,5 @@ public class GuideCategoryService {
 
         guideCatRepo.save(category);
     }
+
 }
