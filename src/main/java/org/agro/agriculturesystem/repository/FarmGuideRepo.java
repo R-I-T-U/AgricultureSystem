@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface FarmGuideRepo extends JpaRepository<FarmGuide, Integer> {
     Optional<FarmGuide> findByTitle(String title);
     List<FarmGuide> findByFeaturedTrue();
+    Optional<FarmGuide> findBySlug(String slug);
 }

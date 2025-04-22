@@ -25,7 +25,7 @@ public class FarmGuide {
     @Column
     private String excerpt;
 
-    @Lob
+    @Column
     private String content;
 
     @Column(name ="featured_image")

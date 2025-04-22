@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
@@ -49,4 +50,10 @@ public class FarmGuideController {
         return "redirect:/adminGuides";
     }
 
+    @GetMapping("/guides/{slug}")
+    public String viewGuideBySlug(@PathVariable String slug, Model model) {
+        FarmGuide guide = farmGuideService.getFarmGuideBySlug(slug);
+        model.addAttribute("guide", guide);
+        return "admin/readAGuide";
+    }
 }

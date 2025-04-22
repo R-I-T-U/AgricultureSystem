@@ -23,7 +23,7 @@
           <ul class="nav-menu">
               <li><a th:href="@{/}">Home</a></li>
               <li><a th:href="@{/guides}">Farming Guides</a></li>
-              <li><a th:href="@{/machinery}">Machinery</a></li>
+<!--              <li><a th:href="@{/machinery}">Machinery</a></li>-->
               <li><a th:href="@{/weatherForecast}">Weather</a></li>
               <li><a th:href="@{/marketForecast}" class="active">Market</a></li>
               <!-- Show Profile Dropdown If User Is Logged In -->
@@ -164,6 +164,7 @@
                       <option value="northeast">Northeast</option>
                   </select>
               </div>
+              <button id="generateForecastBtn" class="btn btn-primary">Generate Forecast</button>
           </div>
           <div class="forecast-chart-container">
               <canvas id="forecastChart"></canvas>
@@ -650,7 +651,278 @@
         <p>&copy; 2025 KrishiTech. All rights reserved.</p>
     </div>
 </footer>
+  <script>
+      // Decision Tree Regressor Implementation from Scratch
+      class DecisionTreeRegressor {
+          constructor(maxDepth=5, minSamplesSplit=5) {
+              this.maxDepth = maxDepth;
+              this.minSamplesSplit = minSamplesSplit;
+              this.tree = null;
+          }
 
+          _calculateMSE(y) {
+              if (y.length === 0) return 0;
+              const mean = y.reduce((a, b) => a + b, 0) / y.length;
+              return y.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / y.length;
+          }
+
+          _findBestSplit(X, y) {
+              let bestFeature = null;
+              let bestValue = null;
+              let bestMSE = Infinity;
+              const currentMSE = this._calculateMSE(y);
+
+              for (let feature = 0; feature < X[0].length; feature++) {
+                  // Get unique values for this feature
+                  const values = [...new Set(X.map(x => x[feature]))].sort((a, b) => a - b);
+
+                  // Try midpoints between values as potential splits
+                  for (let i = 1; i < values.length; i++) {
+                      const value = (values[i-1] + values[i]) / 2;
+
+                      // Split the data
+                      const leftIndices = X.map((x, idx) => x[feature] <= value ? idx : null).filter(x => x !== null);
+                      const rightIndices = X.map((x, idx) => x[feature] > value ? idx : null).filter(x => x !== null);
+
+                      const yLeft = leftIndices.map(i => y[i]);
+                      const yRight = rightIndices.map(i => y[i]);
+
+                      // Calculate weighted MSE
+                      const mseLeft = this._calculateMSE(yLeft);
+                      const mseRight = this._calculateMSE(yRight);
+                      const weightedMSE = (yLeft.length * mseLeft + yRight.length * mseRight) / y.length;
+
+                      if (weightedMSE < bestMSE) {
+                          bestMSE = weightedMSE;
+                          bestFeature = feature;
+                          bestValue = value;
+                      }
+                  }
+              }
+
+              // Only split if it improves MSE
+              if (currentMSE - bestMSE < 0.0001) {
+                  return [null, null, null];
+              }
+
+              return [bestFeature, bestValue, bestMSE];
+          }
+
+          _buildTree(X, y, depth=0) {
+              // Stopping conditions
+              if (depth >= this.maxDepth ||
+                  X.length < this.minSamplesSplit ||
+                  this._calculateMSE(y) < 0.001) {
+                  return { value: y.reduce((a, b) => a + b, 0) / y.length };
+              }
+
+              // Find best split
+              const [feature, value, mse] = this._findBestSplit(X, y);
+
+              if (feature === null) {
+                  return { value: y.reduce((a, b) => a + b, 0) / y.length };
+              }
+
+              // Split the data
+              const leftIndices = X.map((x, idx) => x[feature] <= value ? idx : null).filter(x => x !== null);
+              const rightIndices = X.map((x, idx) => x[feature] > value ? idx : null).filter(x => x !== null);
+
+              const XLeft = leftIndices.map(i => X[i]);
+              const yLeft = leftIndices.map(i => y[i]);
+              const XRight = rightIndices.map(i => X[i]);
+              const yRight = rightIndices.map(i => y[i]);
+
+              // Build subtrees
+              const left = this._buildTree(XLeft, yLeft, depth + 1);
+              const right = this._buildTree(XRight, yRight, depth + 1);
+
+              return {
+                  feature,
+                  value,
+                  left,
+                  right
+              };
+          }
+
+          fit(X, y) {
+              this.tree = this._buildTree(X, y);
+          }
+
+          _predictSample(x, tree) {
+              if ('value' in tree) {
+                  return tree.value;
+              }
+
+              if (x[tree.feature] <= tree.value) {
+                  return this._predictSample(x, tree.left);
+              } else {
+                  return this._predictSample(x, tree.right);
+              }
+          }
+
+          predict(X) {
+              return X.map(x => this._predictSample(x, this.tree));
+          }
+      }
+
+      // Sample crop data (would normally come from your backend)
+      const cropData = {
+          corn: {
+              features: ['month', 'rainfall', 'temperature', 'demand_index', 'inventory_level'],
+              data: [
+                  // [month, rainfall, temperature, demand_index, inventory_level, price]
+                  [1, 3.2, 32, 0.85, 0.65, 5.25],
+                  [2, 2.8, 35, 0.82, 0.68, 5.18],
+                  [3, 3.5, 40, 0.88, 0.62, 5.32],
+                  // ... more historical data
+                  [12, 3.0, 28, 0.92, 0.58, 5.45]
+              ]
+          },
+          wheat: {
+              // ... similar wheat data
+          }
+      };
+
+      // Initialize the forecast chart
+      function initializeForecastChart() {
+          const ctx = document.getElementById('forecastChart').getContext('2d');
+
+          // This will be updated when forecasts are generated
+          return new Chart(ctx, {
+              type: 'line',
+              data: {
+                  labels: [],
+                  datasets: [{
+                      label: 'Price Forecast',
+                      data: [],
+                      borderColor: 'rgb(75, 192, 192)',
+                      tension: 0.1
+                  }]
+              },
+              options: {
+                  responsive: true,
+                  plugins: {
+                      title: {
+                          display: true,
+                          text: '6-Month Price Forecast'
+                      }
+                  },
+                  scales: {
+                      y: {
+                          title: {
+                              display: true,
+                              text: 'Price ($/bushel)'
+                          }
+                      },
+                      x: {
+                          title: {
+                              display: true,
+                              text: 'Month'
+                          }
+                      }
+                  }
+              }
+          });
+      }
+
+      // Generate forecast using decision tree
+      function generateForecast() {
+          const crop = document.getElementById('forecastCrop').value;
+          const timeframe = document.getElementById('forecastTimeframe').value;
+          const market = document.getElementById('forecastMarket').value;
+
+          // Get the relevant data for selected crop
+          const { features, data } = cropData[crop];
+
+          // Prepare training data (X: features, y: prices)
+          const X = data.map(row => row.slice(0, -1));
+          const y = data.map(row => row[row.length - 1]);
+
+          // Train decision tree
+          const model = new DecisionTreeRegressor();
+          model.fit(X, y);
+
+          // Generate forecast for future months
+          const monthsToForecast = timeframe === '1m' ? 1 :
+              timeframe === '3m' ? 3 :
+                  timeframe === '6m' ? 6 : 12;
+
+          const forecastData = [];
+          const currentDate = new Date();
+          const monthLabels = [];
+
+          for (let i = 1; i <= monthsToForecast; i++) {
+              const forecastDate = new Date(currentDate);
+              forecastDate.setMonth(currentDate.getMonth() + i);
+
+              // Create input features for prediction
+              // In a real app, you'd get actual expected values for these features
+              const month = forecastDate.getMonth() + 1;
+              const rainfall = 3.0 + Math.random() * 0.5; // Example - would come from weather forecast
+              const temperature = 30 + Math.random() * 10; // Example
+              const demandIndex = 0.85 + Math.random() * 0.1; // Example
+              const inventoryLevel = 0.6 - (i * 0.05); // Example
+
+              const inputFeatures = [month, rainfall, temperature, demandIndex, inventoryLevel];
+              const predictedPrice = model.predict([inputFeatures])[0];
+
+              forecastData.push(predictedPrice);
+              monthLabels.push(forecastDate.toLocaleString('default', { month: 'short' }));
+          }
+
+          // Update the chart
+          const forecastChart = initializeForecastChart();
+          forecastChart.data.labels = monthLabels;
+          forecastChart.data.datasets[0].data = forecastData;
+          forecastChart.update();
+
+          // Update insights based on forecast
+          updateForecastInsights(crop, forecastData);
+      }
+
+      function updateForecastInsights(crop, forecastPrices) {
+          const priceChange = ((forecastPrices[forecastPrices.length - 1] - forecastPrices[0]) / forecastPrices[0]) * 100;
+          const trend = priceChange > 0 ? 'upward' : priceChange < 0 ? 'downward' : 'stable';
+
+          document.querySelector('.insight-card:nth-child(1) p').textContent =
+              `${crop.charAt(0).toUpperCase() + crop.slice(1)} prices are expected to ${trend} by ${Math.abs(priceChange).toFixed(1)}% ` +
+              `over the forecast period. ${getTrendRecommendation(trend, priceChange)}`;
+
+          // Find best month to sell (highest predicted price)
+          const bestMonthIndex = forecastPrices.indexOf(Math.max(...forecastPrices));
+          const currentDate = new Date();
+          currentDate.setMonth(currentDate.getMonth() + bestMonthIndex + 1);
+          const bestMonth = currentDate.toLocaleString('default', { month: 'long' });
+
+          document.querySelector('.insight-card:nth-child(2) p').textContent =
+              `Based on our analysis, the optimal selling window for ${crop} appears to be in ${bestMonth} ` +
+              `when prices are projected to reach their peak of $${Math.max(...forecastPrices).toFixed(2)}.`;
+      }
+
+      function getTrendRecommendation(trend, changePercent) {
+          if (trend === 'upward' && changePercent > 5) {
+              return "Consider holding your crop if storage is available to take advantage of rising prices.";
+          } else if (trend === 'upward') {
+              return "Prices are rising modestly - consider selling portions of your crop over time.";
+          } else if (trend === 'downward' && changePercent < -5) {
+              return "Prices are falling significantly - consider selling soon or exploring alternative markets.";
+          } else if (trend === 'downward') {
+              return "Prices are declining modestly - you may want to sell sooner rather than later.";
+          }
+          return "Prices are expected to remain stable - standard marketing strategies may be appropriate.";
+      }
+
+      // Initialize when page loads
+      document.addEventListener('DOMContentLoaded', function() {
+          // Set up event listeners
+          document.getElementById('forecastCrop').addEventListener('change', generateForecast);
+          document.getElementById('forecastTimeframe').addEventListener('change', generateForecast);
+          document.getElementById('forecastMarket').addEventListener('change', generateForecast);
+
+          // Generate initial forecast
+          generateForecast();
+      });
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script th:src="@{/js/market-forecast.js}"></script>
 </body>
