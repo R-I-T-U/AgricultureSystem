@@ -58,154 +58,128 @@
 
     <section class="forum-main">
         <div class="container">
-            <div class="forum-header">
-                <h2>Discussion Forums</h2>
-                <div class="forum-actions">
-                    <button id="newTopicBtn" class="btn btn-primary"><i class="fas fa-plus"></i> New Topic</button>
-                    <div class="forum-sort">
-                        <label for="sortSelect">Sort by:</label>
-                        <select id="sortSelect">
-                            <option value="recent">Most Recent</option>
-                            <option value="popular">Most Popular</option>
-                            <option value="replies">Most Replies</option>
-                        </select>
-                    </div>
+
+            <h2 class="section-title">Community Forum</h2>
+            <div class="forum-actions">
+                <div class="search-container">
+                    <input type="text" placeholder="Search discussions...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
                 </div>
+                <button id="new-topic-btn" class="btn btn-primary">Start New Topic</button>
             </div>
 
             <div class="forum-categories">
-                <div class="category-tabs">
-                    <button class="category-tab active" data-category="all">All Topics</button>
-                    <button class="category-tab" data-category="crops">Crop Farming</button>
-                    <button class="category-tab" data-category="livestock">Livestock</button>
-                    <button class="category-tab" data-category="equipment">Equipment</button>
-                    <button class="category-tab" data-category="sustainable">Sustainable Farming</button>
-                    <button class="category-tab" data-category="market">Market & Prices</button>
-                    <button class="category-tab" data-category="questions">Q&A</button>
-                </div>
-
-                <div class="forum-topics" id="forumTopics">
-                    <!-- Forum topics will be populated by JavaScript -->
-                </div>
-
-                <div class="forum-pagination">
-                    <button class="pagination-btn" disabled><i class="fas fa-chevron-left"></i> Previous</button>
-                    <span class="pagination-info">Page 1 of 5</span>
-                    <button class="pagination-btn">Next <i class="fas fa-chevron-right"></i></button>
-                </div>
+                <div class="category-tab active" data-category="all">All Discussions</div>
+                <div class="category-tab" data-category="crops">Crop Farming</div>
+                <div class="category-tab" data-category="livestock">Livestock</div>
+                <div class="category-tab" data-category="machinery">Machinery</div>
+                <div class="category-tab" data-category="market">Market & Prices</div>
             </div>
 
-            <div class="forum-sidebar">
-                <div class="sidebar-section">
-                    <h3>Community Stats</h3>
-                    <div class="stats-container">
-                        <div class="stat-item">
-                            <i class="fas fa-users"></i>
-                            <div class="stat-info">
-                                <span class="stat-value">12,458</span>
-                                <span class="stat-label">Members</span>
-                            </div>
+            <div class="forum-topics">
+                <div class="topic-card">
+                    <div class="topic-info">
+                        <h3>Best practices for wheat cultivation in dry regions</h3>
+                        <div class="topic-meta">
+                            <span class="author"><i class="fas fa-user"></i> John Farmer</span>
+                            <span class="date"><i class="fas fa-calendar"></i> 2 days ago</span>
+                            <span class="replies"><i class="fas fa-comments"></i> 15 replies</span>
                         </div>
-                        <div class="stat-item">
-                            <i class="fas fa-comments"></i>
-                            <div class="stat-info">
-                                <span class="stat-value">45,729</span>
-                                <span class="stat-label">Posts</span>
-                            </div>
-                        </div>
-                        <div class="stat-item">
-                            <i class="fas fa-file-alt"></i>
-                            <div class="stat-info">
-                                <span class="stat-value">8,342</span>
-                                <span class="stat-label">Topics</span>
-                            </div>
-                        </div>
+                        <p class="topic-preview">I've been struggling with wheat yields in my area due to the increasingly dry conditions. Has anyone had success with drought-resistant varieties or irrigation techniques that don't use too much water?</p>
+                    </div>
+                    <div class="topic-tags">
+                        <span class="tag">Wheat</span>
+                        <span class="tag">Drought</span>
+                        <span class="tag">Irrigation</span>
                     </div>
                 </div>
 
-                <div class="sidebar-section">
-                    <h3>Active Members</h3>
-                    <ul class="active-members">
-                        <li>
-                            <div class="member-avatar" style="background-image: url('/placeholder.svg?height=50&width=50')"></div>
-                            <div class="member-info">
-                                <span class="member-name">John Smith</span>
-                                <span class="member-posts">243 posts</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="member-avatar" style="background-image: url('/placeholder.svg?height=50&width=50')"></div>
-                            <div class="member-info">
-                                <span class="member-name">Maria Garcia</span>
-                                <span class="member-posts">187 posts</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="member-avatar" style="background-image: url('/placeholder.svg?height=50&width=50')"></div>
-                            <div class="member-info">
-                                <span class="member-name">Robert Johnson</span>
-                                <span class="member-posts">156 posts</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="member-avatar" style="background-image: url('/placeholder.svg?height=50&width=50')"></div>
-                            <div class="member-info">
-                                <span class="member-name">Sarah Williams</span>
-                                <span class="member-posts">132 posts</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="member-avatar" style="background-image: url('/placeholder.svg?height=50&width=50')"></div>
-                            <div class="member-info">
-                                <span class="member-name">David Brown</span>
-                                <span class="member-posts">118 posts</span>
-                            </div>
-                        </li>
-                    </ul>
+                <div class="topic-card">
+                    <div class="topic-info">
+                        <h3>Troubleshooting hydraulic issues on my tractor</h3>
+                        <div class="topic-meta">
+                            <span class="author"><i class="fas fa-user"></i> Sarah Mechanic</span>
+                            <span class="date"><i class="fas fa-calendar"></i> 1 week ago</span>
+                            <span class="replies"><i class="fas fa-comments"></i> 8 replies</span>
+                        </div>
+                        <p class="topic-preview">My John Deere 5075E is having hydraulic lift problems. The arms raise very slowly and sometimes get stuck. I've checked the fluid levels and they seem fine. Any ideas what could be causing this?</p>
+                    </div>
+                    <div class="topic-tags">
+                        <span class="tag">Tractor</span>
+                        <span class="tag">Hydraulics</span>
+                        <span class="tag">Repair</span>
+                    </div>
                 </div>
 
-                <div class="sidebar-section">
-                    <h3>Hot Topics</h3>
-                    <ul class="hot-topics">
-                        <li>
-                            <a href="forum-topic.html">Drought-resistant corn varieties for 2025</a>
-                            <span class="topic-stats">24 replies</span>
-                        </li>
-                        <li>
-                            <a href="#">Best practices for organic pest control</a>
-                            <span class="topic-stats">18 replies</span>
-                        </li>
-                        <li>
-                            <a href="#">New regulations on water usage - discussion</a>
-                            <span class="topic-stats">32 replies</span>
-                        </li>
-                        <li>
-                            <a href="#">Comparing tractor models for small farms</a>
-                            <span class="topic-stats">15 replies</span>
-                        </li>
-                        <li>
-                            <a href="#">Market prices forecast for wheat</a>
-                            <span class="topic-stats">21 replies</span>
-                        </li>
-                    </ul>
+                <div class="topic-card">
+                    <div class="topic-info">
+                        <h3>Market outlook for organic vegetables this season</h3>
+                        <div class="topic-meta">
+                            <span class="author"><i class="fas fa-user"></i> Maria Organics</span>
+                            <span class="date"><i class="fas fa-calendar"></i> 3 days ago</span>
+                            <span class="replies"><i class="fas fa-comments"></i> 22 replies</span>
+                        </div>
+                        <p class="topic-preview">I'm planning my organic vegetable production for the coming season and would like to know what others are seeing in terms of market demand and pricing trends. Which vegetables are seeing increased demand?</p>
+                    </div>
+                    <div class="topic-tags">
+                        <span class="tag">Organic</span>
+                        <span class="tag">Market</span>
+                        <span class="tag">Vegetables</span>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-info">
+                        <h3>Dealing with avian flu in poultry farming</h3>
+                        <div class="topic-meta">
+                            <span class="author"><i class="fas fa-user"></i> Poultry Pete</span>
+                            <span class="date"><i class="fas fa-calendar"></i> 5 days ago</span>
+                            <span class="replies"><i class="fas fa-comments"></i> 19 replies</span>
+                        </div>
+                        <p class="topic-preview">There have been reports of avian flu in neighboring farms. What preventive measures are you all taking to protect your flocks? I'm considering additional biosecurity protocols.</p>
+                    </div>
+                    <div class="topic-tags">
+                        <span class="tag">Poultry</span>
+                        <span class="tag">Disease</span>
+                        <span class="tag">Prevention</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link">4</a>
+                <a href="#" class="page-link">5</a>
+                <a href="#" class="page-link"><i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="forum-stats">
+                <div class="stat">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-info">
+                        <span class="stat-value">5,280</span>
+                        <span class="stat-label">Community Members</span>
+                    </div>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-comments"></i>
+                    <div class="stat-info">
+                        <span class="stat-value">12,456</span>
+                        <span class="stat-label">Total Discussions</span>
+                    </div>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-info">
+                        <span class="stat-value">24/7</span>
+                        <span class="stat-label">Active Community</span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
-
-    <section class="forum-join">
-        <div class="container">
-            <div class="join-content">
-                <h2>Join Our Farming Community</h2>
-                <p>Connect with thousands of farmers, share your experiences, and get answers to your farming questions.</p>
-                <div class="join-buttons">
-                    <button id="signupBtn" class="btn btn-primary">Sign Up</button>
-                    <button id="loginBtn" class="btn btn-secondary">Log In</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
    
     <footer>
         <div class="footer-content">
@@ -282,80 +256,6 @@
                     <small>Example: corn, irrigation, organic</small>
                 </div>
                 <button type="submit" class="btn btn-primary">Post Topic</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Login Modal -->
-    <div id="loginModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <h2>Log In</h2>
-            <form id="loginForm">
-                <div class="form-group">
-                    <label for="loginEmail">Email</label>
-                    <input type="email" id="loginEmail" name="loginEmail" required>
-                </div>
-                <div class="form-group">
-                    <label for="loginPassword">Password</label>
-                    <input type="password" id="loginPassword" name="loginPassword" required>
-                </div>
-                <div class="form-group remember-me">
-                    <input type="checkbox" id="rememberMe" name="rememberMe">
-                    <label for="rememberMe">Remember me</label>
-                </div>
-                <button type="submit" class="btn btn-primary">Log In</button>
-                <div class="form-footer">
-                    <a href="#" class="forgot-password">Forgot password?</a>
-                    <span>Don't have an account? <a href="#" id="showSignupBtn">Sign up</a></span>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Signup Modal -->
-    <div id="signupModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <h2>Create an Account</h2>
-            <form id="signupForm">
-                <div class="form-group">
-                    <label for="signupName">Full Name</label>
-                    <input type="text" id="signupName" name="signupName" required>
-                </div>
-                <div class="form-group">
-                    <label for="signupEmail">Email</label>
-                    <input type="email" id="signupEmail" name="signupEmail" required>
-                </div>
-                <div class="form-group">
-                    <label for="signupPassword">Password</label>
-                    <input type="password" id="signupPassword" name="signupPassword" required>
-                    <small>Password must be at least 8 characters long</small>
-                </div>
-                <div class="form-group">
-                    <label for="signupConfirmPassword">Confirm Password</label>
-                    <input type="password" id="signupConfirmPassword" name="signupConfirmPassword" required>
-                </div>
-                <div class="form-group">
-                    <label for="farmType">Farm Type (Optional)</label>
-                    <select id="farmType" name="farmType">
-                        <option value="">Select farm type</option>
-                        <option value="crop">Crop Farm</option>
-                        <option value="livestock">Livestock Farm</option>
-                        <option value="mixed">Mixed Farm</option>
-                        <option value="organic">Organic Farm</option>
-                        <option value="hobby">Hobby Farm</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
-                <div class="form-group terms-checkbox">
-                    <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
-                    <label for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
-                </div>
-                <button type="submit" class="btn btn-primary">Create Account</button>
-                <div class="form-footer">
-                    <span>Already have an account? <a href="#" id="showLoginBtn">Log in</a></span>
-                </div>
             </form>
         </div>
     </div>
