@@ -162,96 +162,29 @@
                 <th>Email</th>
                 <th>Role</th>
                 <th>Joined Date</th>
-                <th>Status</th>
+<!--                <th>Status</th>-->
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Sarah Johnson</td>
-                <td>sarah.johnson@example.com</td>
-                <td>Administrator</td>
-                <td>Jan 15, 2025</td>
-                <td><span class="admin-status active">Active</span></td>
+              <tr th:each = "u : ${userList}">
+                <td th:text="${u.name}"></td>
+                <td th:text="${u.email}"></td>
+                <td th:text="${u.role}"></td>
+                <td th:text="${#temporals.format(u.joinedDate, 'MMM dd, yyyy')}"></td>
+<!--                <td><span class="admin-status active">Active</span></td>-->
                 <td>
                   <div class="admin-table-actions">
-                    <a href="user-edit.html?id=1" class="admin-table-action edit">
+                    <a th:href="@{'/users/edit/'+${u.id}}" class="admin-table-action edit">
                       <i class="fas fa-edit"></i>
                     </a>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
+                    <a th:href="@{'/users/delete/'+${u.id}}" class="admin-table-action edit">
+                    <i class="fas fa-trash-alt"></i>
+                    </a>
                   </div>
                 </td>
               </tr>
-              <tr>
-                <td>Michael Brown</td>
-                <td>michael.brown@example.com</td>
-                <td>Editor</td>
-                <td>Feb 22, 2025</td>
-                <td><span class="admin-status active">Active</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <a href="user-edit.html?id=2" class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </a>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Emily Davis</td>
-                <td>emily.davis@example.com</td>
-                <td>Contributor</td>
-                <td>Mar 10, 2025</td>
-                <td><span class="admin-status active">Active</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <a href="user-edit.html?id=3" class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </a>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Robert Wilson</td>
-                <td>robert.wilson@example.com</td>
-                <td>Subscriber</td>
-                <td>Apr 05, 2025</td>
-                <td><span class="admin-status inactive">Inactive</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <a href="user-edit.html?id=4" class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </a>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Jennifer Lee</td>
-                <td>jennifer.lee@example.com</td>
-                <td>Subscriber</td>
-                <td>May 18, 2025</td>
-                <td><span class="admin-status pending">Pending</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <a href="user-edit.html?id=5" class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </a>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
+
             </tbody>
           </table>
         </div>

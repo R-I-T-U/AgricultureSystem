@@ -89,7 +89,7 @@ public class UserService {
                         return new UsernameNotFoundException("Invalid credentials");
                     });
 
-            // 🚨 FIRST CHECK ROLE BEFORE PASSWORD
+            //  FIRST CHECK ROLE BEFORE PASSWORD
             if (!"ADMIN".equals(user.getRole())) {
                 logger.warn("Unauthorized access attempt by non-admin user: {}", email);
                 throw new AccessDeniedException("Administrator access only");
