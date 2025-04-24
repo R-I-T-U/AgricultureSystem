@@ -62,13 +62,6 @@ public class DashboardController {
         return "admin/dashboard";
     }
 
-    @GetMapping("/users")
-    public String users(HttpSession session) {
-        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-            return "admin/login";
-        }
-        return "admin/users";
-    }
 
     @GetMapping("/content")
     public String content(HttpSession session) {
