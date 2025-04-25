@@ -58,8 +58,14 @@
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20210307</version>
+        </dependency>
 
-<!--        JPA allows you to:-->
+
+        <!--        JPA allows you to:-->
 <!--        Map Java objects to database tables automatically.-->
 <!--        Perform database operations (CRUD) without writing raw SQL queries.-->
 <!--        Manage relationships between entities (one-to-one, one-to-many, etc.).-->

@@ -1,613 +1,613 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Market Price Forecasting - KrishiTech</title>
-  <link rel="stylesheet" th:href="@{/css/styles.css}">
-  <link rel="stylesheet" th:href="@{/css/market-forecast.css}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Price Forecasting - KrishiTech</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/market-forecast.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-  <header>
-      <nav class="navbar">
-          <div class="logo">
-              <h1>KrishiTech</h1>
-              <span class="tagline">Smart Farming Solutions</span>
-          </div>
-          <div class="menu-toggle" id="mobile-menu">
-              <span class="bar"></span>
-              <span class="bar"></span>
-              <span class="bar"></span>
-          </div>
-          <ul class="nav-menu">
-              <li><a th:href="@{/}">Home</a></li>
-              <li><a th:href="@{/guides}">Farming Guides</a></li>
-<!--              <li><a th:href="@{/machinery}">Machinery</a></li>-->
-              <li><a th:href="@{/weatherForecast}">Weather</a></li>
-              <li><a th:href="@{/marketForecast}" class="active">Market</a></li>
-              <!-- Show Profile Dropdown If User Is Logged In -->
-              <li class="dropdown" th:if="${session.userId}">
-                  <a href="#" class="dropbtn">Profile ▼</a>
-                  <ul class="dropdown-content">
-                      <li><a th:href="@{/profile}">View Profile</a></li>
-                      <li><a href="#">Settings</a></li>
-                      <li><a th:href="@{/forum}">Community</a></li>
-                      <li><a th:href="@{/logout}">Logout</a></li>
-                  </ul>
-              </li>
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <h1>KrishiTech</h1>
+            <span class="tagline">Smart Farming Solutions</span>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul class="nav-menu">
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/guides}">Farming Guides</a></li>
+            <!--              <li><a th:href="@{/machinery}">Machinery</a></li>-->
+            <li><a th:href="@{/weatherForecast}">Weather</a></li>
+            <li><a th:href="@{/marketForecast}" class="active">Market</a></li>
+            <!-- Show Profile Dropdown If User Is Logged In -->
+            <li class="dropdown" th:if="${session.userId}">
+                <a href="#" class="dropbtn">Profile ▼</a>
+                <ul class="dropdown-content">
+                    <li><a th:href="@{/profile}">View Profile</a></li>
+                    <li><a href="#">Settings</a></li>
+                    <li><a th:href="@{/forum}">Community</a></li>
+                    <li><a th:href="@{/logout}">Logout</a></li>
+                </ul>
+            </li>
 
-              <!-- Show Login Option If User Is NOT Logged In -->
-              <li th:if="${session.userId == null}">
-                  <a th:href="@{/login}">Login</a>
-              </li>
+            <!-- Show Login Option If User Is NOT Logged In -->
+            <li th:if="${session.userId == null}">
+                <a th:href="@{/login}">Login</a>
+            </li>
         </ul>
-      </nav>
-  </header>
+    </nav>
+</header>
 
-  <section class="market-hero">
-      <div class="market-hero-content">
-          <h1>Crop Price & Market Forecasting</h1>
-          <p>Make informed decisions about when and where to sell your crops for maximum profit</p>
-          <div class="market-search-container">
-              <input type="text" id="marketSearch" placeholder="Search for a crop...">
-              <button id="searchButton"><i class="fas fa-search"></i></button>
-          </div>
-      </div>
-  </section>
+<section class="market-hero">
+    <div class="market-hero-content">
+        <h1>Crop Price & Market Forecasting</h1>
+        <p>Make informed decisions about when and where to sell your crops for maximum profit</p>
+        <div class="market-search-container">
+            <input type="text" id="marketSearch" placeholder="Search for a crop...">
+            <button id="searchButton"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+</section>
 
-  <section class="market-overview">
-      <div class="container">
-          <h2>Market Overview</h2>
-          <div class="market-date">
-              <i class="fas fa-calendar-alt"></i>
-              <span id="currentDate">June 20, 2025</span>
-          </div>
-          <div class="market-cards">
-              <div class="market-card">
-                  <div class="market-card-header">
-                      <h3>Corn</h3>
-                      <span class="price-trend up">
+<section class="market-overview">
+    <div class="container">
+        <h2>Market Overview</h2>
+        <div class="market-date">
+            <i class="fas fa-calendar-alt"></i>
+            <span id="currentDate">June 20, 2025</span>
+        </div>
+        <div class="market-cards">
+            <div class="market-card">
+                <div class="market-card-header">
+                    <h3>Corn</h3>
+                    <span class="price-trend up">
                           <i class="fas fa-arrow-up"></i> 2.3%
                       </span>
-                  </div>
-                  <div class="current-price">$5.87<span class="unit">/bushel</span></div>
-                  <div class="price-range">
-                      <span>Daily Range: $5.75 - $5.92</span>
-                  </div>
-                  <div class="forecast-indicator positive">
-                      <i class="fas fa-chart-line"></i> Upward Trend
-                  </div>
-              </div>
-              <div class="market-card">
-                  <div class="market-card-header">
-                      <h3>Wheat</h3>
-                      <span class="price-trend down">
+                </div>
+                <div class="current-price">$5.87<span class="unit">/bushel</span></div>
+                <div class="price-range">
+                    <span>Daily Range: $5.75 - $5.92</span>
+                </div>
+                <div class="forecast-indicator positive">
+                    <i class="fas fa-chart-line"></i> Upward Trend
+                </div>
+            </div>
+            <div class="market-card">
+                <div class="market-card-header">
+                    <h3>Wheat</h3>
+                    <span class="price-trend down">
                           <i class="fas fa-arrow-down"></i> 1.5%
                       </span>
-                  </div>
-                  <div class="current-price">$6.42<span class="unit">/bushel</span></div>
-                  <div class="price-range">
-                      <span>Daily Range: $6.38 - $6.55</span>
-                  </div>
-                  <div class="forecast-indicator negative">
-                      <i class="fas fa-chart-line"></i> Downward Trend
-                  </div>
-              </div>
-              <div class="market-card">
-                  <div class="market-card-header">
-                      <h3>Soybeans</h3>
-                      <span class="price-trend up">
+                </div>
+                <div class="current-price">$6.42<span class="unit">/bushel</span></div>
+                <div class="price-range">
+                    <span>Daily Range: $6.38 - $6.55</span>
+                </div>
+                <div class="forecast-indicator negative">
+                    <i class="fas fa-chart-line"></i> Downward Trend
+                </div>
+            </div>
+            <div class="market-card">
+                <div class="market-card-header">
+                    <h3>Soybeans</h3>
+                    <span class="price-trend up">
                           <i class="fas fa-arrow-up"></i> 3.1%
                       </span>
-                  </div>
-                  <div class="current-price">$13.25<span class="unit">/bushel</span></div>
-                  <div class="price-range">
-                      <span>Daily Range: $12.95 - $13.30</span>
-                  </div>
-                  <div class="forecast-indicator positive">
-                      <i class="fas fa-chart-line"></i> Strong Upward Trend
-                  </div>
-              </div>
-              <div class="market-card">
-                  <div class="market-card-header">
-                      <h3>Cotton</h3>
-                      <span class="price-trend stable">
+                </div>
+                <div class="current-price">$13.25<span class="unit">/bushel</span></div>
+                <div class="price-range">
+                    <span>Daily Range: $12.95 - $13.30</span>
+                </div>
+                <div class="forecast-indicator positive">
+                    <i class="fas fa-chart-line"></i> Strong Upward Trend
+                </div>
+            </div>
+            <div class="market-card">
+                <div class="market-card-header">
+                    <h3>Cotton</h3>
+                    <span class="price-trend stable">
                           <i class="fas fa-equals"></i> 0.2%
                       </span>
-                  </div>
-                  <div class="current-price">$0.86<span class="unit">/lb</span></div>
-                  <div class="price-range">
-                      <span>Daily Range: $0.85 - $0.87</span>
-                  </div>
-                  <div class="forecast-indicator neutral">
-                      <i class="fas fa-chart-line"></i> Stable
-                  </div>
-              </div>
-          </div>
-      </div>
-  </section>
+                </div>
+                <div class="current-price">$0.86<span class="unit">/lb</span></div>
+                <div class="price-range">
+                    <span>Daily Range: $0.85 - $0.87</span>
+                </div>
+                <div class="forecast-indicator neutral">
+                    <i class="fas fa-chart-line"></i> Stable
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-  <section class="price-forecast">
-      <div class="container">
-          <div class="section-header">
-              <h2>Price Forecast Analysis</h2>
-              <p>Detailed price predictions for major crops over the next 6 months</p>
-          </div>
-          <div class="forecast-controls">
-              <div class="crop-selector">
-                  <label for="forecastCrop">Select Crop:</label>
-                  <select id="forecastCrop">
-                      <option value="corn">Corn</option>
-                      <option value="wheat">Wheat</option>
-                      <option value="soybeans">Soybeans</option>
-                      <option value="cotton">Cotton</option>
-                      <option value="rice">Rice</option>
-                  </select>
-              </div>
-              <div class="timeframe-selector">
-                  <label for="forecastTimeframe">Timeframe:</label>
-                  <select id="forecastTimeframe">
-                      <option value="1m">1 Month</option>
-                      <option value="3m">3 Months</option>
-                      <option value="6m" selected>6 Months</option>
-                      <option value="1y">1 Year</option>
-                  </select>
-              </div>
-              <div class="market-selector">
-                  <label for="forecastMarket">Market:</label>
-                  <select id="forecastMarket">
-                      <option value="kathmandu">Kathmandu</option>
-<!--                      <option value="midwest">Midwest</option>-->
-<!--                      <option value="south">Southern States</option>-->
-<!--                      <option value="west">Western States</option>-->
-<!--                      <option value="northeast">Northeast</option>-->
-                  </select>
-              </div>
-              <button id="generateForecastBtn" class="btn btn-primary">Generate Forecast</button>
-          </div>
-          <div class="forecast-chart-container">
-              <canvas id="forecastChart"></canvas>
-          </div>
-          <div class="forecast-insights">
-              <div class="insight-card">
-                  <div class="insight-icon">
-                      <i class="fas fa-chart-line"></i>
-                  </div>
-                  <div class="insight-content">
-                      <h3>Price Trend Analysis</h3>
-                      <p>Corn prices are expected to rise by 8-12% over the next 3 months due to lower-than-expected planting and increased export demand. Consider holding your crop if storage is available.</p>
-                  </div>
-              </div>
-              <div class="insight-card">
-                  <div class="insight-icon">
-                      <i class="fas fa-calendar-alt"></i>
-                  </div>
-                  <div class="insight-content">
-                      <h3>Optimal Selling Window</h3>
-                      <p>Based on historical patterns and current market conditions, the optimal selling window for corn is projected to be between August 15 and September 20, 2025.</p>
-                  </div>
-              </div>
-              <div class="insight-card">
-                  <div class="insight-icon">
-                      <i class="fas fa-globe-americas"></i>
-                  </div>
-                  <div class="insight-content">
-                      <h3>Market Factors</h3>
-                      <p>Key factors influencing current price trends include drought conditions in major producing regions, increased biofuel demand, and changing export policies in South America.</p>
-                  </div>
-              </div>
-          </div>
-      </div>
-  </section>
+<section class="price-forecast">
+    <div class="container">
+        <div class="section-header">
+            <h2>Price Forecast Analysis</h2>
+            <p>Detailed price predictions for major crops over the next 6 months</p>
+        </div>
+        <div class="forecast-controls">
+            <div class="crop-selector">
+                <label for="forecastCrop">Select Crop:</label>
+                <select id="forecastCrop">
+                    <option value="corn">Corn</option>
+                    <option value="wheat">Wheat</option>
+                    <option value="soybeans">Soybeans</option>
+                    <option value="cotton">Cotton</option>
+                    <option value="rice">Rice</option>
+                </select>
+            </div>
+            <div class="timeframe-selector">
+                <label for="forecastTimeframe">Timeframe:</label>
+                <select id="forecastTimeframe">
+                    <option value="1m">1 Month</option>
+                    <option value="3m">3 Months</option>
+                    <option value="6m" selected>6 Months</option>
+                    <option value="1y">1 Year</option>
+                </select>
+            </div>
+            <div class="market-selector">
+                <label for="forecastMarket">Market:</label>
+                <select id="forecastMarket">
+                    <option value="kathmandu">Kathmandu</option>
+                    <!--                      <option value="midwest">Midwest</option>-->
+                    <!--                      <option value="south">Southern States</option>-->
+                    <!--                      <option value="west">Western States</option>-->
+                    <!--                      <option value="northeast">Northeast</option>-->
+                </select>
+            </div>
+            <button id="generateForecastBtn" class="btn btn-primary">Generate Forecast</button>
+        </div>
+        <div class="forecast-chart-container">
+            <canvas id="forecastChart"></canvas>
+        </div>
+        <div class="forecast-insights">
+            <div class="insight-card">
+                <div class="insight-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="insight-content">
+                    <h3>Price Trend Analysis</h3>
+                    <p>Corn prices are expected to rise by 8-12% over the next 3 months due to lower-than-expected planting and increased export demand. Consider holding your crop if storage is available.</p>
+                </div>
+            </div>
+            <div class="insight-card">
+                <div class="insight-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="insight-content">
+                    <h3>Optimal Selling Window</h3>
+                    <p>Based on historical patterns and current market conditions, the optimal selling window for corn is projected to be between August 15 and September 20, 2025.</p>
+                </div>
+            </div>
+            <div class="insight-card">
+                <div class="insight-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <div class="insight-content">
+                    <h3>Market Factors</h3>
+                    <p>Key factors influencing current price trends include drought conditions in major producing regions, increased biofuel demand, and changing export policies in South America.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-  <section class="historical-comparison">
-      <div class="container">
-          <div class="section-header">
-              <h2>Historical Price Comparison</h2>
-              <p>Compare current prices with historical data to identify patterns and opportunities</p>
-          </div>
-          <div class="comparison-controls">
-              <div class="crop-selector">
-                  <label for="historicalCrop">Select Crop:</label>
-                  <select id="historicalCrop">
-                      <option value="corn">Corn</option>
-                      <option value="wheat">Wheat</option>
-                      <option value="soybeans">Soybeans</option>
-                      <option value="cotton">Cotton</option>
-                      <option value="rice">Rice</option>
-                  </select>
-              </div>
-              <div class="year-selector">
-                  <label for="comparisonYears">Compare With:</label>
-                  <select id="comparisonYears" multiple>
-                      <option value="2024" selected>2024</option>
-                      <option value="2023">2023</option>
-                      <option value="2022">2022</option>
-                      <option value="5yr">5-Year Average</option>
-                      <option value="10yr">10-Year Average</option>
-                  </select>
-              </div>
-          </div>
-          <div class="comparison-chart-container">
-              <canvas id="comparisonChart"></canvas>
-          </div>
-          <div class="seasonal-patterns">
-              <h3>Seasonal Price Patterns</h3>
-              <div class="seasonal-chart-container">
-                  <canvas id="seasonalChart"></canvas>
-              </div>
-              <div class="seasonal-insights">
-                  <p>Corn typically experiences price increases during June-July due to weather uncertainty and again in November-December due to harvest completion and holiday demand. Historical data shows that prices are usually at their lowest immediately after harvest in September-October.</p>
-              </div>
-          </div>
-      </div>
-  </section>
+<section class="historical-comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>Historical Price Comparison</h2>
+            <p>Compare current prices with historical data to identify patterns and opportunities</p>
+        </div>
+        <div class="comparison-controls">
+            <div class="crop-selector">
+                <label for="historicalCrop">Select Crop:</label>
+                <select id="historicalCrop">
+                    <option value="corn">Corn</option>
+                    <option value="wheat">Wheat</option>
+                    <option value="soybeans">Soybeans</option>
+                    <option value="cotton">Cotton</option>
+                    <option value="rice">Rice</option>
+                </select>
+            </div>
+            <div class="year-selector">
+                <label for="comparisonYears">Compare With:</label>
+                <select id="comparisonYears" multiple>
+                    <option value="2024" selected>2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="5yr">5-Year Average</option>
+                    <option value="10yr">10-Year Average</option>
+                </select>
+            </div>
+        </div>
+        <div class="comparison-chart-container">
+            <canvas id="comparisonChart"></canvas>
+        </div>
+        <div class="seasonal-patterns">
+            <h3>Seasonal Price Patterns</h3>
+            <div class="seasonal-chart-container">
+                <canvas id="seasonalChart"></canvas>
+            </div>
+            <div class="seasonal-insights">
+                <p>Corn typically experiences price increases during June-July due to weather uncertainty and again in November-December due to harvest completion and holiday demand. Historical data shows that prices are usually at their lowest immediately after harvest in September-October.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-  <section class="market-alerts">
-      <div class="container">
-          <div class="section-header">
-              <h2>Price Alert Setup</h2>
-              <p>Get notified when crop prices reach your target thresholds</p>
-          </div>
-          <div class="alerts-container">
-              <div class="current-alerts">
-                  <h3>Your Active Alerts</h3>
-                  <div class="alerts-list" id="alertsList">
-                      <div class="alert-item">
-                          <div class="alert-crop">
-                              <i class="fas fa-seedling"></i>
-                              <span>Corn</span>
-                          </div>
-                          <div class="alert-condition">
-                              <span>Price above $6.00/bushel</span>
-                          </div>
-                          <div class="alert-actions">
-                              <button class="alert-edit-btn"><i class="fas fa-edit"></i></button>
-                              <button class="alert-delete-btn"><i class="fas fa-trash-alt"></i></button>
-                          </div>
-                      </div>
-                      <div class="alert-item">
-                          <div class="alert-crop">
-                              <i class="fas fa-seedling"></i>
-                              <span>Soybeans</span>
-                          </div>
-                          <div class="alert-condition">
-                              <span>Price above $14.00/bushel</span>
-                          </div>
-                          <div class="alert-actions">
-                              <button class="alert-edit-btn"><i class="fas fa-edit"></i></button>
-                              <button class="alert-delete-btn"><i class="fas fa-trash-alt"></i></button>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-              <div class="create-alert">
-                  <h3>Create New Alert</h3>
-                  <form id="alertForm">
-                      <div class="form-group">
-                          <label for="alertCrop">Crop</label>
-                          <select id="alertCrop" required>
-                              <option value="">Select Crop</option>
-                              <option value="corn">Corn</option>
-                              <option value="wheat">Wheat</option>
-                              <option value="soybeans">Soybeans</option>
-                              <option value="cotton">Cotton</option>
-                              <option value="rice">Rice</option>
-                          </select>
-                      </div>
-                      <div class="form-group">
-                          <label for="alertCondition">Condition</label>
-                          <select id="alertCondition" required>
-                              <option value="above">Price Above</option>
-                              <option value="below">Price Below</option>
-                              <option value="change">Price Change (%)</option>
-                          </select>
-                      </div>
-                      <div class="form-group">
-                          <label for="alertValue">Value</label>
-                          <input type="number" id="alertValue" step="0.01" required>
-                      </div>
-                      <div class="form-group">
-                          <label for="alertNotification">Notification Method</label>
-                          <select id="alertNotification" required>
-                              <option value="email">Email</option>
-                              <option value="sms">SMS</option>
-                              <option value="both">Both</option>
-                          </select>
-                      </div>
-                      <button type="submit" class="btn btn-primary">Create Alert</button>
-                  </form>
-              </div>
-          </div>
-      </div>
-  </section>
+<section class="market-alerts">
+    <div class="container">
+        <div class="section-header">
+            <h2>Price Alert Setup</h2>
+            <p>Get notified when crop prices reach your target thresholds</p>
+        </div>
+        <div class="alerts-container">
+            <div class="current-alerts">
+                <h3>Your Active Alerts</h3>
+                <div class="alerts-list" id="alertsList">
+                    <div class="alert-item">
+                        <div class="alert-crop">
+                            <i class="fas fa-seedling"></i>
+                            <span>Corn</span>
+                        </div>
+                        <div class="alert-condition">
+                            <span>Price above $6.00/bushel</span>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="alert-edit-btn"><i class="fas fa-edit"></i></button>
+                            <button class="alert-delete-btn"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-crop">
+                            <i class="fas fa-seedling"></i>
+                            <span>Soybeans</span>
+                        </div>
+                        <div class="alert-condition">
+                            <span>Price above $14.00/bushel</span>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="alert-edit-btn"><i class="fas fa-edit"></i></button>
+                            <button class="alert-delete-btn"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="create-alert">
+                <h3>Create New Alert</h3>
+                <form id="alertForm">
+                    <div class="form-group">
+                        <label for="alertCrop">Crop</label>
+                        <select id="alertCrop" required>
+                            <option value="">Select Crop</option>
+                            <option value="corn">Corn</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="soybeans">Soybeans</option>
+                            <option value="cotton">Cotton</option>
+                            <option value="rice">Rice</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="alertCondition">Condition</label>
+                        <select id="alertCondition" required>
+                            <option value="above">Price Above</option>
+                            <option value="below">Price Below</option>
+                            <option value="change">Price Change (%)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="alertValue">Value</label>
+                        <input type="number" id="alertValue" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="alertNotification">Notification Method</label>
+                        <select id="alertNotification" required>
+                            <option value="email">Email</option>
+                            <option value="sms">SMS</option>
+                            <option value="both">Both</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Alert</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
 
-  <section class="selling-strategies">
-      <div class="container">
-          <div class="section-header">
-              <h2>Selling Strategies</h2>
-              <p>Optimize your crop marketing with these proven strategies</p>
-          </div>
-          <div class="strategies-container">
-              <div class="strategy-card">
-                  <div class="strategy-icon">
-                      <i class="fas fa-balance-scale"></i>
-                  </div>
-                  <h3>Balanced Selling Approach</h3>
-                  <p>Sell your crop in thirds: pre-harvest, at harvest, and post-harvest. This strategy helps mitigate risk and take advantage of potential price increases while ensuring cash flow.</p>
-                  <div class="strategy-pros-cons">
-                      <div class="pros">
-                          <h4>Pros</h4>
-                          <ul>
-                              <li>Reduces market timing risk</li>
-                              <li>Provides regular cash flow</li>
-                              <li>Balances storage costs</li>
-                          </ul>
-                      </div>
-                      <div class="cons">
-                          <h4>Cons</h4>
-                          <ul>
-                              <li>May miss peak prices</li>
-                              <li>Requires storage capacity</li>
-                              <li>Multiple transaction costs</li>
-                          </ul>
-                      </div>
-                  </div>
-              </div>
-              <div class="strategy-card">
-                  <div class="strategy-icon">
-                      <i class="fas fa-chart-bar"></i>
-                  </div>
-                  <h3>Price Targeting</h3>
-                  <p>Set specific price targets based on production costs plus desired profit margin. Sell predetermined portions of your crop as each target is reached.</p>
-                  <div class="strategy-pros-cons">
-                      <div class="pros">
-                          <h4>Pros</h4>
-                          <ul>
-                              <li>Ensures profitability</li>
-                              <li>Removes emotional decisions</li>
-                              <li>Clear decision framework</li>
-                          </ul>
-                      </div>
-                      <div class="cons">
-                          <h4>Cons</h4>
-                          <ul>
-                              <li>Targets may not be reached</li>
-                              <li>Requires discipline</li>
-                              <li>May need adjustment for market changes</li>
-                          </ul>
-                      </div>
-                  </div>
-              </div>
-              <div class="strategy-card">
-                  <div class="strategy-icon">
-                      <i class="fas fa-handshake"></i>
-                  </div>
-                  <h3>Forward Contracting</h3>
-                  <p>Secure prices before harvest by entering into contracts with buyers. This locks in prices and reduces uncertainty, though it limits upside potential.</p>
-                  <div class="strategy-pros-cons">
-                      <div class="pros">
-                          <h4>Pros</h4>
-                          <ul>
-                              <li>Price certainty</li>
-                              <li>Reduced market risk</li>
-                              <li>Easier financial planning</li>
-                          </ul>
-                      </div>
-                      <div class="cons">
-                          <h4>Cons</h4>
-                          <ul>
-                              <li>Limited upside potential</li>
-                              <li>Production risk if yields fall short</li>
-                              <li>Contract penalties possible</li>
-                          </ul>
-                      </div>
-                  </div>
-              </div>
-          </div>
-          <div class="strategy-calculator">
-              <h3>Strategy Comparison Calculator</h3>
-              <div class="calculator-form">
-                  <div class="form-group">
-                      <label for="calcCrop">Crop</label>
-                      <select id="calcCrop">
-                          <option value="corn">Corn</option>
-                          <option value="wheat">Wheat</option>
-                          <option value="soybeans">Soybeans</option>
-                      </select>
-                  </div>
-                  <div class="form-group">
-                      <label for="calcYield">Expected Yield (bushels/acre)</label>
-                      <input type="number" id="calcYield" value="180">
-                  </div>
-                  <div class="form-group">
-                      <label for="calcAcres">Acres</label>
-                      <input type="number" id="calcAcres" value="500">
-                  </div>
-                  <div class="form-group">
-                      <label for="calcCost">Production Cost ($/acre)</label>
-                      <input type="number" id="calcCost" value="650">
-                  </div>
-                  <div class="form-group">
-                      <label for="calcCurrentPrice">Current Price ($/bushel)</label>
-                      <input type="number" id="calcCurrentPrice" value="5.87" step="0.01">
-                  </div>
-                  <div class="form-group">
-                      <label for="calcForecastPrice">Forecasted Price ($/bushel)</label>
-                      <input type="number" id="calcForecastPrice" value="6.25" step="0.01">
-                  </div>
-                  <div class="form-group">
-                      <label for="calcStorageCost">Monthly Storage Cost ($/bushel)</label>
-                      <input type="number" id="calcStorageCost" value="0.05" step="0.01">
-                  </div>
-                  <button id="calculateBtn" class="btn btn-primary">Calculate</button>
-              </div>
-              <div class="calculator-results" id="calculatorResults">
-                  <!-- Results will be populated by JavaScript -->
-              </div>
-          </div>
-      </div>
-  </section>
+<section class="selling-strategies">
+    <div class="container">
+        <div class="section-header">
+            <h2>Selling Strategies</h2>
+            <p>Optimize your crop marketing with these proven strategies</p>
+        </div>
+        <div class="strategies-container">
+            <div class="strategy-card">
+                <div class="strategy-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3>Balanced Selling Approach</h3>
+                <p>Sell your crop in thirds: pre-harvest, at harvest, and post-harvest. This strategy helps mitigate risk and take advantage of potential price increases while ensuring cash flow.</p>
+                <div class="strategy-pros-cons">
+                    <div class="pros">
+                        <h4>Pros</h4>
+                        <ul>
+                            <li>Reduces market timing risk</li>
+                            <li>Provides regular cash flow</li>
+                            <li>Balances storage costs</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>Cons</h4>
+                        <ul>
+                            <li>May miss peak prices</li>
+                            <li>Requires storage capacity</li>
+                            <li>Multiple transaction costs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="strategy-card">
+                <div class="strategy-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Price Targeting</h3>
+                <p>Set specific price targets based on production costs plus desired profit margin. Sell predetermined portions of your crop as each target is reached.</p>
+                <div class="strategy-pros-cons">
+                    <div class="pros">
+                        <h4>Pros</h4>
+                        <ul>
+                            <li>Ensures profitability</li>
+                            <li>Removes emotional decisions</li>
+                            <li>Clear decision framework</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>Cons</h4>
+                        <ul>
+                            <li>Targets may not be reached</li>
+                            <li>Requires discipline</li>
+                            <li>May need adjustment for market changes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="strategy-card">
+                <div class="strategy-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Forward Contracting</h3>
+                <p>Secure prices before harvest by entering into contracts with buyers. This locks in prices and reduces uncertainty, though it limits upside potential.</p>
+                <div class="strategy-pros-cons">
+                    <div class="pros">
+                        <h4>Pros</h4>
+                        <ul>
+                            <li>Price certainty</li>
+                            <li>Reduced market risk</li>
+                            <li>Easier financial planning</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>Cons</h4>
+                        <ul>
+                            <li>Limited upside potential</li>
+                            <li>Production risk if yields fall short</li>
+                            <li>Contract penalties possible</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="strategy-calculator">
+            <h3>Strategy Comparison Calculator</h3>
+            <div class="calculator-form">
+                <div class="form-group">
+                    <label for="calcCrop">Crop</label>
+                    <select id="calcCrop">
+                        <option value="corn">Corn</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="soybeans">Soybeans</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="calcYield">Expected Yield (bushels/acre)</label>
+                    <input type="number" id="calcYield" value="180">
+                </div>
+                <div class="form-group">
+                    <label for="calcAcres">Acres</label>
+                    <input type="number" id="calcAcres" value="500">
+                </div>
+                <div class="form-group">
+                    <label for="calcCost">Production Cost ($/acre)</label>
+                    <input type="number" id="calcCost" value="650">
+                </div>
+                <div class="form-group">
+                    <label for="calcCurrentPrice">Current Price ($/bushel)</label>
+                    <input type="number" id="calcCurrentPrice" value="5.87" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="calcForecastPrice">Forecasted Price ($/bushel)</label>
+                    <input type="number" id="calcForecastPrice" value="6.25" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="calcStorageCost">Monthly Storage Cost ($/bushel)</label>
+                    <input type="number" id="calcStorageCost" value="0.05" step="0.01">
+                </div>
+                <button id="calculateBtn" class="btn btn-primary">Calculate</button>
+            </div>
+            <div class="calculator-results" id="calculatorResults">
+                <!-- Results will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+</section>
 
-  <section class="market-news">
-      <div class="container">
-          <div class="section-header">
-              <h2>Market News & Updates</h2>
-              <p>Stay informed with the latest agricultural market news</p>
-          </div>
-          <div class="news-container">
-              <div class="news-item">
-                  <div class="news-date">June 18, 2025</div>
-                  <h3 class="news-title">USDA Releases Updated Crop Production Forecast</h3>
-                  <p class="news-excerpt">The latest USDA report indicates a 3% reduction in expected corn yields nationwide due to drought conditions in key growing regions...</p>
-                  <a href="#" class="news-link">Read More</a>
-              </div>
-              <div class="news-item">
-                  <div class="news-date">June 15, 2025</div>
-                  <h3 class="news-title">China Increases Soybean Import Quotas</h3>
-                  <p class="news-excerpt">China announced an increase in soybean import quotas by 15% for the remainder of 2025, potentially boosting demand for U.S. exports...</p>
-                  <a href="#" class="news-link">Read More</a>
-              </div>
-              <div class="news-item">
-                  <div class="news-date">June 12, 2025</div>
-                  <h3 class="news-title">New Biofuel Policy Expected to Boost Corn Demand</h3>
-                  <p class="news-excerpt">The Environmental Protection Agency is set to announce new biofuel blending requirements that could increase corn demand by up to 200 million bushels annually...</p>
-                  <a href="#" class="news-link">Read More</a>
-              </div>
-              <div class="news-item">
-                  <div class="news-date">June 10, 2025</div>
-                  <h3 class="news-title">Weather Forecast: Dry Conditions to Continue in Midwest</h3>
-                  <p class="news-excerpt">Meteorologists predict continued dry conditions across the Corn Belt for the next 2-3 weeks, potentially impacting crop development during critical growth stages...</p>
-                  <a href="#" class="news-link">Read More</a>
-              </div>
-          </div>
-          <div class="news-subscribe">
-              <h3>Get Market Updates Delivered to Your Inbox</h3>
-              <form id="newsSubscribeForm" class="subscribe-form">
-                  <input type="email" placeholder="Your email address" required>
-                  <button type="submit" class="btn btn-primary">Subscribe</button>
-              </form>
-          </div>
-      </div>
-  </section>
+<section class="market-news">
+    <div class="container">
+        <div class="section-header">
+            <h2>Market News & Updates</h2>
+            <p>Stay informed with the latest agricultural market news</p>
+        </div>
+        <div class="news-container">
+            <div class="news-item">
+                <div class="news-date">June 18, 2025</div>
+                <h3 class="news-title">USDA Releases Updated Crop Production Forecast</h3>
+                <p class="news-excerpt">The latest USDA report indicates a 3% reduction in expected corn yields nationwide due to drought conditions in key growing regions...</p>
+                <a href="#" class="news-link">Read More</a>
+            </div>
+            <div class="news-item">
+                <div class="news-date">June 15, 2025</div>
+                <h3 class="news-title">China Increases Soybean Import Quotas</h3>
+                <p class="news-excerpt">China announced an increase in soybean import quotas by 15% for the remainder of 2025, potentially boosting demand for U.S. exports...</p>
+                <a href="#" class="news-link">Read More</a>
+            </div>
+            <div class="news-item">
+                <div class="news-date">June 12, 2025</div>
+                <h3 class="news-title">New Biofuel Policy Expected to Boost Corn Demand</h3>
+                <p class="news-excerpt">The Environmental Protection Agency is set to announce new biofuel blending requirements that could increase corn demand by up to 200 million bushels annually...</p>
+                <a href="#" class="news-link">Read More</a>
+            </div>
+            <div class="news-item">
+                <div class="news-date">June 10, 2025</div>
+                <h3 class="news-title">Weather Forecast: Dry Conditions to Continue in Midwest</h3>
+                <p class="news-excerpt">Meteorologists predict continued dry conditions across the Corn Belt for the next 2-3 weeks, potentially impacting crop development during critical growth stages...</p>
+                <a href="#" class="news-link">Read More</a>
+            </div>
+        </div>
+        <div class="news-subscribe">
+            <h3>Get Market Updates Delivered to Your Inbox</h3>
+            <form id="newsSubscribeForm" class="subscribe-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </div>
+</section>
 
-  <section class="local-markets">
-      <div class="container">
-          <div class="section-header">
-              <h2>Local Market Prices</h2>
-              <p>Compare prices at nearby grain elevators and processing facilities</p>
-          </div>
-          <div class="location-selector">
-              <label for="userLocation">Your Location:</label>
-              <input type="text" id="userLocation" placeholder="Enter zip code or city">
-              <button id="findMarketsBtn" class="btn btn-primary">Find Markets</button>
-          </div>
-          <div class="markets-map-container">
-              <div id="marketsMap" class="markets-map">
-                  <!-- Map will be loaded by JavaScript -->
-                  <img src="/placeholder.svg?height=400&width=800" alt="Map placeholder" class="map-placeholder">
-              </div>
-          </div>
-          <div class="markets-list">
-              <h3>Nearby Markets</h3>
-              <div class="markets-table-container">
-                  <table class="markets-table">
-                      <thead>
-                          <tr>
-                              <th>Facility Name</th>
-                              <th>Distance</th>
-                              <th>Corn ($/bu)</th>
-                              <th>Soybeans ($/bu)</th>
-                              <th>Wheat ($/bu)</th>
-                              <th>Details</th>
-                          </tr>
-                      </thead>
-                      <tbody>
-                          <tr>
-                              <td>Central Valley Grain Co-op</td>
-                              <td>12 miles</td>
-                              <td>$5.92</td>
-                              <td>$13.45</td>
-                              <td>$6.38</td>
-                              <td><a href="#" class="btn btn-small">View</a></td>
-                          </tr>
-                          <tr>
-                              <td>Heartland Processors Inc.</td>
-                              <td>18 miles</td>
-                              <td>$5.88</td>
-                              <td>$13.52</td>
-                              <td>$6.35</td>
-                              <td><a href="#" class="btn btn-small">View</a></td>
-                          </tr>
-                          <tr>
-                              <td>Riverside Grain Terminal</td>
-                              <td>23 miles</td>
-                              <td>$5.95</td>
-                              <td>$13.40</td>
-                              <td>$6.42</td>
-                              <td><a href="#" class="btn btn-small">View</a></td>
-                          </tr>
-                          <tr>
-                              <td>Eastern Mills & Processing</td>
-                              <td>31 miles</td>
-                              <td>$5.85</td>
-                              <td>$13.38</td>
-                              <td>$6.40</td>
-                              <td><a href="#" class="btn btn-small">View</a></td>
-                          </tr>
-                      </tbody>
-                  </table>
-              </div>
-          </div>
-      </div>
-  </section>
+<section class="local-markets">
+    <div class="container">
+        <div class="section-header">
+            <h2>Local Market Prices</h2>
+            <p>Compare prices at nearby grain elevators and processing facilities</p>
+        </div>
+        <div class="location-selector">
+            <label for="userLocation">Your Location:</label>
+            <input type="text" id="userLocation" placeholder="Enter zip code or city">
+            <button id="findMarketsBtn" class="btn btn-primary">Find Markets</button>
+        </div>
+        <div class="markets-map-container">
+            <div id="marketsMap" class="markets-map">
+                <!-- Map will be loaded by JavaScript -->
+                <img src="/placeholder.svg?height=400&width=800" alt="Map placeholder" class="map-placeholder">
+            </div>
+        </div>
+        <div class="markets-list">
+            <h3>Nearby Markets</h3>
+            <div class="markets-table-container">
+                <table class="markets-table">
+                    <thead>
+                    <tr>
+                        <th>Facility Name</th>
+                        <th>Distance</th>
+                        <th>Corn ($/bu)</th>
+                        <th>Soybeans ($/bu)</th>
+                        <th>Wheat ($/bu)</th>
+                        <th>Details</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Central Valley Grain Co-op</td>
+                        <td>12 miles</td>
+                        <td>$5.92</td>
+                        <td>$13.45</td>
+                        <td>$6.38</td>
+                        <td><a href="#" class="btn btn-small">View</a></td>
+                    </tr>
+                    <tr>
+                        <td>Heartland Processors Inc.</td>
+                        <td>18 miles</td>
+                        <td>$5.88</td>
+                        <td>$13.52</td>
+                        <td>$6.35</td>
+                        <td><a href="#" class="btn btn-small">View</a></td>
+                    </tr>
+                    <tr>
+                        <td>Riverside Grain Terminal</td>
+                        <td>23 miles</td>
+                        <td>$5.95</td>
+                        <td>$13.40</td>
+                        <td>$6.42</td>
+                        <td><a href="#" class="btn btn-small">View</a></td>
+                    </tr>
+                    <tr>
+                        <td>Eastern Mills & Processing</td>
+                        <td>31 miles</td>
+                        <td>$5.85</td>
+                        <td>$13.38</td>
+                        <td>$6.40</td>
+                        <td><a href="#" class="btn btn-small">View</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
 
-  <section class="export-resources">
-      <div class="container">
-          <div class="section-header">
-              <h2>Export & Marketing Resources</h2>
-              <p>Tools and information to expand your marketing options</p>
-          </div>
-          <div class="resources-grid">
-              <div class="resource-card">
-                  <div class="resource-icon">
-                      <i class="fas fa-file-contract"></i>
-                  </div>
-                  <h3>Contract Templates</h3>
-                  <p>Download sample contracts for various selling arrangements, including forward contracts, basis contracts, and minimum price contracts.</p>
-                  <a href="#" class="btn btn-secondary">Download</a>
-              </div>
-              <div class="resource-card">
-                  <div class="resource-icon">
-                      <i class="fas fa-calculator"></i>
-                  </div>
-                  <h3>Pricing Calculators</h3>
-                  <p>Tools to calculate breakeven prices, compare contract offers, and determine optimal selling strategies based on your farm's specific situation.</p>
-                  <a href="#" class="btn btn-secondary">Access Tools</a>
-              </div>
-              <div class="resource-card">
-                  <div class="resource-icon">
-                      <i class="fas fa-ship"></i>
-                  </div>
-                  <h3>Export Opportunities</h3>
-                  <p>Information on international markets, export requirements, and connecting with buyers for direct export opportunities.</p>
-                  <a href="#" class="btn btn-secondary">Learn More</a>
-              </div>
-              <div class="resource-card">
-                  <div class="resource-icon">
-                      <i class="fas fa-users"></i>
-                  </div>
-                  <h3>Marketing Cooperatives</h3>
-                  <p>Directory of farmer marketing cooperatives in your region that can provide collective bargaining power and marketing expertise.</p>
-                  <a href="#" class="btn btn-secondary">Find Co-ops</a>
-              </div>
-          </div>
-      </div>
-  </section>
+<section class="export-resources">
+    <div class="container">
+        <div class="section-header">
+            <h2>Export & Marketing Resources</h2>
+            <p>Tools and information to expand your marketing options</p>
+        </div>
+        <div class="resources-grid">
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <h3>Contract Templates</h3>
+                <p>Download sample contracts for various selling arrangements, including forward contracts, basis contracts, and minimum price contracts.</p>
+                <a href="#" class="btn btn-secondary">Download</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3>Pricing Calculators</h3>
+                <p>Tools to calculate breakeven prices, compare contract offers, and determine optimal selling strategies based on your farm's specific situation.</p>
+                <a href="#" class="btn btn-secondary">Access Tools</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-ship"></i>
+                </div>
+                <h3>Export Opportunities</h3>
+                <p>Information on international markets, export requirements, and connecting with buyers for direct export opportunities.</p>
+                <a href="#" class="btn btn-secondary">Learn More</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Marketing Cooperatives</h3>
+                <p>Directory of farmer marketing cooperatives in your region that can provide collective bargaining power and marketing expertise.</p>
+                <a href="#" class="btn btn-secondary">Find Co-ops</a>
+            </div>
+        </div>
+    </div>
+</section>
 
- 
-  <footer>
+
+<footer>
     <div class="footer-content">
         <div class="footer-logo">
             <h2><i class="fas fa-leaf"></i> KrishiTech</h2>
@@ -647,283 +647,283 @@
             </div>
         </div>
     </div>
-<!--    <div class="footer-bottom">-->
-<!--        <p>&copy; 2025 KrishiTech. All rights reserved.</p>-->
-<!--    </div>-->
+    <!--    <div class="footer-bottom">-->
+    <!--        <p>&copy; 2025 KrishiTech. All rights reserved.</p>-->
+    <!--    </div>-->
 </footer>
-  <script>
-      // Decision Tree Regressor Implementation from Scratch
-      class DecisionTreeRegressor {
-          constructor(maxDepth=5, minSamplesSplit=5) {
-              this.maxDepth = maxDepth;
-              this.minSamplesSplit = minSamplesSplit;
-              this.tree = null;
-          }
+<script>
+    // Decision Tree Regressor Implementation from Scratch
+    class DecisionTreeRegressor {
+        constructor(maxDepth=5, minSamplesSplit=5) {
+            this.maxDepth = maxDepth;
+            this.minSamplesSplit = minSamplesSplit;
+            this.tree = null;
+        }
 
-          _calculateMSE(y) {
-              if (y.length === 0) return 0;
-              const mean = y.reduce((a, b) => a + b, 0) / y.length;
-              return y.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / y.length;
-          }
+        _calculateMSE(y) {
+            if (y.length === 0) return 0;
+            const mean = y.reduce((a, b) => a + b, 0) / y.length;
+            return y.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / y.length;
+        }
 
-          _findBestSplit(X, y) {
-              let bestFeature = null;
-              let bestValue = null;
-              let bestMSE = Infinity;
-              const currentMSE = this._calculateMSE(y);
+        _findBestSplit(X, y) {
+            let bestFeature = null;
+            let bestValue = null;
+            let bestMSE = Infinity;
+            const currentMSE = this._calculateMSE(y);
 
-              for (let feature = 0; feature < X[0].length; feature++) {
-                  // Get unique values for this feature
-                  const values = [...new Set(X.map(x => x[feature]))].sort((a, b) => a - b);
+            for (let feature = 0; feature < X[0].length; feature++) {
+                // Get unique values for this feature
+                const values = [...new Set(X.map(x => x[feature]))].sort((a, b) => a - b);
 
-                  // Try midpoints between values as potential splits
-                  for (let i = 1; i < values.length; i++) {
-                      const value = (values[i-1] + values[i]) / 2;
+                // Try midpoints between values as potential splits
+                for (let i = 1; i < values.length; i++) {
+                    const value = (values[i-1] + values[i]) / 2;
 
-                      // Split the data
-                      const leftIndices = X.map((x, idx) => x[feature] <= value ? idx : null).filter(x => x !== null);
-                      const rightIndices = X.map((x, idx) => x[feature] > value ? idx : null).filter(x => x !== null);
+                    // Split the data
+                    const leftIndices = X.map((x, idx) => x[feature] <= value ? idx : null).filter(x => x !== null);
+                    const rightIndices = X.map((x, idx) => x[feature] > value ? idx : null).filter(x => x !== null);
 
-                      const yLeft = leftIndices.map(i => y[i]);
-                      const yRight = rightIndices.map(i => y[i]);
+                    const yLeft = leftIndices.map(i => y[i]);
+                    const yRight = rightIndices.map(i => y[i]);
 
-                      // Calculate weighted MSE
-                      const mseLeft = this._calculateMSE(yLeft);
-                      const mseRight = this._calculateMSE(yRight);
-                      const weightedMSE = (yLeft.length * mseLeft + yRight.length * mseRight) / y.length;
+                    // Calculate weighted MSE
+                    const mseLeft = this._calculateMSE(yLeft);
+                    const mseRight = this._calculateMSE(yRight);
+                    const weightedMSE = (yLeft.length * mseLeft + yRight.length * mseRight) / y.length;
 
-                      if (weightedMSE < bestMSE) {
-                          bestMSE = weightedMSE;
-                          bestFeature = feature;
-                          bestValue = value;
-                      }
-                  }
-              }
+                    if (weightedMSE < bestMSE) {
+                        bestMSE = weightedMSE;
+                        bestFeature = feature;
+                        bestValue = value;
+                    }
+                }
+            }
 
-              // Only split if it improves MSE
-              if (currentMSE - bestMSE < 0.0001) {
-                  return [null, null, null];
-              }
+            // Only split if it improves MSE
+            if (currentMSE - bestMSE < 0.0001) {
+                return [null, null, null];
+            }
 
-              return [bestFeature, bestValue, bestMSE];
-          }
+            return [bestFeature, bestValue, bestMSE];
+        }
 
-          _buildTree(X, y, depth=0) {
-              // Stopping conditions
-              if (depth >= this.maxDepth ||
-                  X.length < this.minSamplesSplit ||
-                  this._calculateMSE(y) < 0.001) {
-                  return { value: y.reduce((a, b) => a + b, 0) / y.length };
-              }
+        _buildTree(X, y, depth=0) {
+            // Stopping conditions
+            if (depth >= this.maxDepth ||
+                X.length < this.minSamplesSplit ||
+                this._calculateMSE(y) < 0.001) {
+                return { value: y.reduce((a, b) => a + b, 0) / y.length };
+            }
 
-              // Find best split
-              const [feature, value, mse] = this._findBestSplit(X, y);
+            // Find best split
+            const [feature, value, mse] = this._findBestSplit(X, y);
 
-              if (feature === null) {
-                  return { value: y.reduce((a, b) => a + b, 0) / y.length };
-              }
+            if (feature === null) {
+                return { value: y.reduce((a, b) => a + b, 0) / y.length };
+            }
 
-              // Split the data
-              const leftIndices = X.map((x, idx) => x[feature] <= value ? idx : null).filter(x => x !== null);
-              const rightIndices = X.map((x, idx) => x[feature] > value ? idx : null).filter(x => x !== null);
+            // Split the data
+            const leftIndices = X.map((x, idx) => x[feature] <= value ? idx : null).filter(x => x !== null);
+            const rightIndices = X.map((x, idx) => x[feature] > value ? idx : null).filter(x => x !== null);
 
-              const XLeft = leftIndices.map(i => X[i]);
-              const yLeft = leftIndices.map(i => y[i]);
-              const XRight = rightIndices.map(i => X[i]);
-              const yRight = rightIndices.map(i => y[i]);
+            const XLeft = leftIndices.map(i => X[i]);
+            const yLeft = leftIndices.map(i => y[i]);
+            const XRight = rightIndices.map(i => X[i]);
+            const yRight = rightIndices.map(i => y[i]);
 
-              // Build subtrees
-              const left = this._buildTree(XLeft, yLeft, depth + 1);
-              const right = this._buildTree(XRight, yRight, depth + 1);
+            // Build subtrees
+            const left = this._buildTree(XLeft, yLeft, depth + 1);
+            const right = this._buildTree(XRight, yRight, depth + 1);
 
-              return {
-                  feature,
-                  value,
-                  left,
-                  right
-              };
-          }
+            return {
+                feature,
+                value,
+                left,
+                right
+            };
+        }
 
-          fit(X, y) {
-              this.tree = this._buildTree(X, y);
-          }
+        fit(X, y) {
+            this.tree = this._buildTree(X, y);
+        }
 
-          _predictSample(x, tree) {
-              if ('value' in tree) {
-                  return tree.value;
-              }
+        _predictSample(x, tree) {
+            if ('value' in tree) {
+                return tree.value;
+            }
 
-              if (x[tree.feature] <= tree.value) {
-                  return this._predictSample(x, tree.left);
-              } else {
-                  return this._predictSample(x, tree.right);
-              }
-          }
+            if (x[tree.feature] <= tree.value) {
+                return this._predictSample(x, tree.left);
+            } else {
+                return this._predictSample(x, tree.right);
+            }
+        }
 
-          predict(X) {
-              return X.map(x => this._predictSample(x, this.tree));
-          }
-      }
+        predict(X) {
+            return X.map(x => this._predictSample(x, this.tree));
+        }
+    }
 
-      // Sample crop data (would normally come from your backend)
-      const cropData = {
-          corn: {
-              features: ['month', 'rainfall', 'temperature', 'demand_index', 'inventory_level'],
-              data: [
-                  // [month, rainfall, temperature, demand_index, inventory_level, price]
-                  [1, 3.2, 32, 0.85, 0.65, 5.25],
-                  [2, 2.8, 35, 0.82, 0.68, 5.18],
-                  [3, 3.5, 40, 0.88, 0.62, 5.32],
-                  // ... more historical data
-                  [12, 3.0, 28, 0.92, 0.58, 5.45]
-              ]
-          },
-          wheat: {
-              // ... similar wheat data
-          }
-      };
+    // Sample crop data (would normally come from your backend)
+    const cropData = {
+        corn: {
+            features: ['month', 'rainfall', 'temperature', 'demand_index', 'inventory_level'],
+            data: [
+                // [month, rainfall, temperature, demand_index, inventory_level, price]
+                [1, 3.2, 32, 0.85, 0.65, 5.25],
+                [2, 2.8, 35, 0.82, 0.68, 5.18],
+                [3, 3.5, 40, 0.88, 0.62, 5.32],
+                // ... more historical data
+                [12, 3.0, 28, 0.92, 0.58, 5.45]
+            ]
+        },
+        wheat: {
+            // ... similar wheat data
+        }
+    };
 
-      // Initialize the forecast chart
-      function initializeForecastChart() {
-          const ctx = document.getElementById('forecastChart').getContext('2d');
+    // Initialize the forecast chart
+    function initializeForecastChart() {
+        const ctx = document.getElementById('forecastChart').getContext('2d');
 
-          // This will be updated when forecasts are generated
-          return new Chart(ctx, {
-              type: 'line',
-              data: {
-                  labels: [],
-                  datasets: [{
-                      label: 'Price Forecast',
-                      data: [],
-                      borderColor: 'rgb(75, 192, 192)',
-                      tension: 0.1
-                  }]
-              },
-              options: {
-                  responsive: true,
-                  plugins: {
-                      title: {
-                          display: true,
-                          text: '6-Month Price Forecast'
-                      }
-                  },
-                  scales: {
-                      y: {
-                          title: {
-                              display: true,
-                              text: 'Price ($/bushel)'
-                          }
-                      },
-                      x: {
-                          title: {
-                              display: true,
-                              text: 'Month'
-                          }
-                      }
-                  }
-              }
-          });
-      }
+        // This will be updated when forecasts are generated
+        return new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Price Forecast',
+                    data: [],
+                    borderColor: 'rgb(75, 192, 192)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '6-Month Price Forecast'
+                    }
+                },
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Price ($/bushel)'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Month'
+                        }
+                    }
+                }
+            }
+        });
+    }
 
-      // Generate forecast using decision tree
-      function generateForecast() {
-          const crop = document.getElementById('forecastCrop').value;
-          const timeframe = document.getElementById('forecastTimeframe').value;
-          const market = document.getElementById('forecastMarket').value;
+    // Generate forecast using decision tree
+    function generateForecast() {
+        const crop = document.getElementById('forecastCrop').value;
+        const timeframe = document.getElementById('forecastTimeframe').value;
+        const market = document.getElementById('forecastMarket').value;
 
-          // Get the relevant data for selected crop
-          const { features, data } = cropData[crop];
+        // Get the relevant data for selected crop
+        const { features, data } = cropData[crop];
 
-          // Prepare training data (X: features, y: prices)
-          const X = data.map(row => row.slice(0, -1));
-          const y = data.map(row => row[row.length - 1]);
+        // Prepare training data (X: features, y: prices)
+        const X = data.map(row => row.slice(0, -1));
+        const y = data.map(row => row[row.length - 1]);
 
-          // Train decision tree
-          const model = new DecisionTreeRegressor();
-          model.fit(X, y);
+        // Train decision tree
+        const model = new DecisionTreeRegressor();
+        model.fit(X, y);
 
-          // Generate forecast for future months
-          const monthsToForecast = timeframe === '1m' ? 1 :
-              timeframe === '3m' ? 3 :
-                  timeframe === '6m' ? 6 : 12;
+        // Generate forecast for future months
+        const monthsToForecast = timeframe === '1m' ? 1 :
+            timeframe === '3m' ? 3 :
+                timeframe === '6m' ? 6 : 12;
 
-          const forecastData = [];
-          const currentDate = new Date();
-          const monthLabels = [];
+        const forecastData = [];
+        const currentDate = new Date();
+        const monthLabels = [];
 
-          for (let i = 1; i <= monthsToForecast; i++) {
-              const forecastDate = new Date(currentDate);
-              forecastDate.setMonth(currentDate.getMonth() + i);
+        for (let i = 1; i <= monthsToForecast; i++) {
+            const forecastDate = new Date(currentDate);
+            forecastDate.setMonth(currentDate.getMonth() + i);
 
-              // Create input features for prediction
-              // In a real app, you'd get actual expected values for these features
-              const month = forecastDate.getMonth() + 1;
-              const rainfall = 3.0 + Math.random() * 0.5; // Example - would come from weather forecast
-              const temperature = 30 + Math.random() * 10; // Example
-              const demandIndex = 0.85 + Math.random() * 0.1; // Example
-              const inventoryLevel = 0.6 - (i * 0.05); // Example
+            // Create input features for prediction
+            // In a real app, you'd get actual expected values for these features
+            const month = forecastDate.getMonth() + 1;
+            const rainfall = 3.0 + Math.random() * 0.5; // Example - would come from weather forecast
+            const temperature = 30 + Math.random() * 10; // Example
+            const demandIndex = 0.85 + Math.random() * 0.1; // Example
+            const inventoryLevel = 0.6 - (i * 0.05); // Example
 
-              const inputFeatures = [month, rainfall, temperature, demandIndex, inventoryLevel];
-              const predictedPrice = model.predict([inputFeatures])[0];
+            const inputFeatures = [month, rainfall, temperature, demandIndex, inventoryLevel];
+            const predictedPrice = model.predict([inputFeatures])[0];
 
-              forecastData.push(predictedPrice);
-              monthLabels.push(forecastDate.toLocaleString('default', { month: 'short' }));
-          }
+            forecastData.push(predictedPrice);
+            monthLabels.push(forecastDate.toLocaleString('default', { month: 'short' }));
+        }
 
-          // Update the chart
-          const forecastChart = initializeForecastChart();
-          forecastChart.data.labels = monthLabels;
-          forecastChart.data.datasets[0].data = forecastData;
-          forecastChart.update();
+        // Update the chart
+        const forecastChart = initializeForecastChart();
+        forecastChart.data.labels = monthLabels;
+        forecastChart.data.datasets[0].data = forecastData;
+        forecastChart.update();
 
-          // Update insights based on forecast
-          updateForecastInsights(crop, forecastData);
-      }
+        // Update insights based on forecast
+        updateForecastInsights(crop, forecastData);
+    }
 
-      function updateForecastInsights(crop, forecastPrices) {
-          const priceChange = ((forecastPrices[forecastPrices.length - 1] - forecastPrices[0]) / forecastPrices[0]) * 100;
-          const trend = priceChange > 0 ? 'upward' : priceChange < 0 ? 'downward' : 'stable';
+    function updateForecastInsights(crop, forecastPrices) {
+        const priceChange = ((forecastPrices[forecastPrices.length - 1] - forecastPrices[0]) / forecastPrices[0]) * 100;
+        const trend = priceChange > 0 ? 'upward' : priceChange < 0 ? 'downward' : 'stable';
 
-          document.querySelector('.insight-card:nth-child(1) p').textContent =
-              `${crop.charAt(0).toUpperCase() + crop.slice(1)} prices are expected to ${trend} by ${Math.abs(priceChange).toFixed(1)}% ` +
-              `over the forecast period. ${getTrendRecommendation(trend, priceChange)}`;
+        document.querySelector('.insight-card:nth-child(1) p').textContent =
+            `${crop.charAt(0).toUpperCase() + crop.slice(1)} prices are expected to ${trend} by ${Math.abs(priceChange).toFixed(1)}% ` +
+            `over the forecast period. ${getTrendRecommendation(trend, priceChange)}`;
 
-          // Find best month to sell (highest predicted price)
-          const bestMonthIndex = forecastPrices.indexOf(Math.max(...forecastPrices));
-          const currentDate = new Date();
-          currentDate.setMonth(currentDate.getMonth() + bestMonthIndex + 1);
-          const bestMonth = currentDate.toLocaleString('default', { month: 'long' });
+        // Find best month to sell (highest predicted price)
+        const bestMonthIndex = forecastPrices.indexOf(Math.max(...forecastPrices));
+        const currentDate = new Date();
+        currentDate.setMonth(currentDate.getMonth() + bestMonthIndex + 1);
+        const bestMonth = currentDate.toLocaleString('default', { month: 'long' });
 
-          document.querySelector('.insight-card:nth-child(2) p').textContent =
-              `Based on our analysis, the optimal selling window for ${crop} appears to be in ${bestMonth} ` +
-              `when prices are projected to reach their peak of $${Math.max(...forecastPrices).toFixed(2)}.`;
-      }
+        document.querySelector('.insight-card:nth-child(2) p').textContent =
+            `Based on our analysis, the optimal selling window for ${crop} appears to be in ${bestMonth} ` +
+            `when prices are projected to reach their peak of $${Math.max(...forecastPrices).toFixed(2)}.`;
+    }
 
-      function getTrendRecommendation(trend, changePercent) {
-          if (trend === 'upward' && changePercent > 5) {
-              return "Consider holding your crop if storage is available to take advantage of rising prices.";
-          } else if (trend === 'upward') {
-              return "Prices are rising modestly - consider selling portions of your crop over time.";
-          } else if (trend === 'downward' && changePercent < -5) {
-              return "Prices are falling significantly - consider selling soon or exploring alternative markets.";
-          } else if (trend === 'downward') {
-              return "Prices are declining modestly - you may want to sell sooner rather than later.";
-          }
-          return "Prices are expected to remain stable - standard marketing strategies may be appropriate.";
-      }
+    function getTrendRecommendation(trend, changePercent) {
+        if (trend === 'upward' && changePercent > 5) {
+            return "Consider holding your crop if storage is available to take advantage of rising prices.";
+        } else if (trend === 'upward') {
+            return "Prices are rising modestly - consider selling portions of your crop over time.";
+        } else if (trend === 'downward' && changePercent < -5) {
+            return "Prices are falling significantly - consider selling soon or exploring alternative markets.";
+        } else if (trend === 'downward') {
+            return "Prices are declining modestly - you may want to sell sooner rather than later.";
+        }
+        return "Prices are expected to remain stable - standard marketing strategies may be appropriate.";
+    }
 
-      // Initialize when page loads
-      document.addEventListener('DOMContentLoaded', function() {
-          // Set up event listeners
-          document.getElementById('forecastCrop').addEventListener('change', generateForecast);
-          document.getElementById('forecastTimeframe').addEventListener('change', generateForecast);
-          document.getElementById('forecastMarket').addEventListener('change', generateForecast);
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set up event listeners
+        document.getElementById('forecastCrop').addEventListener('change', generateForecast);
+        document.getElementById('forecastTimeframe').addEventListener('change', generateForecast);
+        document.getElementById('forecastMarket').addEventListener('change', generateForecast);
 
-          // Generate initial forecast
-          generateForecast();
-      });
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script th:src="@{/js/market-forecast.js}"></script>
+        // Generate initial forecast
+        generateForecast();
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:src="@{/js/market-forecast.js}"></script>
 </body>
 </html>
