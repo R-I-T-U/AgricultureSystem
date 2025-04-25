@@ -26,10 +26,10 @@ public class DashboardController {
         return "weather-forecast";
     }
 
-    @GetMapping("/marketForecast")
-    public String marketForecast(){
-        return "market-forecast";
-    }
+//    @GetMapping("/marketForecast")
+//    public String marketForecast(){
+//        return "market-forecast";
+//    }
 
     @GetMapping("/forum")
     public String forum(){
