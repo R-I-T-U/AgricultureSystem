@@ -27,11 +27,19 @@ public class GuideCategoryService {
         guideCategory.setName(guideDTO.getName());
         guideCategory.setDescription(guideDTO.getDescription());
         guideCategory.setGuidesCount(0);
-        guideCategory.setStatus(Objects.equals(guideDTO.getStatus(), "on") ? "active" : "inactive");
+        guideCategory.setStatus(Objects.equals(guideDTO.getStatus(), "on") ? "on" : "off");
         guideCategory.setIconClass(guideDTO.getIconClass());
         guideCategory.setCreatedAt(LocalDateTime.now());
+        guideCategory.setSlug(generateSlug(guideDTO.getName()));
 
         return guideCatRepo.save(guideCategory);
+    }
+
+    private String generateSlug(String title) {
+        return title.toLowerCase()
+                .replaceAll("[^a-z0-9\\s-]", "") // Remove special chars
+                .replaceAll("\\s+", "-")          // Replace spaces with hyphens
+                .replaceAll("-+", "-");           // Collapse multiple hyphens
     }
 
     public List<GuideCategory> getAllCategories() {
@@ -61,9 +69,11 @@ public class GuideCategoryService {
 
         category.setName(dto.getName());
         category.setDescription(dto.getDescription());
-        category.setStatus(Objects.equals(dto.getStatus(), "on") ? "active" : "inactive");
+        category.setStatus(Objects.equals(dto.getStatus(), "on") ? "on" : "off");
         category.setIconClass(dto.getIconClass());
         category.setCreatedAt(LocalDateTime.now());
+        category.setSlug(generateSlug(dto.getName()));
+
 
         return guideCatRepo.save(category);
     }

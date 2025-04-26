@@ -86,47 +86,12 @@
         <div class="container">
             <h2>Browse by Category</h2>
             <div class="categories-container">
-                <a href="#crop-guides" class="category-card">
+                <a th:each="category : ${categories}" th:href="@{'#' + ${category.slug}}" class="category-card" >
                     <div class="category-icon">
-                        <i class="fas fa-seedling"></i>
+                        <i th:class="${category.iconClass}"></i>
                     </div>
-                    <h3>Crop Guides</h3>
-                    <p>Specific guides for different crops</p>
-                </a>
-                <a href="#soil-management" class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-mountain"></i>
-                    </div>
-                    <h3>Soil Management</h3>
-                    <p>Soil health and fertility guides</p>
-                </a>
-                <a href="#pest-control" class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-bug"></i>
-                    </div>
-                    <h3>Pest Control</h3>
-                    <p>Managing pests and diseases</p>
-                </a>
-                <a href="#sustainable-farming" class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-leaf"></i>
-                    </div>
-                    <h3>Sustainable Farming</h3>
-                    <p>Eco-friendly farming practices</p>
-                </a>
-                <a href="#equipment-guides" class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-tractor"></i>
-                    </div>
-                    <h3>Equipment Guides</h3>
-                    <p>Farm machinery and tools</p>
-                </a>
-                <a href="#seasonal-guides" class="category-card">
-                    <div class="category-icon">
-                        <i class="fas fa-calendar-alt"></i>
-                    </div>
-                    <h3>Seasonal Guides</h3>
-                    <p>Season-specific farming advice</p>
+                    <h3 th:text="${category.name}">Category Name</h3>
+                    <p th:text="${category.description}">Category description</p>
                 </a>
             </div>
         </div>

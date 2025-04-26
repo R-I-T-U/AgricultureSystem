@@ -4,9 +4,11 @@ import lombok.Data;
 
 @Data
 public class GuideCatDTO {
-    public String name;
-    public String description;
-    public int guidesCount;
-    public String status;
-    public String iconClass;
+    private String name;
+    private String description;
+    private int guidesCount;
+    private String status;
+    private String iconClass;
+    private String slug;
+
 }

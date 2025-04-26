@@ -36,4 +36,7 @@ public class GuideCategory {
 
     @Column(name = "icon_class")
     private String iconClass;
+
+    @Column
+    private String slug;
 }

@@ -111,39 +111,6 @@
                     </div>
                 </div>
 
-                <div class="topic-card">
-                    <div class="topic-info">
-                        <h3>Market outlook for organic vegetables this season</h3>
-                        <div class="topic-meta">
-                            <span class="author"><i class="fas fa-user"></i> Maria Organics</span>
-                            <span class="date"><i class="fas fa-calendar"></i> 3 days ago</span>
-                            <span class="replies"><i class="fas fa-comments"></i> 22 replies</span>
-                        </div>
-                        <p class="topic-preview">I'm planning my organic vegetable production for the coming season and would like to know what others are seeing in terms of market demand and pricing trends. Which vegetables are seeing increased demand?</p>
-                    </div>
-                    <div class="topic-tags">
-                        <span class="tag">Organic</span>
-                        <span class="tag">Market</span>
-                        <span class="tag">Vegetables</span>
-                    </div>
-                </div>
-
-                <div class="topic-card">
-                    <div class="topic-info">
-                        <h3>Dealing with avian flu in poultry farming</h3>
-                        <div class="topic-meta">
-                            <span class="author"><i class="fas fa-user"></i> Poultry Pete</span>
-                            <span class="date"><i class="fas fa-calendar"></i> 5 days ago</span>
-                            <span class="replies"><i class="fas fa-comments"></i> 19 replies</span>
-                        </div>
-                        <p class="topic-preview">There have been reports of avian flu in neighboring farms. What preventive measures are you all taking to protect your flocks? I'm considering additional biosecurity protocols.</p>
-                    </div>
-                    <div class="topic-tags">
-                        <span class="tag">Poultry</span>
-                        <span class="tag">Disease</span>
-                        <span class="tag">Prevention</span>
-                    </div>
-                </div>
             </div>
 
             <div class="pagination">
@@ -229,7 +196,7 @@
         <div class="modal-content">
             <span class="close-modal">&times;</span>
             <h2>Create New Topic</h2>
-            <form id="newTopicForm">
+            <form id="newTopicForm" th:action ="@{/addForumCategory}" method="post">
                 <div class="form-group">
                     <label for="topicTitle">Title</label>
                     <input type="text" id="topicTitle" name="topicTitle" placeholder="Enter a descriptive title" required>
@@ -238,12 +205,9 @@
                     <label for="topicCategory">Category</label>
                     <select id="topicCategory" name="topicCategory" required>
                         <option value="">Select a category</option>
-                        <option value="crops">Crop Farming</option>
-                        <option value="livestock">Livestock</option>
-                        <option value="equipment">Equipment</option>
-                        <option value="sustainable">Sustainable Farming</option>
-                        <option value="market">Market & Prices</option>
-                        <option value="questions">Q&A</option>
+                        <option th:each="category : ${fcategories}"
+                                th:value="${category.name}"
+                                th:text="${category.name}">
                     </select>
                 </div>
                 <div class="form-group">
@@ -260,6 +224,6 @@
         </div>
     </div>
 
-    <script th:src="@{static/js/forum.js}"></script>
+    <script th:src="@{/js/forum.js}"></script>
 </body>
 </html>
