@@ -1,19 +1,41 @@
 package org.agro.agriculturesystem.controller;
 
 import jakarta.servlet.http.HttpSession;
+import org.agro.agriculturesystem.model.ForumCategory;
+import org.agro.agriculturesystem.model.GuideCategory;
+import org.agro.agriculturesystem.service.ForumCatService;
+import org.agro.agriculturesystem.service.GuideCategoryService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 public class DashboardController {
+    @Autowired
+    private GuideCategoryService guideCategoryService;
+
+    @Autowired
+    private ForumCatService forumCatService;
+
     @GetMapping("/")
     public String index() {
         return "index";
     }
 
     @GetMapping("/guides")
-    public String guides(){
+    public String guides(Model model) {
+        List<GuideCategory> all = guideCategoryService.getAllCategories();
+        List<GuideCategory> filtered = all.stream()
+                .filter(c -> "on".equalsIgnoreCase(c.getStatus()))
+//                .filter(c -> c.getGuidesCount() >= 2)       // or c.getPosts().size() ≥ 2
+                .collect(Collectors.toList());
+        model.addAttribute("categories", filtered);
         return "guides";
+
     }
 
     @GetMapping("/machinery")
@@ -32,7 +54,12 @@ public class DashboardController {
 //    }
 
     @GetMapping("/forum")
-    public String forum(){
+    public String forum(HttpSession session, Model model){
+        //        if (session.getAttribute("userId") == null) {
+//            return "admin/login";
+//        }
+        List<ForumCategory> forumCategories = forumCatService.getAllCategories();
+        model.addAttribute("fcategories", forumCategories);
         return "forum";
     }
 

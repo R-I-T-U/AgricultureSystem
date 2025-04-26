@@ -98,7 +98,7 @@ public class FarmGuideService {
     public void updateFarmGuide(FarmGuideDTO dto, int id) {
         FarmGuide guide = farmGuideRepo.findById(id).orElseThrow(() -> new RuntimeException("Guide not found"));
         guide.setTitle(dto.getTitle());
-        guide.setSlug(dto.getSlug());
+        guide.setSlug(generateSlug(dto.getTitle()));
         guide.setExcerpt(dto.getExcerpt());
         guide.setContent(dto.getContent());
         guide.setFeaturedImage(dto.getFeaturedImage());
