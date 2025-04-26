@@ -209,11 +209,11 @@
               <p class="admin-stat-label">Total Guides</p>
               <div th:if="${percentChange > 0}" class="admin-stat-change positive">
                 <i class="fas fa-arrow-up"></i>
-                <span th:text="${percentChange} + '% from last month'"> 8% from last month</span>
+                <span th:text="${percentChange} + '% from last month'"></span>
               </div>
               <div th:if="${percentChange < 0}" class="admin-stat-change positive">
                 <i class="fas fa-arrow-down"></i>
-                <span th:text="${T(java.lang.Math).abs(percentChange)} + '% from last month'" style="color: red;"> 8% from last month</span>
+                <span th:text="${T(java.lang.Math).abs(percentChange)} + '% from last month'" style="color: red;"></span>
               </div>
               <div th:if="${percentChange == 0}" class="admin-stat-change positive">
                 <span>No change from last month</span>
