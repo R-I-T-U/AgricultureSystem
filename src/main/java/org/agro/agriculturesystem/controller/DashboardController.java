@@ -79,14 +79,6 @@ public class DashboardController {
         return "admin/content";
     }
 
-    @GetMapping("forums")
-    public String forums(HttpSession session) {
-//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-//            return "admin/login";
-//        }
-        return "admin/forums";
-    }
-
     @GetMapping("marketData")
     public String marketData(HttpSession session) {
 //        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {

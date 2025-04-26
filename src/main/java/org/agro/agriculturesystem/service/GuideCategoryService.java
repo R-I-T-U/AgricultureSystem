@@ -2,11 +2,8 @@ package org.agro.agriculturesystem.service;
 
 import jakarta.transaction.Transactional;
 import org.agro.agriculturesystem.dto.GuideCatDTO;
-import org.agro.agriculturesystem.model.FarmGuide;
 import org.agro.agriculturesystem.model.GuideCategory;
 import org.agro.agriculturesystem.repository.GuideCatRepo;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,32 +13,25 @@ import java.util.Objects;
 
 @Service
 public class GuideCategoryService {
-    private static final Logger log = LoggerFactory.getLogger(GuideCategoryService.class);
+
     @Autowired
     private GuideCatRepo guideCatRepo;
 
     @Transactional
     public GuideCategory saveGuideCat(GuideCatDTO guideDTO) {
-        try{
-            if(guideCatRepo.findByName(guideDTO.getName()).isPresent()){
-                log.error("Category name is already in use: {}", guideDTO.getName());
-                throw new RuntimeException("Category name already exists");
-            }
-
-            GuideCategory guideCategory = new GuideCategory();
-            guideCategory.setName(guideDTO.getName());
-            guideCategory.setDescription(guideDTO.getDescription());
-            guideCategory.setGuidesCount(guideDTO.getGuidesCount());
-            guideCategory.setStatus(Objects.equals(guideDTO.getStatus(), "on") ? guideDTO.getStatus() : "off");
-            guideCategory.setIconClass(guideDTO.getIconClass());
-            guideCategory.setCreatedAt(LocalDateTime.now());
-
-            return guideCatRepo.save(guideCategory);
-        }catch (Exception e){
-            log.error("Error saving guide category: {}", e.getMessage());
-            throw e;
-
+        if(guideCatRepo.findByName(guideDTO.getName()).isPresent()) {
+            throw new RuntimeException("Category name already exists");
         }
+
+        GuideCategory guideCategory = new GuideCategory();
+        guideCategory.setName(guideDTO.getName());
+        guideCategory.setDescription(guideDTO.getDescription());
+        guideCategory.setGuidesCount(0);
+        guideCategory.setStatus(Objects.equals(guideDTO.getStatus(), "on") ? "active" : "inactive");
+        guideCategory.setIconClass(guideDTO.getIconClass());
+        guideCategory.setCreatedAt(LocalDateTime.now());
+
+        return guideCatRepo.save(guideCategory);
     }
 
     public List<GuideCategory> getAllCategories() {
@@ -49,46 +39,32 @@ public class GuideCategoryService {
     }
 
     @Transactional
-    public void deleteGuideCategory(int id) throws CategoryDeletionException {
-        GuideCategory category = guideCatRepo.findById(id).orElseThrow(() -> new CategoryDeletionException("Category not found with id: " + id));
+    public void deleteGuideCategory(int id) {
+        GuideCategory category = getCategoryById(id);
 
-        // Business rule: Can't delete if it has guides
         if (category.getGuidesCount() > 0) {
-            throw new CategoryDeletionException(
+            throw new RuntimeException(
                     "Cannot delete category with existing guides. Move or delete guides first.");
         }
 
-        try {
-            guideCatRepo.delete(category);
-//            log.info("Deleted category ID: {}, Name: {}", id, category.getName());
-        } catch (Exception e) {
-            log.error("Error deleting category ID: {}", id, e);
-            throw new CategoryDeletionException("Database error while deleting category");
-        }
+        guideCatRepo.delete(category);
     }
 
-    public class CategoryDeletionException extends Exception {
-        public CategoryDeletionException(String message) {
-            super(message);
-        }
-    }
-
-    //hjj
     public GuideCategory getCategoryById(int id) {
-        return guideCatRepo.findById(id).orElseThrow(() -> new RuntimeException("Category not found"));
+        return guideCatRepo.findById(id)
+                .orElseThrow(() -> new RuntimeException("Category not found with id: " + id));
     }
 
     @Transactional
-    public void updateGuideCategory(int id, GuideCatDTO dto) {
-        GuideCategory category = guideCatRepo.findById(id).orElseThrow(() -> new RuntimeException("Category not found"));
+    public GuideCategory updateGuideCategory(int id, GuideCatDTO dto) {
+        GuideCategory category = getCategoryById(id);
 
         category.setName(dto.getName());
         category.setDescription(dto.getDescription());
-        category.setStatus(Objects.equals(dto.getStatus(), "on") ? dto.getStatus() : "off");
-        category.setCreatedAt(LocalDateTime.now());
+        category.setStatus(Objects.equals(dto.getStatus(), "on") ? "active" : "inactive");
         category.setIconClass(dto.getIconClass());
+        category.setCreatedAt(LocalDateTime.now());
 
-        guideCatRepo.save(category);
+        return guideCatRepo.save(category);
     }
-
 }
