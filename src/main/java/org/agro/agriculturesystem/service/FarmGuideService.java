@@ -29,8 +29,6 @@ public class FarmGuideService {
     @Transactional
     public FarmGuide addFarmGuide(FarmGuideDTO farmGuideDTO) {
         try {
-            log.info("Creating new farm guide with title: {}", farmGuideDTO.getTitle());
-
             if (farmGuideDTO.getStatus() != null && !isValidStatus(farmGuideDTO.getStatus())) {
                 throw new IllegalArgumentException("Invalid status. Allowed values: draft, published, pending_review");
             }
@@ -53,11 +51,9 @@ public class FarmGuideService {
             farmGuide.setUpdatedAt(LocalDateTime.now());
 
             FarmGuide savedGuide = farmGuideRepo.save(farmGuide);
-            log.debug("Successfully created guide with ID: {}", savedGuide.getId());
             return savedGuide;
 
         } catch (Exception e) {
-            log.error("Failed to create farm guide: {}", e.getMessage(), e);
             throw new RuntimeException("Failed to create guide: " + e.getMessage(), e);
         }
     }

@@ -196,30 +196,40 @@
         <div class="modal-content">
             <span class="close-modal">&times;</span>
             <h2>Create New Topic</h2>
-            <form id="newTopicForm" th:action ="@{/addForumCategory}" method="post">
+            <form id="newTopicForm">
+                <!-- Remove th:action as we're handling via JavaScript -->
                 <div class="form-group">
-                    <label for="topicTitle">Title</label>
-                    <input type="text" id="topicTitle" name="topicTitle" placeholder="Enter a descriptive title" required>
+                    <label for="topicTitle">Title*</label>
+                    <input type="text" id="topicTitle" name="title" required
+                           placeholder="Enter a descriptive title">
                 </div>
+
                 <div class="form-group">
-                    <label for="topicCategory">Category</label>
-                    <select id="topicCategory" name="topicCategory" required>
+                    <label for="topicCategory">Category*</label>
+                    <select id="topicCategory" name="categoryId" required>
                         <option value="">Select a category</option>
                         <option th:each="category : ${fcategories}"
-                                th:value="${category.name}"
+                                th:value="${category.id}"
                                 th:text="${category.name}">
                     </select>
                 </div>
+
                 <div class="form-group">
-                    <label for="topicContent">Content</label>
-                    <textarea id="topicContent" name="topicContent" rows="8" placeholder="Share your thoughts, questions, or experiences..." required></textarea>
+                    <label for="topicContent">Content*</label>
+                    <textarea id="topicContent" name="content" rows="8" required
+                              placeholder="Share your detailed question or experience..."></textarea>
                 </div>
+
                 <div class="form-group">
-                    <label for="topicTags">Tags (optional)</label>
-                    <input type="text" id="topicTags" name="topicTags" placeholder="Enter tags separated by commas">
-                    <small>Example: corn, irrigation, organic</small>
+                    <label for="topicTags">Tags (comma separated)</label>
+                    <input type="text" id="topicTags" name="tags"
+                           placeholder="e.g., corn, irrigation, organic">
                 </div>
-                <button type="submit" class="btn btn-primary">Post Topic</button>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Post Topic</button>
+                </div>
             </form>
         </div>
     </div>

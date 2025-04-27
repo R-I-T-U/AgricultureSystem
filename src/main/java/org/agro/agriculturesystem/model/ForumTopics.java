@@ -1,10 +1,8 @@
 package org.agro.agriculturesystem.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
@@ -12,12 +10,11 @@ import java.util.Set;
 
 @Entity
 @Table(name = "forum_topics")
-@Getter
-@Setter
+@Getter @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class ForumTopics {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -36,46 +33,42 @@ public class ForumTopics {
     private String status;
 
     @Column(name = "view_count", nullable = false)
-    private Integer viewCount = 0;
+    private Integer viewCount;
 
     @Column(name = "reply_count", nullable = false)
-    private Integer replyCount = 0;
+    private Integer replyCount;
 
     @Column(name = "created_at", nullable = false)
-    private LocalDateTime createdAt = LocalDateTime.now();
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime createdAt;
 
     @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updatedAt = LocalDateTime.now();
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime updatedAt;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "id")
-    private ForumCategory categoryId;
+    @JoinColumn(name = "category_id")
+    private ForumCategory category;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "author_id")
-    private User authorId;
-
-    @PrePersist
-    protected void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = createdAt;
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        updatedAt = LocalDateTime.now();
-    }
+    private User author;
 
     @ElementCollection
     @CollectionTable(name = "topic_tags", joinColumns = @JoinColumn(name = "topic_id"))
     @Column(name = "tag")
     private Set<String> tags = new HashSet<>();
 
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = createdAt;
+        if (viewCount == null) viewCount = 0;
+        if (replyCount == null) replyCount = 0;
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 }
-
-
-//Annotation	When it fires	                Typical use
-//@PrePersist	Before first INSERT	             Set createdAt, initialize defaults
-//@PreUpdate	Before every UPDATE	             Bump updatedAt, audit logging
-//@PreRemove	Before DELETE   	             Cleanup, cascade deletes, auditing
-//@PostLoad	    After loading from database 	    Calculated/transient fields
