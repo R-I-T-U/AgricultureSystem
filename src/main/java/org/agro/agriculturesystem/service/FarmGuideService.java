@@ -108,8 +108,7 @@ public class FarmGuideService {
         guide.setFeatured(dto.getFeatured() != null ? dto.getFeatured() : false);
         guide.setFeaturedPosition(dto.getFeaturedPosition() + 1);
         guide.setKeywords(dto.getKeywords());
-
-// Suggested (add validation like in add method)
+        // Suggested (add validation like in add method)
         if (dto.getStatus() != null && !isValidStatus(dto.getStatus())) {
             throw new IllegalArgumentException("Invalid status");
         }

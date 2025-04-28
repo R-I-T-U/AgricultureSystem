@@ -176,7 +176,7 @@ function updateCurrentWeatherUI(location, data) {
 
   const weather = {
     temperature: Math.round(data.main.temp),
-    // feelsLike: Math.round(data.main.feels_like),
+    feelsLike: Math.round(data.main.feels_like),
     description: data.weather[0].description,
     icon: getWeatherIcon(data.weather[0].main),
     humidity: data.main.humidity,
@@ -201,7 +201,7 @@ function updateCurrentWeatherUI(location, data) {
         <i class="fas fa-${weather.icon}"></i>
       </div>
       <div class="current-weather-info">
-        <h2>${weather.temperature}°C </h2>
+        <h2>${weather.temperature}°C <span>Feels like ${weather.feelsLike}°C</span></h2>
         <div class="current-weather-location">
           <i class="fas fa-map-marker-alt"></i>
           <span>${location}</span>

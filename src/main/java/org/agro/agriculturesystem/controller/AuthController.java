@@ -23,7 +23,7 @@ public class AuthController {
     public String registerUser(@ModelAttribute("user") UserDTO userDTO) {
         try {
             userService.registerUser(userDTO);
-            return "index";
+            return "redirect:/";
         } catch (Exception e) {
             return "redirect:/register?error=" + e.getMessage();
         }
@@ -33,7 +33,7 @@ public class AuthController {
     public String loginUser(@RequestParam String email, @RequestParam String password, HttpSession session) {
         try {
             userService.loginUser(email, password, session);
-            return "index";
+            return "redirect:/index";
         } catch (Exception e) {
             return "redirect:/login?error=" + e.getMessage();
         }
@@ -43,7 +43,7 @@ public class AuthController {
     public String loginAdmin(@RequestParam String email, @RequestParam String password, HttpSession session) {
         try {
             userService.loginAdmin(email, password, session);
-            return "admin/dashboard";
+            return "redirect:/adminDashboard";
         } catch (Exception e) {
             return "redirect:/login?error=" + e.getMessage();
         }

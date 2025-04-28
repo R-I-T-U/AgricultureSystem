@@ -103,6 +103,7 @@ public class UserService {
 
             // 3. Set session attributes
             session.setAttribute("userId", user.getId());
+            session.setAttribute("userName", user.getName());
             session.setAttribute("role", user.getRole());
             session.setMaxInactiveInterval(30 * 60);
 

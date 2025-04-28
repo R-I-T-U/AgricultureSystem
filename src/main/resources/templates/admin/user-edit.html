@@ -105,11 +105,13 @@
           <div class="admin-user-menu" id="userMenu">
             <button class="admin-user-button" id="userMenuButton">
               <div class="admin-user-avatar">
-                <span>JD</span>
+                <span th:text="${(session.userName.contains(' ') ?
+                (#strings.substring(session.userName, 0, 1) + #strings.substring(session.userName, session.userName.indexOf(' ') + 1, session.userName.indexOf(' ') + 2)):
+                (#strings.substring(session.userName, 0, 1))).toUpperCase()}"></span>
               </div>
               <div class="admin-user-info">
-                <div class="admin-user-name">John Doe</div>
-                <div class="admin-user-role">Administrator</div>
+                <div class="admin-user-name" th:text="${session.userName}"></div>
+                <div class="admin-user-role" th:text="${session.role}"></div>
               </div>
             </button>
             
