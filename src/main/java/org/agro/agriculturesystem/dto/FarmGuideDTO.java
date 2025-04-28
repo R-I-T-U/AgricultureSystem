@@ -2,6 +2,7 @@ package org.agro.agriculturesystem.dto;
 
 import lombok.Data;
 import org.agro.agriculturesystem.model.User;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDateTime;
 
@@ -11,7 +12,7 @@ public class FarmGuideDTO {
     private String slug;
     private String excerpt;
     private String content;
-    private String featuredImage;
+    private MultipartFile featuredImage;
     private String category;
     private String subcategory;
     private User authorId;

@@ -106,17 +106,17 @@
           </div>
           
           <div class="admin-user-menu" id="userMenu">
-            <button class="admin-user-button" id="userMenuButton">
-              <div class="admin-user-avatar">
-                <span th:text="${(session.userName.contains(' ') ?
-                (#strings.substring(session.userName, 0, 1) + #strings.substring(session.userName, session.userName.indexOf(' ') + 1, session.userName.indexOf(' ') + 2)):
-                (#strings.substring(session.userName, 0, 1))).toUpperCase()}"></span>
-              </div>
-              <div class="admin-user-info">
-                <div class="admin-user-name" th:text="${session.userName}"></div>
-                <div class="admin-user-role" th:text="${session.role}"></div>
-              </div>
-            </button>
+<!--            <button class="admin-user-button" id="userMenuButton">-->
+<!--              <div class="admin-user-avatar">-->
+<!--                <span th:text="${(session.userName.contains(' ') ?-->
+<!--                (#strings.substring(session.userName, 0, 1) + #strings.substring(session.userName, session.userName.indexOf(' ') + 1, session.userName.indexOf(' ') + 2)):-->
+<!--                (#strings.substring(session.userName, 0, 1))).toUpperCase()}"></span>-->
+<!--              </div>-->
+<!--              <div class="admin-user-info">-->
+<!--                <div class="admin-user-name" th:text="${session.userName}"></div>-->
+<!--                <div class="admin-user-role" th:text="${session.role}"></div>-->
+<!--              </div>-->
+<!--            </button>-->
             
             <div class="admin-user-dropdown" id="userDropdown">
               <ul>
@@ -400,7 +400,7 @@
         <button class="admin-modal-close">&times;</button>
       </div>
       <div class="admin-modal-body">
-        <form id="addGuideForm" th:action ="@{/createFarmGuide}" method="post" th:object="${farmGuide}">
+        <form id="addGuideForm" th:action ="@{/createFarmGuide}" method="post" th:object="${farmGuide}" enctype="multipart/form-data">
           <div class="admin-form-group">
             <label for="title">Title</label>
             <input type="text" id="title" name="title" required>
@@ -417,8 +417,6 @@
             <label for="featuredImage">Image</label>
             <input type="file" id="featuredImage" name="featuredImage" accept="image/*">
           </div>
-
-
 
           <div class="same-row">
           <div class="admin-form-group">
@@ -636,7 +634,6 @@
                 document.getElementById('title').value = data.title;
                 document.getElementById('excerpt').value = data.excerpt;
                 document.getElementById('content').value = data.content;
-                document.getElementById('featuredImage').value = data.featuredImage;
                 document.getElementById('category').value = data.category;
                 document.getElementById('subcategory').value = data.subcategory;
                 document.getElementById('status').value = data.status;

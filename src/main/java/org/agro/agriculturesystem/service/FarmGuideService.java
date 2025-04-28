@@ -10,6 +10,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -38,7 +45,6 @@ public class FarmGuideService {
             farmGuide.setSlug(generateSlug(farmGuideDTO.getTitle()));
             farmGuide.setExcerpt(farmGuideDTO.getExcerpt());
             farmGuide.setContent(farmGuideDTO.getContent());
-            farmGuide.setFeaturedImage(farmGuideDTO.getFeaturedImage());
             farmGuide.setCategory(farmGuideDTO.getCategory());
             farmGuide.setSubcategory(farmGuideDTO.getSubcategory());
             farmGuide.setAuthorId(farmGuideDTO.getAuthorId());
@@ -49,6 +55,8 @@ public class FarmGuideService {
             farmGuide.setViewCount(0);
             farmGuide.setCreatedAt(LocalDateTime.now());
             farmGuide.setUpdatedAt(LocalDateTime.now());
+            String storedFileName = saveImage(farmGuideDTO.getFeaturedImage());
+            farmGuide.setFeaturedImage(storedFileName);
 
             FarmGuide savedGuide = farmGuideRepo.save(farmGuide);
             return savedGuide;
@@ -93,11 +101,16 @@ public class FarmGuideService {
     @Transactional
     public void updateFarmGuide(FarmGuideDTO dto, int id) {
         FarmGuide guide = farmGuideRepo.findById(id).orElseThrow(() -> new RuntimeException("Guide not found"));
+
+        if (dto.getFeaturedImage() != null && !dto.getFeaturedImage().isEmpty()) {
+            String newImageFileName = saveImage(dto.getFeaturedImage());
+            guide.setFeaturedImage(newImageFileName);
+        }
+
         guide.setTitle(dto.getTitle());
         guide.setSlug(generateSlug(dto.getTitle()));
         guide.setExcerpt(dto.getExcerpt());
         guide.setContent(dto.getContent());
-        guide.setFeaturedImage(dto.getFeaturedImage());
         guide.setCategory(dto.getCategory());
         guide.setSubcategory(dto.getSubcategory());
         guide.setAuthorId(dto.getAuthorId());// session bata
@@ -121,5 +134,37 @@ public class FarmGuideService {
     // In FarmGuideService.java
     public FarmGuide getFarmGuideBySlug(String slug) {
         return farmGuideRepo.findBySlug(slug).orElseThrow(() -> new EntityNotFoundException("Guide not found"));
+    }
+
+
+    public String saveImage(MultipartFile imageFile) {
+        if (imageFile == null || imageFile.isEmpty()) {
+            return null;
+        }
+
+        try {
+            String uploadDir = "uploads/farmguides/";
+
+            // Create the directory if it doesn't exist
+            File directory = new File(uploadDir);
+            if (!directory.exists()) {
+                directory.mkdirs();
+            }
+
+            // Generate a unique filename (optional but good practice)
+            String originalFilename = imageFile.getOriginalFilename();
+            String fileName = System.currentTimeMillis() + "_" + originalFilename;
+
+            // Full path to save the file
+            Path filePath = Paths.get(uploadDir, fileName);
+
+            // Save the file
+            Files.write(filePath, imageFile.getBytes());
+
+            return fileName;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 }
