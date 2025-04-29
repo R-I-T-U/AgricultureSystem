@@ -211,6 +211,22 @@
                       <button class="admin-table-action delete">
                         <i class="fas fa-ban"></i>
                       </button>
+
+
+<!--                      <a th:href="@{/forum/topic/{id}(id=${topic.id})}" class="admin-table-action">-->
+<!--                        <i class="fas fa-eye"></i>-->
+<!--                      </a>-->
+<!--                      <a th:href="@{/forum/topic/edit/{id}(id=${topic.id})}" class="admin-table-action edit">-->
+<!--                        <i class="fas fa-edit"></i>-->
+<!--                      </a>-->
+<!--                      <a th:href="@{/forum/topic/toggle/{id}(id=${topic.id})}" class="admin-table-action">-->
+<!--                        <i class="fas" th:classappend="${topic.active} ? 'fa-lock' : 'fa-unlock'"></i>-->
+<!--                      </a>-->
+<!--                      <a th:href="@{/forum/topic/delete/{id}(id=${topic.id})}"-->
+<!--                         class="admin-table-action delete"-->
+<!--                         onclick="return confirm('Are you sure you want to delete this topic?');">-->
+<!--                        <i class="fas fa-trash-alt"></i>-->
+<!--                      </a>-->
                     </div>
                   </td>
                 </tr>
@@ -364,31 +380,64 @@
                     <button class="admin-table-action delete">
                       <i class="fas fa-trash-alt"></i>
                     </button>
+
+<!--                    <a th:href="@{/forum/topic/{id}(id=${topic.id})}" class="admin-table-action">-->
+<!--                      <i class="fas fa-eye"></i>-->
+<!--                    </a>-->
+<!--                    <a th:href="@{/forum/topic/edit/{id}(id=${topic.id})}" class="admin-table-action edit">-->
+<!--                      <i class="fas fa-edit"></i>-->
+<!--                    </a>-->
+<!--                    <a th:href="@{/forum/topic/toggle/{id}(id=${topic.id})}" class="admin-table-action">-->
+<!--                      <i class="fas" th:classappend="${topic.active} ? 'fa-lock' : 'fa-unlock'"></i>-->
+<!--                    </a>-->
+<!--                    <a th:href="@{/forum/topic/delete/{id}(id=${topic.id})}"-->
+<!--                       class="admin-table-action delete"-->
+<!--                       onclick="return confirm('Are you sure you want to delete this topic?');">-->
+<!--                      <i class="fas fa-trash-alt"></i>-->
+<!--                    </a>-->
                   </div>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-        
-        <div class="admin-pagination">
+
+        <div class="admin-pagination" th:if="${topicsPage.totalPages > 1}">
           <div class="admin-pagination-info">
-            Showing 1 to 7 of 245 entries
+            Showing <span th:text="${topicsPage.number * topicsPage.size + 1}">1</span>
+            to <span th:text="${(topicsPage.number * topicsPage.size) + topicsPage.numberOfElements}">7</span>
+            of <span th:text="${topicsPage.totalElements}">245</span> entries
           </div>
           <div class="admin-pagination-buttons">
-            <button class="admin-pagination-button" disabled>
+            <!-- Previous Button -->
+            <button class="admin-pagination-button"
+                    th:classappend="${topicsPage.first} ? 'disabled'"
+                    th:disabled="${topicsPage.first}"
+                    th:onclick="!${topicsPage.first} ? 'window.location.href=\'/forums?page=' + ${topicsPage.number - 1} + '&size=' + ${topicsPage.size} + '\'' : ''">
               <i class="fas fa-chevron-left"></i>
             </button>
-            <button class="admin-pagination-button active">1</button>
-            <button class="admin-pagination-button">2</button>
-            <button class="admin-pagination-button">3</button>
-            <button class="admin-pagination-button">
+
+            <!-- Page Numbers -->
+            <th:block th:with="start=${topicsPage.number > 1 ? topicsPage.number - 1 : 0},
+                          end=${topicsPage.number < topicsPage.totalPages - 2 ? topicsPage.number + 1 : topicsPage.totalPages - 1}">
+              <button th:each="i : ${#numbers.sequence(start, end)}"
+                      class="admin-pagination-button"
+                      th:classappend="${topicsPage.number == i} ? 'active'"
+                      th:onclick="window.location.href='/forums?page=' + ${i} + '&size=' + ${topicsPage.size}"
+                      th:text="${i + 1}">1</button>
+            </th:block>
+
+            <!-- Next Button -->
+            <button class="admin-pagination-button"
+                    th:classappend="${topicsPage.last} ? 'disabled'"
+                    th:disabled="${topicsPage.last}"
+                    th:onclick="!${topicsPage.last} ? 'window.location.href=\'/forums?page=' + ${topicsPage.number + 1} + '&size=' + ${topicsPage.size} + '\'' : ''">
               <i class="fas fa-chevron-right"></i>
             </button>
           </div>
         </div>
       </div>
-      
+
       <!-- Forum Settings Section -->
       <div class="admin-card">
         <div class="admin-card-header">
