@@ -13,8 +13,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Controller
@@ -39,16 +38,36 @@ public class DashboardController {
 
     @GetMapping("/guides")
     public String guides(Model model) {
-        List<GuideCategory> all = guideCategoryService.getAllCategories();
-        List<GuideCategory> filtered = all.stream().filter(c -> "on".equalsIgnoreCase(c.getStatus())).collect(Collectors.toList());
-//                .filter(c -> c.getGuidesCount() >= 2)       // or c.getPosts().size() ≥ 2
-        model.addAttribute("categories", filtered);
+        List<GuideCategory> filteredCategories = guideCategoryService.getAllCategories().stream()
+                .filter(c -> "on".equalsIgnoreCase(c.getStatus()))
+//                .filter(c -> c.getGuidesCount() >= 1)
+                .collect(Collectors.toList());
+        model.addAttribute("categories", filteredCategories);
 
         List<FarmGuide> featuredGuides = farmGuideRepo.findByFeaturedTrue();
         model.addAttribute("featuredGuides", featuredGuides);
 
-        return "guides";
+        // Get all guides grouped by category
+        Map<String, List<FarmGuide>> guidesByCategory = farmGuideService.getAllFarmGuides()
+                .stream()
+                .collect(Collectors.groupingBy(FarmGuide::getCategory));
 
+        // Create a map of distinct subcategories per category
+        Map<String, List<String>> subcategoriesByCategory = new HashMap<>();
+
+        guidesByCategory.forEach((category, guides) -> {
+            List<String> subcategories = guides.stream()
+                    .map(FarmGuide::getSubcategory)
+                    .filter(Objects::nonNull)
+                    .filter(sub -> !sub.trim().isEmpty())
+                    .collect(Collectors.toList());
+            subcategoriesByCategory.put(category, subcategories);
+        });
+
+        model.addAttribute("guidesByCategory", guidesByCategory);
+        model.addAttribute("subcategoriesByCategory", subcategoriesByCategory);
+
+        return "guides";
     }
 
     @GetMapping("/machinery")
