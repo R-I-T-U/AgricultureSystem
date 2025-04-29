@@ -59,8 +59,7 @@ public class GuideCategoryService {
     }
 
     public GuideCategory getCategoryById(int id) {
-        return guideCatRepo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Category not found with id: " + id));
+        return guideCatRepo.findById(id).orElseThrow(() -> new RuntimeException("Category not found with id: " + id));
     }
 
     @Transactional
@@ -77,4 +76,5 @@ public class GuideCategoryService {
 
         return guideCatRepo.save(category);
     }
+
 }

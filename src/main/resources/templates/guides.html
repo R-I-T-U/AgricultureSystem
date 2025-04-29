@@ -60,22 +60,15 @@
         <div class="container">
             <h2>Featured Guides</h2>
             <div class="featured-guides-container">
-                <div class="featured-guide">
-                    <div class="featured-guide-image" style="background-image: url('/placeholder.svg?height=300&width=500')"></div>
-                    <div class="featured-guide-content">
-                        <span class="guide-category">Seasonal</span>
-                        <h3>Spring Planting Guide 2025</h3>
-                        <p>Get your fields ready for the growing season with our comprehensive spring planting guide, covering soil preparation, seed selection, and optimal planting times.</p>
-                        <a href="guide-spring-planting.html" class="btn btn-primary">Read Guide</a>
+                <div class="featured-guide" th:each="fguide: ${featuredGuides}">
+                    <div class="featured-guide-image"
+                         th:style="'background-image: url(\'/uploads/farmguides/' + ${fguide.featuredImage} + '\')'">
                     </div>
-                </div>
-                <div class="featured-guide">
-                    <div class="featured-guide-image" style="background-image: url('/placeholder.svg?height=300&width=500')"></div>
                     <div class="featured-guide-content">
-                        <span class="guide-category">Sustainable Farming</span>
-                        <h3>Water Conservation Techniques</h3>
-                        <p>Learn effective water management strategies to reduce usage while maintaining crop health and yield, including drip irrigation, rainwater harvesting, and soil moisture monitoring.</p>
-                        <a href="guide-water-conservation.html" class="btn btn-primary">Read Guide</a>
+                        <span class="guide-category" th:text="${fguide.category}"></span>
+                        <h3 th:text="${fguide.title}"></h3>
+                        <p th:text="${fguide.excerpt}"></p>
+                        <a href="guide-spring-planting.html" class="btn btn-primary">Read Guide</a>
                     </div>
                 </div>
             </div>
@@ -97,30 +90,11 @@
         </div>
     </section>
 
-    <section id="seasonal-guides" class="guides-section">
+    <section th:each="cat : ${categories}" th:id="${cat.slug}" class="guides-section" >
         <div class="container">
             <div class="section-header">
-                <h2>Seasonal Guides</h2>
-                <p>Timely advice for each growing season</p>
-            </div>
-            <div class="guides-filter">
-                <button class="filter-btn active" data-season="all">All Seasons</button>
-                <button class="filter-btn" data-season="spring">Spring</button>
-                <button class="filter-btn" data-season="summer">Summer</button>
-                <button class="filter-btn" data-season="fall">Fall</button>
-                <button class="filter-btn" data-season="winter">Winter</button>
-            </div>
-            <div class="guides-grid" id="seasonalGuides">
-                <!-- Seasonal guides will be populated by JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <section id="crop-guides" class="guides-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Crop Guides</h2>
-                <p>Detailed guides for specific crops</p>
+                <h2 th:text="${cat.name}"></h2>
+                <p th:text="${cat.description}"></p>
             </div>
             <div class="guides-filter">
                 <button class="filter-btn active" data-crop="all">All Crops</button>
@@ -129,56 +103,9 @@
                 <button class="filter-btn" data-crop="fruits">Fruits</button>
                 <button class="filter-btn" data-crop="specialty">Specialty Crops</button>
             </div>
-            <div class="guides-grid" id="cropGuides">
-                <!-- Crop guides will be populated by JavaScript -->
-            </div>
-        </div>
-    </section>
 
-    <section id="soil-management" class="guides-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Soil Management</h2>
-                <p>Maintain healthy and productive soil</p>
-            </div>
-            <div class="guides-grid" id="soilGuides">
-                <!-- Soil guides will be populated by JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <section id="pest-control" class="guides-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Pest Control</h2>
-                <p>Protect your crops from pests and diseases</p>
-            </div>
-            <div class="guides-grid" id="pestGuides">
-                <!-- Pest control guides will be populated by JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <section id="sustainable-farming" class="guides-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Sustainable Farming</h2>
-                <p>Environmentally friendly farming practices</p>
-            </div>
-            <div class="guides-grid" id="sustainableGuides">
-                <!-- Sustainable farming guides will be populated by JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <section id="equipment-guides" class="guides-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Equipment Guides</h2>
-                <p>Get the most from your farm machinery</p>
-            </div>
-            <div class="guides-grid" id="equipmentGuides">
-                <!-- Equipment guides will be populated by JavaScript -->
+            <div class="guides-grid" id="seasonalGuides">
+                <!-- Seasonal guides will be populated by JavaScript -->
             </div>
         </div>
     </section>

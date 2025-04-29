@@ -1,8 +1,11 @@
 package org.agro.agriculturesystem.controller;
 
 import jakarta.servlet.http.HttpSession;
+import org.agro.agriculturesystem.model.FarmGuide;
 import org.agro.agriculturesystem.model.ForumCategory;
 import org.agro.agriculturesystem.model.GuideCategory;
+import org.agro.agriculturesystem.repository.FarmGuideRepo;
+import org.agro.agriculturesystem.service.FarmGuideService;
 import org.agro.agriculturesystem.service.ForumCatService;
 import org.agro.agriculturesystem.service.GuideCategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +13,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -21,6 +25,13 @@ public class DashboardController {
     @Autowired
     private ForumCatService forumCatService;
 
+    @Autowired
+    private FarmGuideRepo farmGuideRepo;
+
+    @Autowired
+    private FarmGuideService farmGuideService;
+
+
     @GetMapping("/")
     public String index() {
         return "index";
@@ -29,11 +40,13 @@ public class DashboardController {
     @GetMapping("/guides")
     public String guides(Model model) {
         List<GuideCategory> all = guideCategoryService.getAllCategories();
-        List<GuideCategory> filtered = all.stream()
-                .filter(c -> "on".equalsIgnoreCase(c.getStatus()))
+        List<GuideCategory> filtered = all.stream().filter(c -> "on".equalsIgnoreCase(c.getStatus())).collect(Collectors.toList());
 //                .filter(c -> c.getGuidesCount() >= 2)       // or c.getPosts().size() ≥ 2
-                .collect(Collectors.toList());
         model.addAttribute("categories", filtered);
+
+        List<FarmGuide> featuredGuides = farmGuideRepo.findByFeaturedTrue();
+        model.addAttribute("featuredGuides", featuredGuides);
+
         return "guides";
 
     }
@@ -55,9 +68,9 @@ public class DashboardController {
 
     @GetMapping("/forum")
     public String forum(HttpSession session, Model model){
-        //        if (session.getAttribute("userId") == null) {
-//            return "admin/login";
-//        }
+                if (session.getAttribute("userId") == null) {
+            return "admin/login";
+        }
         List<ForumCategory> forumCategories = forumCatService.getAllCategories();
         model.addAttribute("fcategories", forumCategories);
         return "forum";
