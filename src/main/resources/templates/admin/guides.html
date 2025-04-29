@@ -67,22 +67,22 @@
 <!--          </li>-->
         </ul>
 
-        <div class="admin-sidebar-divider"></div>
+<!--        <div class="admin-sidebar-divider"></div>-->
 
-        <ul>
-          <li>
-            <a href="analytics.html">
-              <i class="fas fa-chart-bar"></i>
-              <span>Analytics</span>
-            </a>
-          </li>
-          <li>
-            <a th:href="@{settings}">
-              <i class="fas fa-cog"></i>
-              <span>Settings</span>
-            </a>
-          </li>
-        </ul>
+<!--        <ul>-->
+<!--          <li>-->
+<!--            <a href="analytics.html">-->
+<!--              <i class="fas fa-chart-bar"></i>-->
+<!--              <span>Analytics</span>-->
+<!--            </a>-->
+<!--          </li>-->
+<!--          <li>-->
+<!--            <a th:href="@{settings}">-->
+<!--              <i class="fas fa-cog"></i>-->
+<!--              <span>Settings</span>-->
+<!--            </a>-->
+<!--          </li>-->
+<!--        </ul>-->
       </nav>
     </aside>
     
@@ -255,7 +255,6 @@
               </tr>
             </thead>
             <tbody>
-            <tbody>
               <tr th:each="guide: ${guides}">
                 <td th:text="${guide.title}"></td>
                 <td th:text="${guide.category}"></td>
@@ -287,25 +286,39 @@
             </tbody>
           </table>
         </div>
-        
-        <div class="admin-pagination">
-          <div class="admin-pagination-info">
-            Showing 1 to 7 of 156 entries
+
+        <div class="admin-pagination" th:if="${totalItems > 0}">          <div class="admin-pagination-info">
+            Showing <span th:text="${currentPage * size - size + 1}"></span> to
+          <span th:text="${(currentPage * pageSize) < totalItems ? (currentPage * pageSize) : totalItems}"></span>            of <span th:text="${totalItems}"></span> entries
           </div>
           <div class="admin-pagination-buttons">
-            <button class="admin-pagination-button" disabled>
+            <!-- Previous button -->
+            <a th:href="@{'/adminGuides?page=' + ${currentPage - 1} + '&size=' + ${size}}"
+               class="admin-pagination-button"
+               th:classappend="${currentPage == 1} ? 'disabled'"
+               th:disabled="${currentPage == 1}">
               <i class="fas fa-chevron-left"></i>
-            </button>
-            <button class="admin-pagination-button active">1</button>
-            <button class="admin-pagination-button">2</button>
-            <button class="admin-pagination-button">3</button>
-            <button class="admin-pagination-button">
+            </a>
+
+            <!-- Page numbers -->
+            <a th:each="i : ${#numbers.sequence(1, totalPages)}"
+               th:href="@{'/adminGuides?page=' + ${i} + '&size=' + ${size}}"
+               class="admin-pagination-button"
+               th:classappend="${i == currentPage} ? 'active'">
+              <span th:text="${i}"></span>
+            </a>
+
+            <!-- Next button -->
+            <a th:href="@{'/adminGuides?page=' + ${currentPage + 1} + '&size=' + ${size}}"
+               class="admin-pagination-button"
+               th:classappend="${currentPage == totalPages} ? 'disabled'"
+               th:disabled="${currentPage == totalPages}">
               <i class="fas fa-chevron-right"></i>
-            </button>
+            </a>
           </div>
         </div>
       </div>
-      
+
       <!-- Featured Guides Section -->
       <div class="admin-card">
         <div class="admin-card-header">

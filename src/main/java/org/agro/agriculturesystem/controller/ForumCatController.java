@@ -3,8 +3,14 @@ package org.agro.agriculturesystem.controller;
 import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.dto.ForumCatDTO;
 import org.agro.agriculturesystem.model.ForumCategory;
+import org.agro.agriculturesystem.model.ForumTopics;
 import org.agro.agriculturesystem.service.ForumCatService;
+import org.agro.agriculturesystem.service.ForumTopicsService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -19,22 +25,35 @@ public class ForumCatController {
     @Autowired
     private ForumCatService forumCatService;
 
+    @Autowired
+    private ForumTopicsService forumTopicsService;
+
     @PostMapping("/addForumCategory")
     public String addForumCategory(@ModelAttribute("forum") ForumCatDTO forumCatDTO) {
         forumCatService.addForumCat(forumCatDTO);
         return "redirect:/forums";
     }
 
-    @GetMapping("forums")
-    public String forums(HttpSession session, Model model) {
-//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-//            return "admin/login";
-//        }
+    @GetMapping("/forums")
+    public String forums(
+            HttpSession session,
+            Model model,
+            @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+            return "admin/login";
+        }
+
+        // Get categories
         List<ForumCategory> forumCategories = forumCatService.getAllCategories();
         model.addAttribute("fcategories", forumCategories);
+
+        // Get paginated topics
+        Page<ForumTopics> forumTopicsPage = forumTopicsService.getAllTopics(pageable);
+        model.addAttribute("topicsPage", forumTopicsPage);
+
         return "admin/forums";
     }
-
 
     @DeleteMapping("/deleteForumCategory/{id}")
     public ResponseEntity<String> deleteForumCategory(@PathVariable int id) {

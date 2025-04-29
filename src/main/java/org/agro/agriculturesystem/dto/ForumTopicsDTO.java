@@ -17,5 +17,7 @@ public class ForumTopicsDTO {
     private int categoryId;
     private int authorId;
     private Set<String> tags;
+    private LocalDateTime updatedAt;
+
 }
 

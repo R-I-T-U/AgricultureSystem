@@ -67,22 +67,22 @@
 <!--          </li>-->
         </ul>
 
-        <div class="admin-sidebar-divider"></div>
+<!--        <div class="admin-sidebar-divider"></div>-->
 
-        <ul>
-          <li>
-            <a href="analytics.html">
-              <i class="fas fa-chart-bar"></i>
-              <span>Analytics</span>
-            </a>
-          </li>
-          <li>
-            <a th:href="@{settings}">
-              <i class="fas fa-cog"></i>
-              <span>Settings</span>
-            </a>
-          </li>
-        </ul>
+<!--        <ul>-->
+<!--          <li>-->
+<!--            <a href="analytics.html">-->
+<!--              <i class="fas fa-chart-bar"></i>-->
+<!--              <span>Analytics</span>-->
+<!--            </a>-->
+<!--          </li>-->
+<!--          <li>-->
+<!--            <a th:href="@{settings}">-->
+<!--              <i class="fas fa-cog"></i>-->
+<!--              <span>Settings</span>-->
+<!--            </a>-->
+<!--          </li>-->
+<!--        </ul>-->
       </nav>
     </aside>
     
@@ -342,14 +342,14 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Best practices for irrigation systems</td>
-                <td>Crop Farming</td>
+              <tr th:each="topic : ${topicsPage.content}">
+                <td th:text="${topic.title}">Title</td>
+                <td>Category</td>
                 <td>Michael Brown</td>
-                <td>24</td>
-                <td>342</td>
-                <td>June 18, 2025</td>
-                <td><span class="admin-status active">Active</span></td>
+                <td th:text="${topic.replyCount}"></td>
+                <td th:text="${topic.viewCount}"></td>
+                <td th:text="${#temporals.format(topic.updatedAt, 'MMMM dd, yyyy')}"></td>
+                <td><span class="admin-status active" th:text="${topic.status}"></span></td>
                 <td>
                   <div class="admin-table-actions">
                     <button class="admin-table-action">
@@ -360,156 +360,6 @@
                     </button>
                     <button class="admin-table-action">
                       <i class="fas fa-lock"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Organic feed options for dairy cattle</td>
-                <td>Livestock</td>
-                <td>Emily Davis</td>
-                <td>18</td>
-                <td>276</td>
-                <td>June 17, 2025</td>
-                <td><span class="admin-status active">Active</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <button class="admin-table-action">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="admin-table-action">
-                      <i class="fas fa-lock"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Comparing tractor brands for small farms</td>
-                <td>Equipment & Machinery</td>
-                <td>Robert Wilson</td>
-                <td>32</td>
-                <td>415</td>
-                <td>June 16, 2025</td>
-                <td><span class="admin-status active">Active</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <button class="admin-table-action">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="admin-table-action">
-                      <i class="fas fa-lock"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Crop rotation strategies for soil health</td>
-                <td>Sustainable Practices</td>
-                <td>Sarah Johnson</td>
-                <td>15</td>
-                <td>248</td>
-                <td>June 15, 2025</td>
-                <td><span class="admin-status active">Active</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <button class="admin-table-action">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="admin-table-action">
-                      <i class="fas fa-lock"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Current corn price trends and forecasts</td>
-                <td>Market & Economics</td>
-                <td>Jennifer Lee</td>
-                <td>27</td>
-                <td>356</td>
-                <td>June 14, 2025</td>
-                <td><span class="admin-status active">Active</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <button class="admin-table-action">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="admin-table-action">
-                      <i class="fas fa-lock"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Introducing myself - new farmer from Iowa</td>
-                <td>General Discussion</td>
-                <td>Thomas Clark</td>
-                <td>12</td>
-                <td>187</td>
-                <td>June 13, 2025</td>
-                <td><span class="admin-status active">Active</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <button class="admin-table-action">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="admin-table-action">
-                      <i class="fas fa-lock"></i>
-                    </button>
-                    <button class="admin-table-action delete">
-                      <i class="fas fa-trash-alt"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>Weather patterns affecting crop yields</td>
-                <td>Crop Farming</td>
-                <td>Michael Brown</td>
-                <td>8</td>
-                <td>142</td>
-                <td>June 12, 2025</td>
-                <td><span class="admin-status inactive">Locked</span></td>
-                <td>
-                  <div class="admin-table-actions">
-                    <button class="admin-table-action">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="admin-table-action edit">
-                      <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="admin-table-action">
-                      <i class="fas fa-unlock"></i>
                     </button>
                     <button class="admin-table-action delete">
                       <i class="fas fa-trash-alt"></i>
