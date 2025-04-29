@@ -50,11 +50,14 @@ public class FarmGuideService {
             farmGuide.setAuthorId(farmGuideDTO.getAuthorId());
             farmGuide.setMetaTitle(farmGuideDTO.getMetaTitle());
             farmGuide.setMetaDescription(farmGuideDTO.getMetaDescription());
-            farmGuide.setFeatured(farmGuideDTO.getFeatured() != null ? farmGuideDTO.getFeatured() : false);
+            farmGuide.setKeywords(farmGuideDTO.getKeywords());
+            farmGuide.setFeaturedPosition(1);
+            farmGuide.setFeatured(farmGuideDTO.getFeatured() != null ? farmGuideDTO.getFeatured() : true);
             farmGuide.setStatus(FarmGuide.GuideStatus.valueOf(farmGuideDTO.getStatus()));
             farmGuide.setViewCount(0);
             farmGuide.setCreatedAt(LocalDateTime.now());
             farmGuide.setUpdatedAt(LocalDateTime.now());
+
             String storedFileName = saveImage(farmGuideDTO.getFeaturedImage());
             farmGuide.setFeaturedImage(storedFileName);
 
@@ -118,8 +121,8 @@ public class FarmGuideService {
         guide.setMetaTitle(dto.getMetaTitle());
         guide.setMetaDescription(dto.getMetaDescription());
         guide.setUpdatedAt(LocalDateTime.now());
-        guide.setFeatured(dto.getFeatured() != null ? dto.getFeatured() : false);
-        guide.setFeaturedPosition(dto.getFeaturedPosition() + 1);
+        guide.setFeatured(dto.getFeatured() != null ? dto.getFeatured() : true);
+        guide.setFeaturedPosition(1);
         guide.setKeywords(dto.getKeywords());
         // Suggested (add validation like in add method)
         if (dto.getStatus() != null && !isValidStatus(dto.getStatus())) {
@@ -167,4 +170,5 @@ public class FarmGuideService {
             return null;
         }
     }
+
 }
