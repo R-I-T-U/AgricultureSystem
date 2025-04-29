@@ -90,22 +90,43 @@
         </div>
     </section>
 
-    <section th:each="cat : ${categories}" th:id="${cat.slug}" class="guides-section" >
+    <section th:each="cat : ${categories}" th:id="${cat.slug}" class="guides-section">
         <div class="container">
             <div class="section-header">
                 <h2 th:text="${cat.name}"></h2>
                 <p th:text="${cat.description}"></p>
             </div>
-            <div class="guides-filter">
-                <button class="filter-btn active" data-crop="all">All Crops</button>
-                <button class="filter-btn" data-crop="grains">Grains</button>
-                <button class="filter-btn" data-crop="vegetables">Vegetables</button>
-                <button class="filter-btn" data-crop="fruits">Fruits</button>
-                <button class="filter-btn" data-crop="specialty">Specialty Crops</button>
+            <div class="guides-filter"
+                 th:if="${!#lists.isEmpty(subcategoriesByCategory.get(cat.name))}">
+                <button class="filter-btn active" data-crop="all">All</button>
+                <button th:each="subcat : ${subcategoriesByCategory.get(cat.name)}"
+                        class="filter-btn"
+                        th:data-crop="${subcat}"
+                        th:text="${subcat}">
+                </button>
             </div>
 
-            <div class="guides-grid" id="seasonalGuides">
-                <!-- Seasonal guides will be populated by JavaScript -->
+
+            <div class="guides-grid">
+                <!-- Guides for this category -->
+                <div th:each="guide : ${guidesByCategory.get(cat.name)}" class="guide-card">
+                    <div class="guide-image"
+                         th:style="'background-image: url(\'/uploads/farmguides/' + ${guide.featuredImage} + '\')'"></div>
+                    <div class="guide-content">
+                        <span class="guide-category" th:text="${#strings.isEmpty(guide.subcategory) ? 'Guide' : guide.subcategory}"></span>
+                        <h3 th:text="${guide.title}"></h3>
+                        <div class="guide-meta">
+                            <span th:text="${guide.createdAt != null ? #temporals.format(guide.createdAt, 'MMMM d, yyyy') : 'Date not available'}"></span>
+<!--                            <span th:text="${guide.readTime} + ' read'"></span>-->
+                        </div>
+
+                        <p th:text="${guide.excerpt}"></p>
+                        <div class="guide-tags" th:if="${guide.keywords}">
+                            <span th:each="tag : ${guide.keywords.split(',')}" class="guide-tag" th:text="${tag}"></span>
+                        </div>
+                        <a th:href="@{'/guide/' + ${guide.slug}}" class="btn btn-primary">Read Guide</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>

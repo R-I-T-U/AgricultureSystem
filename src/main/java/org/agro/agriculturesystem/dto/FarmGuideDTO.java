@@ -22,7 +22,7 @@ public class FarmGuideDTO {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private Boolean featured;
-    private int featuredPosition;
+    private int featuredPosition = 1;
     private String status;
     private String keywords;
 }

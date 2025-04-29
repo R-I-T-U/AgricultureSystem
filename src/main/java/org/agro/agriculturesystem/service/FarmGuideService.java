@@ -122,7 +122,7 @@ public class FarmGuideService {
         guide.setMetaDescription(dto.getMetaDescription());
         guide.setUpdatedAt(LocalDateTime.now());
         guide.setFeatured(dto.getFeatured() != null ? dto.getFeatured() : true);
-        guide.setFeaturedPosition(1);
+        guide.setFeaturedPosition(dto.getFeaturedPosition());
         guide.setKeywords(dto.getKeywords());
         // Suggested (add validation like in add method)
         if (dto.getStatus() != null && !isValidStatus(dto.getStatus())) {
