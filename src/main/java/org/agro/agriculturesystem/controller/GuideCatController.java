@@ -15,7 +15,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 public class GuideCatController {
@@ -46,12 +48,18 @@ public class GuideCatController {
 
     @GetMapping("adminGuides")
     public String adminGuides(Model model, HttpSession session) {
-        List<GuideCategory> categories = guideCategoryService.getAllCategories();
+        List<GuideCategory> categories = guideCategoryService.getAllCategories()
+                .stream()
+                .sorted(Comparator.comparing(GuideCategory::getStatus).reversed().thenComparing(GuideCategory::getName))
+//                .sorted(Comparator.comparing(GuideCategory::getName))
+                .collect(Collectors.toList());
+        model.addAttribute("categories", categories);
+
         List<FarmGuide> guides = farmGuideService.getAllFarmGuides();
+        model.addAttribute("guides", guides);
+
         List<FarmGuide> featuredGuides = farmGuideRepo.findByFeaturedTrue();
         model.addAttribute("featuredGuides", featuredGuides);
-        model.addAttribute("guides", guides);
-        model.addAttribute("categories", categories);
 
         int currentMonthCount = (int) guides.stream()
                 .filter(g -> g.getCreatedAt().getMonthValue() == LocalDate.now().getMonthValue())

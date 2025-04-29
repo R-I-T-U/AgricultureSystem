@@ -449,8 +449,8 @@
           <div class="admin-form-group">
             <label>Is Featured?</label>
             <div class="radio-row">
-              <label><input type="radio" name="isFeatured" value="true"> Yes</label>
-              <label><input type="radio" name="isFeatured" value="false" checked> No</label>
+              <label><input type="radio" name="featured" value="true"> Yes</label>
+              <label><input type="radio" name="featured" value="false" checked> No</label>
             </div>
           </div>
 
@@ -641,11 +641,8 @@
                 document.getElementById('keywords').value = data.keywords;
                 document.getElementById('editFarmId').value = data.id;
 
-                if (data.featured) {
-                  document.querySelector('input[name="isFeatured"][value="true"]').checked = true;
-                } else {
-                  document.querySelector('input[name="isFeatured"][value="false"]').checked = true;
-                }
+                const featuredValue = data.featured ? "true" : "false";
+                document.querySelector(`input[name="featured"][value="${featuredValue}"]`).checked = true;
 
                 const slug = generateSlug(data.title);
                 document.getElementById('slug').value = slug;

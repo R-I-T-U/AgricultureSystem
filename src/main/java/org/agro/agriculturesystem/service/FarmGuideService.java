@@ -3,7 +3,6 @@ package org.agro.agriculturesystem.service;
 import jakarta.persistence.EntityNotFoundException;
 import org.agro.agriculturesystem.dto.FarmGuideDTO;
 import org.agro.agriculturesystem.model.FarmGuide;
-import org.agro.agriculturesystem.model.GuideCategory;
 import org.agro.agriculturesystem.repository.FarmGuideRepo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -52,7 +51,10 @@ public class FarmGuideService {
             farmGuide.setMetaDescription(farmGuideDTO.getMetaDescription());
             farmGuide.setKeywords(farmGuideDTO.getKeywords());
             farmGuide.setFeaturedPosition(1);
-            farmGuide.setFeatured(farmGuideDTO.getFeatured() != null ? farmGuideDTO.getFeatured() : true);
+
+            Boolean isFeatured = farmGuideDTO.getFeatured() != null ? farmGuideDTO.getFeatured() : false;
+            farmGuide.setFeatured(isFeatured);
+
             farmGuide.setStatus(FarmGuide.GuideStatus.valueOf(farmGuideDTO.getStatus()));
             farmGuide.setViewCount(0);
             farmGuide.setCreatedAt(LocalDateTime.now());
@@ -121,7 +123,13 @@ public class FarmGuideService {
         guide.setMetaTitle(dto.getMetaTitle());
         guide.setMetaDescription(dto.getMetaDescription());
         guide.setUpdatedAt(LocalDateTime.now());
-        guide.setFeatured(dto.getFeatured() != null ? dto.getFeatured() : true);
+
+        if (dto.getFeatured() != null) {
+            guide.setFeatured(dto.getFeatured());
+        } else {
+            guide.setFeatured(false);
+        }
+
         guide.setFeaturedPosition(dto.getFeaturedPosition());
         guide.setKeywords(dto.getKeywords());
         // Suggested (add validation like in add method)

@@ -38,9 +38,11 @@ public class DashboardController {
 
     @GetMapping("/guides")
     public String guides(Model model) {
+
         List<GuideCategory> filteredCategories = guideCategoryService.getAllCategories().stream()
                 .filter(c -> "on".equalsIgnoreCase(c.getStatus()))
-//                .filter(c -> c.getGuidesCount() >= 1)
+                .sorted(Comparator.comparing(GuideCategory::getName))
+                .filter(c -> c.getGuidesCount() >= 1)
                 .collect(Collectors.toList());
         model.addAttribute("categories", filteredCategories);
 
@@ -60,6 +62,7 @@ public class DashboardController {
                     .map(FarmGuide::getSubcategory)
                     .filter(Objects::nonNull)
                     .filter(sub -> !sub.trim().isEmpty())
+                    .distinct()
                     .collect(Collectors.toList());
             subcategoriesByCategory.put(category, subcategories);
         });
