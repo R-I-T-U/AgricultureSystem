@@ -57,7 +57,7 @@ public class FarmGuide {
     private LocalDateTime updatedAt;
 
     @Column(name = "is_featured")
-    private boolean featured;
+    private Boolean featured;
 
     @Column(name = "featured_position")
     private int featuredPosition;

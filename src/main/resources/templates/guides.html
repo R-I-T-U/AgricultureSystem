@@ -96,8 +96,7 @@
                 <h2 th:text="${cat.name}"></h2>
                 <p th:text="${cat.description}"></p>
             </div>
-            <div class="guides-filter"
-                 th:if="${!#lists.isEmpty(subcategoriesByCategory.get(cat.name))}">
+            <div class="guides-filter" th:if="${!#lists.isEmpty(subcategoriesByCategory.get(cat.name))}">
                 <button class="filter-btn active" data-crop="all">All</button>
                 <button th:each="subcat : ${subcategoriesByCategory.get(cat.name)}"
                         class="filter-btn"
@@ -121,7 +120,7 @@
                         </div>
 
                         <p th:text="${guide.excerpt}"></p>
-                        <div class="guide-tags" th:if="${guide.keywords}">
+                        <div class="guide-tags" th:if="${!#lists.isEmpty(guide.keywords)}">
                             <span th:each="tag : ${guide.keywords.split(',')}" class="guide-tag" th:text="${tag}"></span>
                         </div>
                         <a th:href="@{'/guide/' + ${guide.slug}}" class="btn btn-primary">Read Guide</a>
