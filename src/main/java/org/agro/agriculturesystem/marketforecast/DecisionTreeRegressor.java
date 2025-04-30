@@ -4,10 +4,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * Custom implementation of Decision Tree Regressor algorithm from scratch
- * without using any external machine learning libraries.
- */
 public class DecisionTreeRegressor {
 
     private Node root;

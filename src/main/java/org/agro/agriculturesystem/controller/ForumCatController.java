@@ -38,7 +38,7 @@ public class ForumCatController {
     public String forums(
             HttpSession session,
             Model model,
-            @PageableDefault(size = 2, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+            @PageableDefault(size = 7, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
 
         if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";

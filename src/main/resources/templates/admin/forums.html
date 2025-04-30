@@ -410,28 +410,20 @@
           </div>
           <div class="admin-pagination-buttons">
             <!-- Previous Button -->
-            <button class="admin-pagination-button"
-                    th:classappend="${topicsPage.first} ? 'disabled'"
-                    th:disabled="${topicsPage.first}"
-                    th:onclick="!${topicsPage.first} ? 'window.location.href=\'/forums?page=' + ${topicsPage.number - 1} + '&size=' + ${topicsPage.size} + '\'' : ''">
+            <button th:if="${!topicsPage.first}"
+                    class="admin-pagination-button"
+                    onclick="window.location.href='/forums?page=${topicsPage.number - 1}&size=${topicsPage.size}'">
               <i class="fas fa-chevron-left"></i>
             </button>
 
-            <!-- Page Numbers -->
-            <th:block th:with="start=${topicsPage.number > 1 ? topicsPage.number - 1 : 0},
-                          end=${topicsPage.number < topicsPage.totalPages - 2 ? topicsPage.number + 1 : topicsPage.totalPages - 1}">
-              <button th:each="i : ${#numbers.sequence(start, end)}"
-                      class="admin-pagination-button"
-                      th:classappend="${topicsPage.number == i} ? 'active'"
-                      th:onclick="window.location.href='/forums?page=' + ${i} + '&size=' + ${topicsPage.size}"
-                      th:text="${i + 1}">1</button>
-            </th:block>
+            <!-- Current Page -->
+            <button class="admin-pagination-button active"
+                    th:text="${topicsPage.number + 1}">1</button>
 
             <!-- Next Button -->
-            <button class="admin-pagination-button"
-                    th:classappend="${topicsPage.last} ? 'disabled'"
-                    th:disabled="${topicsPage.last}"
-                    th:onclick="!${topicsPage.last} ? 'window.location.href=\'/forums?page=' + ${topicsPage.number + 1} + '&size=' + ${topicsPage.size} + '\'' : ''">
+            <button th:if="${!topicsPage.last}"
+                    class="admin-pagination-button"
+                    onclick="window.location.href='/forums?page=${topicsPage.number + 1}&size=${topicsPage.size}'">
               <i class="fas fa-chevron-right"></i>
             </button>
           </div>
