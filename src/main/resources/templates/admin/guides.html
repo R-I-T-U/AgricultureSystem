@@ -287,36 +287,49 @@
           </table>
         </div>
 
-        <div class="admin-pagination" th:if="${totalItems > 0}">          <div class="admin-pagination-info">
-            Showing <span th:text="${currentPage * size - size + 1}"></span> to
-          <span th:text="${(currentPage * pageSize) < totalItems ? (currentPage * pageSize) : totalItems}"></span>            of <span th:text="${totalItems}"></span> entries
+        <div class="admin-pagination" th:if="${totalPages > 1}">
+          <!-- Pagination Info -->
+          <div class="admin-pagination-info">
+            Showing
+            <span th:text="${(currentPage - 1) * size + 1}">1</span>
+            to
+            <span th:text="${(currentPage * size) > totalItems ? totalItems : (currentPage * size)}">7</span>
+            of
+            <span th:text="${totalItems}">156</span> entries
           </div>
+
+          <!-- Pagination Buttons -->
           <div class="admin-pagination-buttons">
-            <!-- Previous button -->
-            <a th:href="@{'/adminGuides?page=' + ${currentPage - 1} + '&size=' + ${size}}"
-               class="admin-pagination-button"
-               th:classappend="${currentPage == 1} ? 'disabled'"
-               th:disabled="${currentPage == 1}">
+
+            <!-- Prev Button -->
+            <button class="admin-pagination-button"
+                    th:disabled="${currentPage == 1}"
+                    th:onclick="|window.location.href='adminGuides?page=${currentPage - 1}&size=${size}'|">
               <i class="fas fa-chevron-left"></i>
-            </a>
+            </button>
 
-            <!-- Page numbers -->
-            <a th:each="i : ${#numbers.sequence(1, totalPages)}"
-               th:href="@{'/adminGuides?page=' + ${i} + '&size=' + ${size}}"
-               class="admin-pagination-button"
-               th:classappend="${i == currentPage} ? 'active'">
-              <span th:text="${i}"></span>
-            </a>
+            <!-- Page Numbers with Ellipses -->
+            <th:block th:each="i : ${#numbers.sequence(1, totalPages)}">
+              <th:block th:if="${i == 1 || i == totalPages || (i >= currentPage - 2 && i <= currentPage + 2)}">
+                <button class="admin-pagination-button"
+                        th:classappend="${i == currentPage} ? ' active' : ''"
+                        th:onclick="|window.location.href='adminGuides?page=${i}&size=${size}'|">
+                  <span th:text="${i}">1</span>
+                </button>
+              </th:block>
+              <span th:if="${i == currentPage - 3 || i == currentPage + 3}">...</span>
+            </th:block>
 
-            <!-- Next button -->
-            <a th:href="@{'/adminGuides?page=' + ${currentPage + 1} + '&size=' + ${size}}"
-               class="admin-pagination-button"
-               th:classappend="${currentPage == totalPages} ? 'disabled'"
-               th:disabled="${currentPage == totalPages}">
+            <!-- Next Button -->
+            <button class="admin-pagination-button"
+                    th:disabled="${currentPage == totalPages}"
+                    th:onclick="|window.location.href='adminGuides?page=${currentPage + 1}&size=${size}'|">
               <i class="fas fa-chevron-right"></i>
-            </a>
+            </button>
+
           </div>
         </div>
+
       </div>
 
       <!-- Featured Guides Section -->

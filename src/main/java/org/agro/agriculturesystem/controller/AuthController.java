@@ -54,9 +54,9 @@ public class AuthController {
 
     @GetMapping("/users")
     public String getAllUsers(Model model, HttpSession session) {
-//        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-//            return "admin/login";
-//        }
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+            return "admin/login";
+        }
         List<User> users = userRepository.findAll();
         model.addAttribute("userList", users);
         return "admin/users";

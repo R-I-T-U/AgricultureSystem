@@ -8,6 +8,7 @@ import org.agro.agriculturesystem.repository.FarmGuideRepo;
 import org.agro.agriculturesystem.service.FarmGuideService;
 import org.agro.agriculturesystem.service.GuideCategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -47,7 +48,8 @@ public class GuideCatController {
     private FarmGuideRepo farmGuideRepo;
 
     @GetMapping("adminGuides")
-    public String adminGuides(Model model, HttpSession session) {
+    public String adminGuides(Model model, HttpSession session,
+    @RequestParam(defaultValue ="1") int page, @RequestParam(defaultValue ="7") int size) {
         List<GuideCategory> categories = guideCategoryService.getAllCategories()
                 .stream()
                 .sorted(Comparator.comparing(GuideCategory::getStatus).reversed().thenComparing(GuideCategory::getName))
@@ -55,8 +57,16 @@ public class GuideCatController {
                 .collect(Collectors.toList());
         model.addAttribute("categories", categories);
 
+        // Get paginated guides
+        Page<FarmGuide> guidePage = farmGuideService.getPaginatedFarmGuides(page, size);
+        model.addAttribute("guides", guidePage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("size", size);
+        model.addAttribute("totalPages", guidePage.getTotalPages());
+        model.addAttribute("totalItems", guidePage.getTotalElements());
+
         List<FarmGuide> guides = farmGuideService.getAllFarmGuides();
-        model.addAttribute("guides", guides);
+//        model.addAttribute("g", guides);
 
         List<FarmGuide> featuredGuides = farmGuideRepo.findByFeaturedTrue();
         model.addAttribute("featuredGuides", featuredGuides);
