@@ -25,7 +25,7 @@ padding: 0 20px;
 /* Market Hero Section */
 .market-hero {
 background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-  url("/placeholder.svg?height=800&width=1600");
+  url("../images/vegies.jpg?height=800&width=1600");
 background-size: cover;
 background-position: center;
 height: 40vh;

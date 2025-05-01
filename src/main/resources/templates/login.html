@@ -7,15 +7,22 @@
   <link rel="stylesheet" th:href="@{/css/styles.css}">
   <link rel="stylesheet" th:href="@{admin.css}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    .login-body {
-      display: flex;
-      justify-content: end;
-      margin-right: 30px;
-    }
-  </style>
+<!--  <style>-->
+<!--    .background-image {-->
+<!--      position: fixed;-->
+<!--      top: 0;-->
+<!--      left: 0;-->
+<!--      width: 100%;-->
+<!--      height: 100%;-->
+<!--      background: url('/images/crops.jpg') no-repeat center center / cover;-->
+<!--      opacity: 0.7;-->
+<!--      z-index: -1;-->
+<!--      pointer-events: none;-->
+<!--    }-->
+<!--  </style>-->
 </head>
 <body class="login-body">
+<div class="background-image"></div>
 
 <header>
   <nav class="navbar">
@@ -31,7 +38,7 @@
     <ul class="nav-menu">
       <li><a th:href="@{/}">Home</a></li>
       <li><a th:href="@{/guides}">Farming Guides</a></li>
-<!--      <li><a th:href="@{/machinery}">Machinery</a></li>-->
+      <!--      <li><a th:href="@{/machinery}">Machinery</a></li>-->
       <li><a th:href="@{/weatherForecast}">Weather</a></li>
       <li><a th:href="@{/marketForecast}">Market</a></li>
       <li th:if="${session.userId == null}">
@@ -41,48 +48,60 @@
   </nav>
 </header>
 
-  <div class="login-container">
-    <div class="login-form-container">
-      <h2>Sign In</h2>
+<div class="login-left-content">
+  <div class="welcome-text">
+    <h2>Welcome to KrishiTech</h2>
+    <p>Empowering farmers with smart agricultural solutions to maximize productivity and sustainability.</p>
 
-      <form id="LoginForm" class="login-form" th:action = "@{/login}" th:object="${user}" method="post" role="form">
-        <div class="form-group">
-          <label for="email">Email</label>
-          <div class="input-with-icon">
-            <i class="fas fa-envelope"></i>
-            <input type="email" id="email" name="email" required>
-          </div>
-        </div>
-        
-        <div class="form-group">
-          <label for="password">Password</label>
-          <div class="input-with-icon">
-            <i class="fas fa-lock"></i>
-            <input type="password" id="password" name="password" required>
-          </div>
-        </div>
-        
-        <div class="form-options">
-          <div class="remember-me">
-            <input type="checkbox" id="rememberMe" name="rememberMe">
-            <label for="rememberMe">Remember me</label>
-          </div>
-          <a href="#" class="forgot-password">Forgot password?</a>
-        </div>
-        
-        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
-
-        <a th:href="@{/register}" class="create-new-account">Create new Account</a>
-
-        <div th:if="${param.error}" class="error-message">
-          <p th:text="${param.error}" style="color: red">Invalid credentials!</p>
-        </div>
-      </form>
-      
-
-    </div>
+    <ul class="features-list">
+<!--      <li><i class="fas fa-check-circle"></i> Personalized farming recommendations</li>-->
+      <li><i class="fas fa-check-circle"></i> Real-time weather forecasts</li>
+      <li><i class="fas fa-check-circle"></i> Market price trends and analysis</li>
+      <li><i class="fas fa-check-circle"></i> Expert farming guides and tips</li>
+    </ul>
   </div>
+</div>
 
-  <script th:src="@{/js/script.js}"></script>
+<div class="login-container">
+  <div class="login-form-container">
+    <h2>Sign In</h2>
+
+    <form id="LoginForm" class="login-form" th:action = "@{/login}" th:object="${user}" method="post" role="form">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-with-icon">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="email" name="email" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-with-icon">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" name="password" required>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <div class="remember-me">
+          <input type="checkbox" id="rememberMe" name="rememberMe">
+          <label for="rememberMe">Remember me</label>
+        </div>
+        <a href="#" class="forgot-password">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+      <a th:href="@{/register}" class="create-new-account">Create new Account</a>
+
+      <div th:if="${param.error}" class="error-message">
+        <p th:text="${param.error}" style="color: red">Invalid credentials!</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script th:src="@{/js/script.js}"></script>
 </body>
 </html>
