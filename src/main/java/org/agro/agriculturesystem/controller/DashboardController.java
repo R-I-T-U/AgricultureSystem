@@ -83,6 +83,17 @@ public class DashboardController {
         return "weather-forecast";
     }
 
+    @GetMapping("/plantDisease")
+    public String plantDisease(){
+        return "plantDisease";
+    }
+
+    @GetMapping("/cropPrice")
+    public String cropPrice(){
+        return "cropPrice";
+    }
+
+
 //    @GetMapping("/marketForecast")
 //    public String marketForecast(){
 //        return "market-forecast";
@@ -123,6 +134,12 @@ public class DashboardController {
     }
 
     // for admin
+
+    @GetMapping("/adminLogin")
+    public String showAdminLoginPage() {
+        return "admin/login";
+    }
+
 
     @GetMapping("/adminDashboard")
     public String adminDashboard(HttpSession session){

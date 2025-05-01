@@ -80,6 +80,9 @@
 
             <a th:href="@{/login}" class="create-new-account">Already have an Account?</a>
 
+            <div th:if="${param.error}" class="error-message">
+                <p th:text="${param.error}" style="color: red">Invalid credentials!</p>
+            </div>
         </form>
     </div>
 </div>

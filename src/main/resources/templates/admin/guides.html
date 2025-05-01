@@ -408,6 +408,11 @@
               <span class="admin-slider round"></span>
             </label>
           </div>
+
+          <div th:if="${param.error}" class="error-message">
+            <p th:text="${param.error}" style="color: red; text-align: center;">Invalid credentials!</p>
+          </div>
+
           <input type="hidden" id="editId" name="id">
           <div class="admin-form-actions">
             <button type="reset" class="btn btn-secondary">Clear</button>
@@ -478,6 +483,10 @@
               <label><input type="radio" name="featured" value="true"> Yes</label>
               <label><input type="radio" name="featured" value="false" checked> No</label>
             </div>
+          </div>
+
+          <div th:if="${param.error}" class="error-message">
+            <p th:text="${param.error}" style="color: red; text-align: center;">Invalid credentials!</p>
           </div>
 
           <input type="hidden" id="slug" name="slug">

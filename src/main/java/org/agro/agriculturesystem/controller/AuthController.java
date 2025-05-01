@@ -32,6 +32,10 @@ public class AuthController {
     @PostMapping("/login")
     public String loginUser(@RequestParam String email, @RequestParam String password, HttpSession session) {
         try {
+            if (email == null || email.trim().isEmpty() || password == null || password.trim().isEmpty()) {
+                return "redirect:/login?error=Email and password are required!";
+            }
+
             userService.loginUser(email, password, session);
             return "index";
         } catch (Exception e) {
@@ -45,7 +49,7 @@ public class AuthController {
             userService.loginAdmin(email, password, session);
             return "redirect:/adminDashboard";
         } catch (Exception e) {
-            return "redirect:/login?error=" + e.getMessage();
+            return "redirect:/adminLogin?error=" + e.getMessage();
         }
     }
 

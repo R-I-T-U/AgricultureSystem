@@ -44,6 +44,10 @@
         </div>
         
         <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+        <div th:if="${param.error}" class="error-message">
+          <p th:text="${param.error}" style="color: red">Invalid credentials!</p>
+        </div>
       </form>
       
       <div class="login-footer">

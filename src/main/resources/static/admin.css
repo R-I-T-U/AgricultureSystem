@@ -18,6 +18,13 @@
     --admin-hover: #f9f9f9;
     --admin-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   }
+
+.error-message {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 10px auto;
+}
   
   /* General Admin Styles */
   body {
@@ -972,5 +979,3 @@ input:focus + .admin-slider {
     }
   }
 
-  
-  
