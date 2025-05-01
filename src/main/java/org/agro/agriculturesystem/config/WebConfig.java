@@ -1,6 +1,7 @@
 package org.agro.agriculturesystem.config;
 
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
@@ -9,10 +10,21 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/uploads/farmguides/**").addResourceLocations("file:" + System.getProperty("user.dir") + "/uploads/farmguides/");
+        // Handle uploaded farm guides
+        registry.addResourceHandler("/uploads/farmguides/**")
+                .addResourceLocations("file:" + System.getProperty("user.dir") + "/uploads/farmguides/");
 
-        //This defines the URL pattern the browser will use to request the images.
+        // Handle static resources
+        registry.addResourceHandler("/**")
+                .addResourceLocations("classpath:/static/");
+    }
 
-        // System.getProperty("user.dir") gives you the current working directory of your app — typically your project root.
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/**")
+                .allowedOrigins("*")
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                .allowedHeaders("*")
+                .maxAge(3600);
     }
 }

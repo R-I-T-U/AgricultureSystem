@@ -51,8 +51,7 @@ public class GuideCategoryService {
         GuideCategory category = getCategoryById(id);
 
         if (category.getGuidesCount() > 0) {
-            throw new RuntimeException(
-                    "Cannot delete category with existing guides. Move or delete guides first.");
+            throw new RuntimeException("Cannot delete category with existing guides. Move or delete guides first.");
         }
 
         guideCatRepo.delete(category);

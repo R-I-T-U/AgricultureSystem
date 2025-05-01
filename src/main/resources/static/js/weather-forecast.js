@@ -62,12 +62,12 @@ function getCurrentLocationWeather() {
         (error) => {
           console.error("Error getting location:", error);
           // Fallback to default location if geolocation fails
-          loadWeatherData("London");
+          loadWeatherData("bhaktapur");
         }
     );
   } else {
     // Geolocation not supported, fallback to default location
-    loadWeatherData("London");
+    loadWeatherData("bhaktapur");
   }
 }  // <-- Remove the "});" that was here and just keep this closing brace
 
