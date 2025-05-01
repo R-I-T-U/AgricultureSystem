@@ -26,8 +26,7 @@
   
   /* Weather Hero Section */
   .weather-hero {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-      url("/placeholder.svg?height=800&width=1600");
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../images/crop.jpg?height=800&width=1600');
     background-size: cover;
     background-position: center;
     height: 40vh;

@@ -1,8 +1,8 @@
-/* Profile Page Styles for KrishiTech */
-
 /* Profile Hero Section */
 .profile-hero {
-    background: linear-gradient(to bottom, #4caf50, #2e7d32);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../images/gibli.png?height=800&width=1600');
+    background-size: auto;
+    background-position: center;
     color: #fff;
     padding: 3rem 0;
     text-align: center;

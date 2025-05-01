@@ -101,8 +101,8 @@ public class DashboardController {
 
     @GetMapping("/forum")
     public String forum(HttpSession session, Model model){
-                if (session.getAttribute("userId") == null) {
-            return "admin/login";
+        if (session.getAttribute("userId") == null) {
+            return "login";
         }
         List<ForumCategory> forumCategories = forumCatService.getAllCategories();
         model.addAttribute("fcategories", forumCategories);
