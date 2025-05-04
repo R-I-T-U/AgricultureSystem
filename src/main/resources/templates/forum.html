@@ -70,46 +70,37 @@
 
             <div class="forum-categories">
                 <div class="category-tab active" data-category="all">All Discussions</div>
-                <div class="category-tab" data-category="crops">Crop Farming</div>
-                <div class="category-tab" data-category="livestock">Livestock</div>
-                <div class="category-tab" data-category="machinery">Machinery</div>
-                <div class="category-tab" data-category="market">Market & Prices</div>
+
+                <div th:each="category : ${fcategories}" th:if="${category.status == 'on'}"
+                     class="category-tab"
+                     th:attr="data-category=${#strings.replace(category.name.toLowerCase(), ' ', '-')}"
+                     th:text="${category.name}">
+                </div>
             </div>
 
             <div class="forum-topics">
-                <div class="topic-card">
+                <div class="topic-card" th:each="topic : ${topicsPage.content}">
+
                     <div class="topic-info">
-                        <h3>Best practices for wheat cultivation in dry regions</h3>
+                        <h3 th:text="${topic.title}"></h3>
                         <div class="topic-meta">
                             <span class="author"><i class="fas fa-user"></i> John Farmer</span>
-                            <span class="date"><i class="fas fa-calendar"></i> 2 days ago</span>
-                            <span class="replies"><i class="fas fa-comments"></i> 15 replies</span>
+                            <span class="date"><i class="fas fa-calendar"></i>
+                                <span th:text="${#temporals.format(topic.updatedAt, 'MMMM dd, yyyy')}">Date</span></span>
+                            <span class="replies">
+            <i class="fas fa-comments"></i>
+            <span th:text="${topic.replyCount}">15</span> &nbsp; Replies
+        </span>
                         </div>
-                        <p class="topic-preview">I've been struggling with wheat yields in my area due to the increasingly dry conditions. Has anyone had success with drought-resistant varieties or irrigation techniques that don't use too much water?</p>
+                        <p class="topic-preview" th:text="${topic.content}"></p>
                     </div>
-                    <div class="topic-tags">
-                        <span class="tag">Wheat</span>
-                        <span class="tag">Drought</span>
-                        <span class="tag">Irrigation</span>
-                    </div>
+<!--                    <div class="topic-tags">-->
+<!--                        <span class="tag">Wheat</span>-->
+<!--                        <span class="tag">Drought</span>-->
+<!--                        <span class="tag">Irrigation</span>-->
+<!--                    </div>-->
                 </div>
 
-                <div class="topic-card">
-                    <div class="topic-info">
-                        <h3>Troubleshooting hydraulic issues on my tractor</h3>
-                        <div class="topic-meta">
-                            <span class="author"><i class="fas fa-user"></i> Sarah Mechanic</span>
-                            <span class="date"><i class="fas fa-calendar"></i> 1 week ago</span>
-                            <span class="replies"><i class="fas fa-comments"></i> 8 replies</span>
-                        </div>
-                        <p class="topic-preview">My John Deere 5075E is having hydraulic lift problems. The arms raise very slowly and sometimes get stuck. I've checked the fluid levels and they seem fine. Any ideas what could be causing this?</p>
-                    </div>
-                    <div class="topic-tags">
-                        <span class="tag">Tractor</span>
-                        <span class="tag">Hydraulics</span>
-                        <span class="tag">Repair</span>
-                    </div>
-                </div>
 
             </div>
 
