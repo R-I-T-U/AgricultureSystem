@@ -190,21 +190,47 @@
             </tbody>
           </table>
         </div>
-        
-        <div class="admin-pagination">
+
+        <div class="admin-pagination" th:if="${totalPages > 1}">
+          <!-- Pagination Info -->
           <div class="admin-pagination-info">
-            Showing 1 to 5 of 25 entries
+            Showing
+            <span th:text="${(currentPage - 1) * size + 1}">1</span>
+            to
+            <span th:text="${(currentPage * size) > totalItems ? totalItems : (currentPage * size)}">7</span>
+            of
+            <span th:text="${totalItems}"></span> entries
           </div>
+
+          <!-- Pagination Buttons -->
           <div class="admin-pagination-buttons">
-            <button class="admin-pagination-button" disabled>
+
+            <!-- Prev Button -->
+            <button class="admin-pagination-button"
+                    th:disabled="${currentPage == 1}"
+                    th:onclick="|window.location.href='users?page=${currentPage - 1}&size=${size}'|">
               <i class="fas fa-chevron-left"></i>
             </button>
-            <button class="admin-pagination-button active">1</button>
-            <button class="admin-pagination-button">2</button>
-            <button class="admin-pagination-button">3</button>
-            <button class="admin-pagination-button">
+
+            <!-- Page Numbers with Ellipses -->
+            <th:block th:each="i : ${#numbers.sequence(1, totalPages)}">
+              <th:block th:if="${i == 1 || i == totalPages || (i >= currentPage - 2 && i <= currentPage + 2)}">
+                <button class="admin-pagination-button"
+                        th:classappend="${i == currentPage} ? ' active' : ''"
+                        th:onclick="|window.location.href='users?page=${i}&size=${size}'|">
+                  <span th:text="${i}">1</span>
+                </button>
+              </th:block>
+              <span th:if="${i == currentPage - 3 || i == currentPage + 3}">...</span>
+            </th:block>
+
+            <!-- Next Button -->
+            <button class="admin-pagination-button"
+                    th:disabled="${currentPage == totalPages}"
+                    th:onclick="|window.location.href='users?page=${currentPage + 1}&size=${size}'|">
               <i class="fas fa-chevron-right"></i>
             </button>
+
           </div>
         </div>
       </div>

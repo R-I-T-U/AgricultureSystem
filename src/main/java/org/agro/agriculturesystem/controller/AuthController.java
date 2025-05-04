@@ -2,10 +2,12 @@ package org.agro.agriculturesystem.controller;
 
 import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.dto.UserDTO;
+import org.agro.agriculturesystem.model.FarmGuide;
 import org.agro.agriculturesystem.model.User;
 import org.agro.agriculturesystem.repository.UserRepository;
 import org.agro.agriculturesystem.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -59,12 +61,19 @@ public class AuthController {
     private UserRepository userRepository;
 
     @GetMapping("/users")
-    public String getAllUsers(Model model, HttpSession session) {
+    public String getAllUsers(Model model, HttpSession session,
+    @RequestParam(defaultValue ="1") int page, @RequestParam(defaultValue = "7") int size) {
         if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";
         }
-        List<User> users = userRepository.findAll();
-        model.addAttribute("userList", users);
+
+        Page<User> usr = userService.getPaginatedUsersList(page, size);
+        model.addAttribute("userList", usr.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("size", size);
+        model.addAttribute("totalPages", usr.getTotalPages());
+        model.addAttribute("totalItems", usr.getTotalElements());
+
         return "admin/users";
     }
 

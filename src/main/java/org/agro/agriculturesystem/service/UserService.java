@@ -3,9 +3,13 @@ package org.agro.agriculturesystem.service;
 import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import org.agro.agriculturesystem.dto.UserDTO;
+import org.agro.agriculturesystem.model.FarmGuide;
 import org.agro.agriculturesystem.model.User;
 import org.agro.agriculturesystem.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -124,6 +128,11 @@ public class UserService {
 
     public User getUserById(int id) {
         return userRepository.findById(id).orElseThrow(() -> new RuntimeException("user not found with id: " + id));
+    }
+
+    public Page<User> getPaginatedUsersList(int page, int size) {
+        Pageable pageable = PageRequest.of(page - 1, size);
+        return userRepository.findAll(pageable);
     }
 }
 
