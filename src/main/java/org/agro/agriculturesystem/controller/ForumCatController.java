@@ -7,6 +7,7 @@ import org.agro.agriculturesystem.model.ForumTopics;
 import org.agro.agriculturesystem.service.ForumCatService;
 import org.agro.agriculturesystem.service.ForumTopicsService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -60,6 +61,9 @@ public class ForumCatController {
         try {
             forumCatService.deleteForumCategory(id);
             return ResponseEntity.ok("Forum category deleted successfully");
+        } catch (DataIntegrityViolationException dive) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("Cannot delete category: it has related forum topics.");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body("Error: " + e.getMessage());
@@ -75,6 +79,6 @@ public class ForumCatController {
     @PostMapping("/updateForumCategory/{id}")
     public String updateForumCategory(@PathVariable int id, @ModelAttribute("forum") ForumCatDTO forumCatDTO) {
         forumCatService.updateForumCategory(id, forumCatDTO);
-        return "redirect:/adminForums";
+        return "redirect:/forums";
     }
 }
