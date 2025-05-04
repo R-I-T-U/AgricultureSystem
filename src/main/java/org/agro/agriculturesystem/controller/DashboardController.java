@@ -151,7 +151,7 @@ public class DashboardController {
 
     @GetMapping("/adminDashboard")
     public String adminDashboard(HttpSession session){
-        if (session.getAttribute("userId") == null || !"ADMIN".equals(session.getAttribute("role"))) {
+        if (session.getAttribute("userId") == null || !"admin".equals(session.getAttribute("role"))) {
             return "admin/login";
         }
         return "admin/dashboard";
