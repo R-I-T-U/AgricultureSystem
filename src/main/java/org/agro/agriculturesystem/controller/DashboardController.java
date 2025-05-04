@@ -1,13 +1,9 @@
 package org.agro.agriculturesystem.controller;
 
 import jakarta.servlet.http.HttpSession;
-import org.agro.agriculturesystem.model.FarmGuide;
-import org.agro.agriculturesystem.model.ForumCategory;
-import org.agro.agriculturesystem.model.GuideCategory;
+import org.agro.agriculturesystem.model.*;
 import org.agro.agriculturesystem.repository.FarmGuideRepo;
-import org.agro.agriculturesystem.service.FarmGuideService;
-import org.agro.agriculturesystem.service.ForumCatService;
-import org.agro.agriculturesystem.service.GuideCategoryService;
+import org.agro.agriculturesystem.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

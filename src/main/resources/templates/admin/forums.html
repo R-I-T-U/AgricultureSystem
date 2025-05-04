@@ -211,8 +211,6 @@
                       <button class="admin-table-action delete">
                         <i class="fas fa-ban"></i>
                       </button>
-
-
 <!--                      <a th:href="@{/forum/topic/{id}(id=${topic.id})}" class="admin-table-action">-->
 <!--                        <i class="fas fa-eye"></i>-->
 <!--                      </a>-->
@@ -566,6 +564,7 @@
           },
         });
       }
+    });
 
       const modal = document.getElementById('addCategoryModal');
       const closeButtons = document.querySelectorAll('.admin-modal-close');
@@ -602,17 +601,20 @@
         });
       }
 
-      function deleteCategory(id) {
-        if (confirm("Are you sure you want to delete this category?")) {
-          fetch(`/deleteForumCategory/${id}`, { method: 'DELETE' })
-                  .then(() => {
-                    location.reload(); // no alert here
-                  })
-                  .catch(err => alert("Delete failed: " + err));
-        }
+    function deleteCategory(id) {
+      if (confirm("Are you sure you want to delete this category?")) {
+        fetch(`/deleteForumCategory/${id}`, { method: 'DELETE' })
+                .then(res => {
+                  if (!res.ok) {
+                    return res.text().then(text => { throw new Error(text); });
+                  }
+                  location.reload();
+                })
+                .catch(err => alert(err.message));
       }
+    }
 
-      function editCategory(id) {
+    function editCategory(id) {
         // Fetch category details (you’ll need a backend endpoint for this)
         fetch(`/getForumCategory/${id}`)
                 .then(res => res.json())
@@ -669,7 +671,7 @@
           alert("Forum settings saved successfully!");
         });
       }
-    });
+
   </script>
 </body>
 </html>
