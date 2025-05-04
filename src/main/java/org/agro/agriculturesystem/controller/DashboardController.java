@@ -5,6 +5,10 @@ import org.agro.agriculturesystem.model.*;
 import org.agro.agriculturesystem.repository.FarmGuideRepo;
 import org.agro.agriculturesystem.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -95,13 +99,21 @@ public class DashboardController {
 //        return "market-forecast";
 //    }
 
+    @Autowired
+    private ForumTopicsService forumTopicsService;
+
     @GetMapping("/forum")
-    public String forum(HttpSession session, Model model){
+    public String forum(HttpSession session, Model model,  @PageableDefault(size = 7, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable){
         if (session.getAttribute("userId") == null) {
             return "login";
         }
         List<ForumCategory> forumCategories = forumCatService.getAllCategories();
         model.addAttribute("fcategories", forumCategories);
+
+        // Get paginated topics
+        Page<ForumTopics> forumTopicsPage = forumTopicsService.getAllTopics(pageable);
+        model.addAttribute("topicsPage", forumTopicsPage);
+
         return "forum";
     }
 
