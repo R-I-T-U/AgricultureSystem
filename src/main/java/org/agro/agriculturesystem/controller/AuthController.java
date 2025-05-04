@@ -6,6 +6,8 @@ import org.agro.agriculturesystem.model.User;
 import org.agro.agriculturesystem.repository.UserRepository;
 import org.agro.agriculturesystem.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -64,6 +66,69 @@ public class AuthController {
         List<User> users = userRepository.findAll();
         model.addAttribute("userList", users);
         return "admin/users";
+    }
+
+    @PostMapping("/addNewUser")
+    public String addNewUser(@ModelAttribute("user") UserDTO userDTO, HttpSession session, Model model) {
+        try {
+            // Check if admin is logged in
+            if (session.getAttribute("userId") == null || !"admin".equals(session.getAttribute("role"))) {
+                return "redirect:/adminLogin?error=Unauthorized access";
+            }
+
+            if (userDTO.getEmail() == null || userDTO.getEmail().trim().isEmpty() ||
+                    userDTO.getPassword() == null || userDTO.getPassword().trim().isEmpty() ||
+                    userDTO.getName() == null || userDTO.getName().trim().isEmpty()) {
+                model.addAttribute("error-message", "All fields are required");
+                return "redirect:/users";
+            }
+
+            // Register the new user
+            userService.registerUser(userDTO);
+            return "redirect:/users";
+        } catch (Exception e) {
+            return "redirect:/users?error=" + e.getMessage();
+        }
+    }
+
+    @GetMapping("/getUser/{id}")
+    @ResponseBody
+    public User editUser(@PathVariable int id) {
+        return userService.getUserById(id);
+    }
+
+    @PostMapping("/editUser/{id}")
+    public String editUser(@PathVariable int id, @ModelAttribute("user") UserDTO userDTO, HttpSession session, Model model) {
+        try {
+            if (session.getAttribute("userId") == null || !"admin".equals(session.getAttribute("role"))) {
+                return "redirect:/adminLogin?error=Unauthorized access";
+            }
+
+            if (userDTO.getEmail() == null || userDTO.getEmail().trim().isEmpty() ||
+                    userDTO.getName() == null || userDTO.getName().trim().isEmpty()) {
+                model.addAttribute("error-message", "All fields are required");
+                return "redirect:/users";
+            }
+
+            userService.updateUser(id, userDTO);
+            return "redirect:/users";
+        } catch (Exception e) {
+            return "redirect:/users?error=" + e.getMessage();
+        }
+    }
+
+    @DeleteMapping("/deleteUser/{id}")
+    public ResponseEntity<String> deleteUser(@PathVariable int id, HttpSession session) {
+        try {
+            if (session.getAttribute("userId") == null || !"admin".equals(session.getAttribute("role"))) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error");
+            }
+
+            userService.deleteUserById(id);
+            return ResponseEntity.ok("User deleted successfully");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error: " + e.getMessage());
+        }
     }
 
 }

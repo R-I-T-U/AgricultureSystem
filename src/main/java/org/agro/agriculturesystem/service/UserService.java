@@ -78,7 +78,7 @@ public class UserService {
                     });
 
             //  FIRST CHECK ROLE BEFORE PASSWORD
-            if (!"ADMIN".equals(user.getRole())) {
+            if (!"admin".equals(user.getRole())) {
                 throw new AccessDeniedException("Administrator access only!");
             }
 
@@ -100,6 +100,31 @@ public class UserService {
         }
     }
 
+
+    @Transactional
+    public void updateUser(int id, UserDTO userDTO) throws Exception {
+        User user = userRepository.findById(id).orElseThrow(() -> new Exception("User not found"));
+        user.setName(userDTO.getName());
+        user.setEmail(userDTO.getEmail());
+        if (userDTO.getPassword() != null && !userDTO.getPassword().isEmpty()) {
+            user.setPassword(passwordEncoder.encode(userDTO.getPassword()));
+        }
+        user.setRole(userDTO.getRole());
+        userRepository.save(user);
+    }
+
+    @Transactional
+    public void deleteUserById(int id) throws Exception {
+        if (!userRepository.existsById(id)) {
+            throw new Exception("User not found");
+        }
+        userRepository.deleteById(id);
+    }
+
+
+    public User getUserById(int id) {
+        return userRepository.findById(id).orElseThrow(() -> new RuntimeException("user not found with id: " + id));
+    }
 }
 
     

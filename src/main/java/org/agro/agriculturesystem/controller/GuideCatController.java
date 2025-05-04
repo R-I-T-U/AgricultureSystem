@@ -100,8 +100,7 @@ public class GuideCatController {
             guideCategoryService.deleteGuideCategory(id);
             return ResponseEntity.ok("Category deleted successfully");
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error: " + e.getMessage());
         }
     }
 
