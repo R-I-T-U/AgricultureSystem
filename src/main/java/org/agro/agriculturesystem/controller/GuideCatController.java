@@ -71,21 +71,21 @@ public class GuideCatController {
         List<FarmGuide> featuredGuides = farmGuideRepo.findByFeaturedTrue();
         model.addAttribute("featuredGuides", featuredGuides);
 
-        int currentMonthCount = (int) guides.stream()
-                .filter(g -> g.getCreatedAt().getMonthValue() == LocalDate.now().getMonthValue())
-                .count();
-
-        int lastMonth = LocalDate.now().minusMonths(1).getMonthValue();
-        int lastMonthCount = (int) guides.stream()
-                .filter(g -> g.getCreatedAt().getMonthValue() == lastMonth)
-                .count();
-
-        int percentChange = 0;
-        if (lastMonthCount > 0) {
-            percentChange = (int) (((double)(currentMonthCount - lastMonthCount) / lastMonthCount) * 100);
-        }
-
-        model.addAttribute("percentChange", percentChange);
+//        int currentMonthCount = (int) guides.stream()
+//                .filter(g -> g.getCreatedAt().getMonthValue() == LocalDate.now().getMonthValue())
+//                .count();
+//
+//        int lastMonth = LocalDate.now().minusMonths(1).getMonthValue();
+//        int lastMonthCount = (int) guides.stream()
+//                .filter(g -> g.getCreatedAt().getMonthValue() == lastMonth)
+//                .count();
+//
+//        int percentChange = 0;
+//        if (lastMonthCount > 0) {
+//            percentChange = (int) (((double)(currentMonthCount - lastMonthCount) / lastMonthCount) * 100);
+//        }
+//
+//        model.addAttribute("percentChange", percentChange);
 
         if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";
