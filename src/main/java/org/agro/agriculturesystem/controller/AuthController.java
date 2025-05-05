@@ -57,9 +57,6 @@ public class AuthController {
         }
     }
 
-    @Autowired
-    private UserRepository userRepository;
-
     @GetMapping("/users")
     public String getAllUsers(Model model, HttpSession session,
     @RequestParam(defaultValue ="1") int page, @RequestParam(defaultValue = "7") int size) {
