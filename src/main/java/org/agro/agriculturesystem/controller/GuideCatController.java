@@ -65,7 +65,7 @@ public class GuideCatController {
         model.addAttribute("totalPages", guidePage.getTotalPages());
         model.addAttribute("totalItems", guidePage.getTotalElements());
 
-        List<FarmGuide> guides = farmGuideService.getAllFarmGuides();
+//        List<FarmGuide> guides = farmGuideService.getAllFarmGuides();
 //        model.addAttribute("g", guides);
 
         List<FarmGuide> featuredGuides = farmGuideRepo.findByFeaturedTrue();

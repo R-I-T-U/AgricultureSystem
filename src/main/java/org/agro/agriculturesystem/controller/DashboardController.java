@@ -3,6 +3,7 @@ package org.agro.agriculturesystem.controller;
 import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.model.*;
 import org.agro.agriculturesystem.repository.FarmGuideRepo;
+import org.agro.agriculturesystem.repository.UserRepository;
 import org.agro.agriculturesystem.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -148,12 +149,21 @@ public class DashboardController {
         return "admin/login";
     }
 
+    @Autowired
+    private UserRepository userRepository;
 
     @GetMapping("/adminDashboard")
-    public String adminDashboard(HttpSession session){
+    public String adminDashboard(HttpSession session, Model model) {
         if (session.getAttribute("userId") == null || !"admin".equals(session.getAttribute("role"))) {
             return "admin/login";
         }
+
+        List<User> users = userRepository.findAll();
+        model.addAttribute("userList", users);
+
+        List<FarmGuide> guides = farmGuideService.getAllFarmGuides();
+        model.addAttribute("guides", guides);
+
         return "admin/dashboard";
     }
 
