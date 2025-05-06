@@ -1,36 +1,40 @@
 package org.agro.agriculturesystem.decision;
 
-public class PredictionRequest {
-    private String cropType;
-    private String season;
-    private String region;
-    private double rainfall;
-    private double temperature;
-    private String soilType;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
-    // Getters and Setters
-    public String getCropType() {
-        return cropType;
+public class PredictionRequest {
+    private String Crop;  // Changed to match CSV header
+    private String Season;
+    private String Region;
+    @JsonProperty("Rainfall (mm)")
+    private double rainfall;
+    @JsonProperty("Temperature (°C)")
+    private double temperature;
+    private String SoilType;
+
+    // Getters and setters need to match the CSV headers exactly
+    public String getCrop() {
+        return Crop;
     }
 
-    public void setCropType(String cropType) {
-        this.cropType = cropType;
+    public void setCrop(String crop) {
+        this.Crop = crop;
     }
 
     public String getSeason() {
-        return season;
+        return Season;
     }
 
     public void setSeason(String season) {
-        this.season = season;
+        this.Season = season;
     }
 
     public String getRegion() {
-        return region;
+        return Region;
     }
 
     public void setRegion(String region) {
-        this.region = region;
+        this.Region = region;
     }
 
     public double getRainfall() {
@@ -50,10 +54,10 @@ public class PredictionRequest {
     }
 
     public String getSoilType() {
-        return soilType;
+        return SoilType;
     }
 
     public void setSoilType(String soilType) {
-        this.soilType = soilType;
+        this.SoilType = soilType;
     }
 }
