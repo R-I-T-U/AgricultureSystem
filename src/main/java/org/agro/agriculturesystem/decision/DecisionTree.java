@@ -8,8 +8,12 @@ public class DecisionTree {
     private final int MIN_SAMPLES_SPLIT = 2;
 
     public void buildTree(List<Map<String, Object>> data) {
+        if (data == null || data.isEmpty()) {
+            throw new IllegalArgumentException("Cannot build tree with empty data");
+        }
+
         List<String> features = new ArrayList<>(data.get(0).keySet());
-        features.remove("price"); // Remove the target variable
+        features.remove("Price"); // Remove the target variable
 
         root = buildTreeRecursive(data, features, 0);
     }
@@ -127,19 +131,30 @@ public class DecisionTree {
 
         // Calculate mean
         double sum = 0;
+        int validCount = 0;
         for (Map<String, Object> dataPoint : data) {
-            sum += ((Number) dataPoint.get("price")).doubleValue();
+            Object priceObj = dataPoint.get("Price");
+            if (priceObj instanceof Number) {
+                sum += ((Number) priceObj).doubleValue();
+                validCount++;
+            }
         }
-        double mean = sum / data.size();
+
+        if (validCount == 0) return 0;
+
+        double mean = sum / validCount;
 
         // Calculate variance
         double variance = 0;
         for (Map<String, Object> dataPoint : data) {
-            double diff = ((Number) dataPoint.get("price")).doubleValue() - mean;
-            variance += diff * diff;
+            Object priceObj = dataPoint.get("Price");
+            if (priceObj instanceof Number) {
+                double diff = ((Number) priceObj).doubleValue() - mean;
+                variance += diff * diff;
+            }
         }
 
-        return variance / data.size();
+        return variance / validCount;
     }
 
     private Map<String, List<Map<String, Object>>> splitData(List<Map<String, Object>> data, String feature, Object splitValue) {
@@ -176,7 +191,7 @@ public class DecisionTree {
         // Calculate the average price for the leaf node
         double sum = 0;
         for (Map<String, Object> dataPoint : data) {
-            sum += ((Number) dataPoint.get("price")).doubleValue();
+            sum += ((Number) dataPoint.get("Price")).doubleValue();
         }
 
         leaf.setPredictedValue(data.isEmpty() ? 0 : sum / data.size());
@@ -195,17 +210,31 @@ public class DecisionTree {
         String feature = node.getFeature();
         Object splitValue = node.getSplitValue();
 
-        if (isNumeric(splitValue)) {
-            double value = ((Number) input.get(feature)).doubleValue();
-            double threshold = ((Number) splitValue).doubleValue();
+        // Add null check for input feature
+        if (!input.containsKey(feature)) {
+            throw new IllegalArgumentException("Missing required feature: " + feature);
+        }
 
-            if (value <= threshold) {
-                return predictRecursive(input, node.getLeft());
-            } else {
-                return predictRecursive(input, node.getRight());
+        Object featureValue = input.get(feature);
+        if (featureValue == null) {
+            throw new IllegalArgumentException("Null value for feature: " + feature);
+        }
+
+        if (isNumeric(splitValue)) {
+            try {
+                double value = ((Number) featureValue).doubleValue();
+                double threshold = ((Number) splitValue).doubleValue();
+
+                if (value <= threshold) {
+                    return predictRecursive(input, node.getLeft());
+                } else {
+                    return predictRecursive(input, node.getRight());
+                }
+            } catch (ClassCastException e) {
+                throw new IllegalArgumentException("Feature " + feature + " must be numeric");
             }
         } else {
-            if (input.get(feature).equals(splitValue)) {
+            if (featureValue.equals(splitValue)) {
                 return predictRecursive(input, node.getLeft());
             } else {
                 return predictRecursive(input, node.getRight());

@@ -1,0 +1,21 @@
+Crop,Category,Planting_Start,Planting_End,Harvest_Start,Harvest_End,Main_Regions,Notes
+Rice,Staple Crop,June,July,October,November,Terai,Hills (June-Sept); Mountain (April-May for upland rice)
+Maize,Staple Crop,March,May,August,October,All regions,Main season (Spring); Winter maize in Terai (Oct-Nov planting)
+Wheat,Staple Crop,November,December,March,April,Terai,Hills (Oct-Nov planting)
+Millet,Staple Crop,May,June,September,October,Hills,Mountain regions
+Barley,Staple Crop,October,November,March,April,Mountain,Higher altitude areas
+Potato,Cash Crop,October,November,January,March,All regions,Spring planting in hills (Feb-Mar)
+Mustard,Oilseed,October,November,February,March,Terai,Hills (Sept-Oct planting)
+Soybean,Pulse,March,April,July,August,Terai,Hills (May-Jun planting)
+Lentil,Pulse,October,November,February,March,Terai,Hills
+Chickpea,Pulse,October,November,March,April,Terai,Hills
+Tomato,Vegetable,September,October,December,February,Terai,Year-round in tunnels
+Cauliflower,Vegetable,August,October,November,January,Terai,Hills (varies by variety)
+Onion,Vegetable,October,November,March,April,Terai,Hills (Feb-Mar planting)
+Ginger,Spice,March,April,November,December,Hills,8-10 month crop
+Turmeric,Spice,April,May,January,February,Terai,Hills
+Tea,Commercial Crop,June,August,Year-round,Eastern Hills,Prune Dec-Jan,
+Coffee,Commercial Crop,June,August,November,March,Mid-Hills,700-1300m altitude
+Apple,Fruit,January,February,July,September,Mountain,High altitude areas
+Mango,Fruit,July,August,May,June,Terai,Grafting season (Jun-Aug)
+Banana,Fruit,Year-round,Year-round,Year-round,Terai,9-12 month crop,

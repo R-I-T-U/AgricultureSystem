@@ -95,10 +95,10 @@ public class DashboardController {
     }
 
 
-//    @GetMapping("/marketForecast")
-//    public String marketForecast(){
-//        return "market-forecast";
-//    }
+    @GetMapping("/marketForecast")
+    public String marketForecast(){
+        return "market-forecast";
+    }
 
     @Autowired
     private ForumTopicsService forumTopicsService;
