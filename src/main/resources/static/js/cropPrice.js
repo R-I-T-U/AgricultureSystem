@@ -10,71 +10,113 @@ document.addEventListener('DOMContentLoaded', function() {
         e.preventDefault();
         loadingSpinner.style.display = 'flex';
 
-        // Get form values
-        const crop = document.getElementById('cropType').value;
-        const season = document.getElementById('season').value;
-        const region = document.getElementById('region').value;
-        const rainfall = document.getElementById('rainfall').value;
-        const temperature = document.getElementById('temperature').value;
-        const soilType = document.getElementById('soilType').value;
-        const predictionDate = document.getElementById('predictionDate').value;
+        // Get all form values
+        const formValues = {
+            crop: document.getElementById('cropType').value,
+            season: document.getElementById('season').value,
+            region: document.getElementById('region').value,
+            rainfall: document.getElementById('rainfall').value,
+            temperature: document.getElementById('temperature').value,
+            soilType: document.getElementById('soilType').value,
+            date: document.getElementById('predictionDate').value,
+            transportCost: document.getElementById('transportCost').value,
+            demandIndicator: document.getElementById('demandIndicator').value
+        };
 
-        // Validate inputs
-        if (!predictionDate) {
-            showError("Please select a valid date");
+        // Validate required fields
+        const missingFields = Object.entries(formValues)
+            .filter(([key, value]) => !value && key !== 'holiday')
+            .map(([key]) => key);
+
+        if (missingFields.length > 0) {
+            showError(`Missing required fields: ${missingFields.join(', ')}`);
+            loadingSpinner.style.display = 'none';
             return;
         }
 
-        // Prepare data
+        // Prepare data with type conversion
         const predictionData = {
-            Crop: formatName(crop),
-            Season: formatName(season),
-            Region: formatName(region),
-            "Rainfall (mm)": parseFloat(rainfall) || 0,
-            "Temperature (°C)": parseFloat(temperature) || 0,
-            "Soil Type": formatName(soilType),
-            "Date": new Date(predictionDate).toISOString().split('T')[0],
-            "Holiday": 0,
-            "Transport Cost": 0.0,
-            "Demand Indicator": 1
+            crop: formatName(formValues.crop),
+            season: formatName(formValues.season),
+            region: formatName(formValues.region),
+            rainfall: safeParseFloat(formValues.rainfall, 0),
+            temperature: safeParseFloat(formValues.temperature, 0),
+            soilType: formatName(formValues.soilType),
+            date: new Date(formValues.date).toISOString().split('T')[0],
+            holiday: 0,
+            transportCost: safeParseFloat(formValues.transportCost, 5.0),
+            demandIndicator: safeParseInt(formValues.demandIndicator, 5)
         };
 
-        console.log("Sending:", predictionData);
+        console.log("Sending prediction request:", predictionData);
 
-        // API call
+        // API call with timeout
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+
         fetch('/api/predict', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(predictionData)
+            body: JSON.stringify({
+                Crop: predictionData.crop,
+                Season: predictionData.season,
+                Region: predictionData.region,
+                Rainfall: predictionData.rainfall,
+                Temperature: predictionData.temperature,
+                "Soil Type": predictionData.soilType,
+                Date: predictionData.date,
+                Holiday: predictionData.holiday,
+                "Transport Cost": predictionData.transportCost,
+                "Demand Indicator": predictionData.demandIndicator
+            }),
+            signal: controller.signal
         })
             .then(handleResponse)
-            .catch(handleError);
+            .then(data => displayPredictionResult(data.predictedPrice, predictionData.crop))
+            .catch(handleError)
+            .finally(() => {
+                clearTimeout(timeoutId);
+                loadingSpinner.style.display = 'none';
+            });
     });
 
+    // Helper functions
     function formatName(str) {
-        return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+        return str ? str.charAt(0).toUpperCase() + str.slice(1).toLowerCase() : '';
+    }
+
+    function safeParseFloat(value, defaultValue) {
+        const parsed = parseFloat(value);
+        return !isNaN(parsed) ? parsed : defaultValue;
+    }
+
+    function safeParseInt(value, defaultValue) {
+        const parsed = parseInt(value);
+        return !isNaN(parsed) ? parsed : defaultValue;
     }
 
     function handleResponse(response) {
         if (!response.ok) {
-            return response.text().then(text => { throw new Error(text) });
+            return response.text().then(text => {
+                throw new Error(text || `Request failed with status ${response.status}`);
+            });
         }
-        return response.json().then(price => {
-            loadingSpinner.style.display = 'none';
-            displayPredictionResult(price, crop);
-        });
+        return response.json();
     }
 
     function handleError(error) {
-        loadingSpinner.style.display = 'none';
-        showError(error.message || "Request failed");
-        console.error('Error:', error);
+        const message = error.name === 'AbortError'
+            ? "Request timed out. Please try again."
+            : error.message || "Failed to get prediction. Please try again.";
+
+        showError(message);
+        console.error('Prediction error:', error);
     }
 
     function showError(message) {
         predictionResult.querySelector('.result-container').innerHTML = `
             <div class="error-message">
-                <p>Error: ${message}</p>
+                <p>${message}</p>
                 <p>Please check your inputs and try again.</p>
             </div>
         `;
@@ -82,19 +124,30 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function displayPredictionResult(price, crop) {
         const resultContainer = predictionResult.querySelector('.result-container');
-        const predictedPrice = parseFloat(price).toFixed(2);
-        const range = (price * 0.05).toFixed(2);
+        const numericPrice = typeof price === 'string' ? parseFloat(price) : price;
+
+        if (isNaN(numericPrice)) {
+            resultContainer.innerHTML = `
+                <div class="error-message">
+                    <h3>Prediction Unavailable</h3>
+                    <p>We couldn't generate a prediction for these inputs.</p>
+                    <p>Please try different parameters.</p>
+                </div>
+            `;
+            return;
+        }
 
         resultContainer.innerHTML = `
             <h3>${formatName(crop)} Price Prediction</h3>
-            <div class="predicted-price">Rs ${predictedPrice}/kg</div>
-            <div class="price-range">
-                (± Rs ${range})
-            </div>
+            <div class="predicted-price">Rs ${numericPrice.toFixed(2)}/kg</div>
+            <div class="price-range">(± Rs ${(numericPrice * 0.05).toFixed(2)})</div>
             <p class="prediction-note">
                 Based on current market trends and historical data.<br>
                 <small>Actual prices may vary.</small>
             </p>
+            <div class="prediction-meta">
+                <small>Prediction generated on ${new Date().toLocaleDateString()}</small>
+            </div>
         `;
     }
 });

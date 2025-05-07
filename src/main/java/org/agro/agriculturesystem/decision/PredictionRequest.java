@@ -3,22 +3,39 @@ package org.agro.agriculturesystem.decision;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class PredictionRequest {
-    private String Crop;  // Changed to match CSV header
+    @JsonProperty("Crop")
+    private String Crop;
+
+    @JsonProperty("Season") // Changed to match CSV header
     private String Season;
+
+    @JsonProperty("Region")
     private String Region;
-    @JsonProperty("Rainfall (mm)")
+
+    @JsonProperty("Date")
+    private String Date;
+
+    @JsonProperty("Rainfall")
     private double rainfall;
-    @JsonProperty("Temperature (°C)")
+
+    @JsonProperty("Temperature")
     private double temperature;
+
+    @JsonProperty("Soil Type")
     private String SoilType;
 
-    // Getters and setters need to match the CSV headers exactly
+    @JsonProperty("Transport Cost")
+    private double TransportCost;
+
+    @JsonProperty("Demand Indicator")
+    private int DemandIndicator;
+
     public String getCrop() {
         return Crop;
     }
 
     public void setCrop(String crop) {
-        this.Crop = crop;
+        Crop = crop;
     }
 
     public String getSeason() {
@@ -26,7 +43,7 @@ public class PredictionRequest {
     }
 
     public void setSeason(String season) {
-        this.Season = season;
+        Season = season;
     }
 
     public String getRegion() {
@@ -34,7 +51,15 @@ public class PredictionRequest {
     }
 
     public void setRegion(String region) {
-        this.Region = region;
+        Region = region;
+    }
+
+    public String getDate() {
+        return Date;
+    }
+
+    public void setDate(String date) {
+        Date = date;
     }
 
     public double getRainfall() {
@@ -58,6 +83,22 @@ public class PredictionRequest {
     }
 
     public void setSoilType(String soilType) {
-        this.SoilType = soilType;
+        SoilType = soilType;
+    }
+
+    public double getTransportCost() {
+        return TransportCost;
+    }
+
+    public void setTransportCost(double transportCost) {
+        TransportCost = transportCost;
+    }
+
+    public int getDemandIndicator() {
+        return DemandIndicator;
+    }
+
+    public void setDemandIndicator(int demandIndicator) {
+        DemandIndicator = demandIndicator;
     }
 }
