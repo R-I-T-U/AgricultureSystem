@@ -13,7 +13,9 @@ public class DecisionTree {
         }
 
         List<String> features = new ArrayList<>(data.get(0).keySet());
-        features.remove("Price"); // Remove the target variable
+        features.remove("Price");
+
+        System.out.println("Building tree with " + features.size() + " features");
 
         root = buildTreeRecursive(data, features, 0);
     }
@@ -63,7 +65,11 @@ public class DecisionTree {
         Map.Entry<String, Object> bestSplit = null;
 
         for (String feature : features) {
-            // Get unique values for the feature
+
+//            A Set in Java:
+//            Does not allow duplicate values
+//            Automatically keeps only unique entries
+
             Set<Object> uniqueValues = new HashSet<>();
             for (Map<String, Object> dataPoint : data) {
                 uniqueValues.add(dataPoint.get(feature));
@@ -199,7 +205,32 @@ public class DecisionTree {
     }
 
     public double predict(Map<String, Object> input) {
-        return predictRecursive(input, root);
+        try {
+            // Validate input
+            if (input == null) {
+                throw new IllegalArgumentException("Input cannot be null");
+            }
+
+            if (root == null) {
+                throw new IllegalStateException("Decision tree has not been trained");
+            }
+
+            System.out.println("Making prediction for input: " + input);
+
+            double prediction = predictRecursive(input, root);
+
+            if (Double.isNaN(prediction)) {
+                System.err.println("Warning: Prediction returned NaN for input: " + input);
+                // Return a default value or throw exception
+                return 0.0; // or throw new RuntimeException("Prediction failed");
+            }
+
+            System.out.println("Successful prediction: " + prediction);
+            return prediction;
+        } catch (Exception e) {
+            System.err.println("Prediction failed: " + e.getMessage());
+            throw new RuntimeException("Prediction error: " + e.getMessage(), e);
+        }
     }
 
     private double predictRecursive(Map<String, Object> input, Node node) {
