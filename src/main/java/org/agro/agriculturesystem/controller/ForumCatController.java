@@ -31,8 +31,13 @@ public class ForumCatController {
 
     @PostMapping("/addForumCategory")
     public String addForumCategory(@ModelAttribute("forum") ForumCatDTO forumCatDTO) {
-        forumCatService.addForumCat(forumCatDTO);
-        return "redirect:/forums";
+        try{
+            forumCatService.addForumCat(forumCatDTO);
+            return "redirect:/forums";
+        }catch (Exception e) {
+            return "redirect:/addForumCategory?error=" + e.getMessage();
+        }
+
     }
 
     @GetMapping("/forums")
@@ -78,7 +83,13 @@ public class ForumCatController {
 
     @PostMapping("/updateForumCategory/{id}")
     public String updateForumCategory(@PathVariable int id, @ModelAttribute("forum") ForumCatDTO forumCatDTO) {
-        forumCatService.updateForumCategory(id, forumCatDTO);
-        return "redirect:/forums";
+        try{
+            forumCatService.updateForumCategory(id, forumCatDTO);
+            return "redirect:/forums";
+        }catch (Exception e) {
+            return "redirect:/addForumCategory?error=" + e.getMessage();
+
+        }
+
     }
 }

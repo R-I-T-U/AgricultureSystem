@@ -32,7 +32,7 @@ public class GuideCatController {
             guideCategoryService.saveGuideCat(guideDTO);
             return "redirect:/adminGuides";
         }catch (Exception e){
-            return "redirect:/addGuideCategory?error=" + e.getMessage();
+            return "redirect:/adminGuides?error=" + e.getMessage();
         }
     }
 
@@ -112,8 +112,14 @@ public class GuideCatController {
 
     @PostMapping("/updateGuideCategory/{id}")
     public String updateCategory(@PathVariable int id, @ModelAttribute("guide") GuideCatDTO guideDTO) {
-        guideCategoryService.updateGuideCategory(id, guideDTO);
-        return "redirect:/adminGuides";
+        try{
+            guideCategoryService.updateGuideCategory(id, guideDTO);
+            return "redirect:/adminGuides";
+        }catch (Exception e){
+            return "redirect:/adminGuides?error=" + e.getMessage();
+
+        }
+
     }
 
 }

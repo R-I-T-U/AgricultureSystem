@@ -132,6 +132,33 @@ public class UserService {
     @Transactional
     public void updateUser(int id, UserDTO userDTO) throws Exception {
         User user = userRepository.findById(id).orElseThrow(() -> new Exception("User not found"));
+
+        String name = userDTO.getName();
+        String email = userDTO.getEmail();
+        String password = userDTO.getPassword();
+        String confirmPassword = userDTO.getConfirmPassword();
+
+        if (!name.matches("^[A-Za-z]{2}[A-Za-z ]*$")) {
+            throw new RuntimeException("Invalid name!");
+        }
+
+        if (!name.matches("^[A-Za-z]{2}[A-Za-z ]*$")) {
+            throw new RuntimeException("Invalid name! Name must start with at least two letters, and contain only letters and spaces.");
+        }
+
+        if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$")) {
+            throw new RuntimeException("Invalid email format!");
+        }
+
+        if (!password.matches("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?]).{6,}$") || password.contains(" ")) {
+            throw new RuntimeException("Password must be at least 6 characters long, contain at least 1 uppercase letter, 1 lowercase letter, 1 number, 1 special character, and no white spaces.");
+        }
+
+        if (!password.equals(confirmPassword)) {
+            throw new RuntimeException("Password and Confirm Password do not match!");
+        }
+
+
         user.setName(userDTO.getName());
         user.setEmail(userDTO.getEmail());
         if (userDTO.getPassword() != null && !userDTO.getPassword().isEmpty()) {

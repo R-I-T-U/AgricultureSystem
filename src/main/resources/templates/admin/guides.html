@@ -144,7 +144,12 @@
           </div>
         </div>
       </header>
-      
+
+      <div th:if="${param.error}" class="alert alert-danger alert-dismissible fade show fixed-top mx-auto mt-3" style="max-width: 900px; z-index: 1100;" role="alert">
+        <span th:text="${param.error}">Invalid credentials!</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
       <!-- Guides Management Content -->
       <div class="admin-dashboard-grid">
         <!-- Guide Categories Section -->
@@ -409,10 +414,6 @@
             </label>
           </div>
 
-          <div th:if="${param.error}" class="error-message">
-            <p th:text="${param.error}" style="color: red; text-align: center;">Invalid credentials!</p>
-          </div>
-
           <input type="hidden" id="editId" name="id">
           <div class="admin-form-actions">
             <button type="reset" class="btn btn-secondary">Clear</button>
@@ -485,10 +486,6 @@
             </div>
           </div>
 
-          <div th:if="${param.error}" class="error-message">
-            <p th:text="${param.error}" style="color: red; text-align: center;">Invalid credentials!</p>
-          </div>
-
           <input type="hidden" id="slug" name="slug">
           <input type="hidden" id="editFarmId" name="id">
           <div class="admin-form-actions">
@@ -501,6 +498,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script th:src="@{/admin.js}"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -642,6 +640,8 @@
     }
 
     function editCategory(id) {
+      document.querySelector('#addCategoryModal h3').textContent = 'Update Guide Category';
+
       // Fetch category details (you’ll need a backend endpoint for this)
       fetch(`/getGuideCategory/${id}`)
               .then(res => res.json())
@@ -664,6 +664,8 @@
     }
 
     function editFarmGuide(id) {
+      document.querySelector('#addGuideModal h3').textContent = 'Update Guide';
+
       fetch(`/getFarmGuide/${id}`)
               .then(res => res.json())
               .then(data => {
@@ -702,14 +704,6 @@
               .replace(/-+/g, "-");           // Collapse multiple hyphens
     }
 
-    // Optional: Reset form on "Cancel"
-    document.getElementById('addCategoryForm').addEventListener('reset', () => {
-      document.getElementById('addCategoryForm').action = '/addGuideCategory';
-      document.getElementById('editId').value = '';
-      document.getElementById('categoryName').value = '';
-      document.getElementById('categoryDescription').value = '';
-      document.getElementById('categoryStatus').checked = true;
-    });
   </script>
 </body>
 </html>

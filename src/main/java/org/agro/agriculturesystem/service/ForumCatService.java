@@ -23,6 +23,17 @@ public class ForumCatService {
         if(forumCatRepo.findByName(forumCatDTO.getName()).isPresent()) {
             throw new RuntimeException("Forum Category already exists");
         }
+        String name = forumCatDTO.getName();
+        String description = forumCatDTO.getDescription();
+
+        // === VALIDATIONS ===
+        if (name == null || name.trim().length() < 3 || !name.matches("^[A-Za-z][A-Za-z0-9 ]+$")) {
+            throw new RuntimeException("Invalid category name. It must be at least 3 characters long and contain only letters, numbers, and spaces.");
+        }
+
+        if (description == null || description.trim().length() < 5 || !description.matches("^[a-zA-Z0-9 ,.\\-]{5,200}$")) {
+            throw new RuntimeException("Invalid description. It must be at least 5 characters long and contain only letters, numbers, commas, periods, hyphens, and spaces.");
+        }
 
         ForumCategory forumCat = new ForumCategory();
         forumCat.setName(forumCatDTO.getName());
@@ -50,6 +61,17 @@ public class ForumCatService {
     @Transactional
     public ForumCategory updateForumCategory(int id, ForumCatDTO forumCatDTO) {
         ForumCategory existingCat = getCategoryById(id);
+
+        String name = forumCatDTO.getName();
+        String description = forumCatDTO.getDescription();
+
+        if (name == null || name.trim().length() < 3 || !name.matches("^[A-Za-z][A-Za-z0-9 ]+$")) {
+            throw new RuntimeException("Invalid category name. It must be at least 3 characters long and contain only letters, numbers, and spaces.");
+        }
+
+        if (description == null || description.trim().length() < 5 || !description.matches("^[a-zA-Z0-9 ,.\\-]{5,200}$")) {
+            throw new RuntimeException("Invalid description. It must be at least 5 characters long and contain only letters, numbers, commas, periods, hyphens, and spaces.");
+        }
 
         existingCat.setName(forumCatDTO.getName());
         existingCat.setDescription(forumCatDTO.getDescription());

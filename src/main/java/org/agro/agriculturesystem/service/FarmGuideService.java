@@ -38,8 +38,55 @@ public class FarmGuideService {
     @Transactional
     public FarmGuide addFarmGuide(FarmGuideDTO farmGuideDTO) {
         try {
-            if (farmGuideDTO.getStatus() != null && !isValidStatus(farmGuideDTO.getStatus())) {
+            // Title
+            String title = farmGuideDTO.getTitle();
+            if (title == null || title.trim().length() < 5 || !title.matches("^[a-zA-Z0-9\\s]+$")) {
+                throw new IllegalArgumentException("Invalid title. Must be at least 5 characters and contain only letters, numbers, and spaces.");
+            }
+
+            // Content
+            String content = farmGuideDTO.getContent();
+            if (content == null || content.trim().length() < 20) {
+                throw new IllegalArgumentException("Content must be at least 20 characters long.");
+            }
+
+            // Category
+            if (farmGuideDTO.getCategory() == null || farmGuideDTO.getCategory().trim().isEmpty()) {
+                throw new IllegalArgumentException("Category is required.");
+            }
+
+            // Status
+            String status = farmGuideDTO.getStatus();
+            if (status != null && !isValidStatus(status)) {
                 throw new IllegalArgumentException("Invalid status. Allowed values: draft, published, pending_review");
+            }
+
+            // Excerpt (optional)
+            String excerpt = farmGuideDTO.getExcerpt();
+            if (excerpt != null && (excerpt.trim().length() < 10 || !excerpt.matches("^[a-zA-Z0-9 ,.\\-]+$"))) {
+                throw new IllegalArgumentException("Excerpt must be at least 10 characters and contain only valid characters.");
+            }
+
+            // Meta Title
+            String metaTitle = farmGuideDTO.getMetaTitle();
+            if (metaTitle != null && !metaTitle.matches("^[a-zA-Z0-9 \\-]{5,100}$")) {
+                throw new IllegalArgumentException("Meta title must be 5-100 characters and contain only letters, numbers, hyphens and spaces.");
+            }
+
+            // Meta Description
+            String metaDesc = farmGuideDTO.getMetaDescription();
+            if (metaDesc != null && !metaDesc.matches("^[a-zA-Z0-9 ,.\\-]{10,200}$")) {
+                throw new IllegalArgumentException("Meta description must be 10-200 characters and contain only valid characters.");
+            }
+
+            // Author
+            if (farmGuideDTO.getAuthorId() == null) {
+                throw new IllegalArgumentException("Author ID is required.");
+            }
+
+            // Featured Image
+            if (farmGuideDTO.getFeaturedImage() == null || farmGuideDTO.getFeaturedImage().isEmpty()) {
+                throw new IllegalArgumentException("Featured image is required.");
             }
 
             FarmGuide farmGuide = new FarmGuide();
@@ -109,6 +156,49 @@ public class FarmGuideService {
     @Transactional
     public void updateFarmGuide(FarmGuideDTO dto, int id) {
         FarmGuide guide = farmGuideRepo.findById(id).orElseThrow(() -> new RuntimeException("Guide not found"));
+
+        // === VALIDATIONS ===
+        String title = dto.getTitle();
+        if (title == null || title.trim().length() < 5 || !title.matches("^[a-zA-Z0-9\\s]+$")) {
+            throw new IllegalArgumentException("Title must be at least 5 characters and contain only letters, numbers, and spaces.");
+        }
+
+        String content = dto.getContent();
+        if (content == null || content.trim().length() < 20) {
+            throw new IllegalArgumentException("Content must be at least 20 characters long.");
+        }
+
+        if (dto.getCategory() == null || dto.getCategory().trim().isEmpty()) {
+            throw new IllegalArgumentException("Category is required.");
+        }
+
+        if (dto.getExcerpt() != null && (dto.getExcerpt().trim().length() < 10 || !dto.getExcerpt().matches("^[a-zA-Z0-9 ,.\\-]+$"))) {
+            throw new IllegalArgumentException("Excerpt must be at least 10 characters and contain only valid characters.");
+        }
+
+        String metaTitle = dto.getMetaTitle();
+        if (metaTitle != null && !metaTitle.matches("^[a-zA-Z0-9 \\-]{5,100}$")) {
+            throw new IllegalArgumentException("Meta title must be 5-100 characters and contain only letters, numbers, hyphens, and spaces.");
+        }
+
+        String metaDesc = dto.getMetaDescription();
+        if (metaDesc != null && !metaDesc.matches("^[a-zA-Z0-9 ,.\\-]{10,200}$")) {
+            throw new IllegalArgumentException("Meta description must be 10-200 characters and contain only valid characters.");
+        }
+
+        if (dto.getStatus() != null && !isValidStatus(dto.getStatus())) {
+            throw new IllegalArgumentException("Invalid status. Allowed values: draft, published, pending_review");
+        }
+
+        if (dto.getAuthorId() == null) {
+            throw new IllegalArgumentException("Author ID is required.");
+        }
+
+        // === UPDATING FIELDS AFTER VALIDATION ===
+        if (dto.getFeaturedImage() != null && !dto.getFeaturedImage().isEmpty()) {
+            String newImageFileName = saveImage(dto.getFeaturedImage());
+            guide.setFeaturedImage(newImageFileName);
+        }
 
         if (dto.getFeaturedImage() != null && !dto.getFeaturedImage().isEmpty()) {
             String newImageFileName = saveImage(dto.getFeaturedImage());
