@@ -22,7 +22,7 @@ public class FarmGuideController {
             farmGuideService.addFarmGuide(farmGuideDTO);
             return "redirect:/adminGuides";
         }catch (Exception e){
-            return "error"+e.getMessage();
+            return "redirect:/adminGuides?error=" + e.getMessage();
         }
     }
 
@@ -46,8 +46,13 @@ public class FarmGuideController {
 
     @PostMapping("/updateFarmGuide/{id}")
     public String updateFarmGuideById(@PathVariable int id, @ModelAttribute("guide") FarmGuideDTO farmGuideDTO) {
-        farmGuideService.updateFarmGuide(farmGuideDTO, id);
-        return "redirect:/adminGuides";
+        try{
+            farmGuideService.updateFarmGuide(farmGuideDTO, id);
+            return "redirect:/adminGuides";
+        }catch (Exception e){
+            return "redirect:/adminGuides?error=" + e.getMessage();
+        }
+
     }
 
     @GetMapping("/guides/{slug}")

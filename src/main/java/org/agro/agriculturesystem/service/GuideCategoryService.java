@@ -23,6 +23,34 @@ public class GuideCategoryService {
             throw new RuntimeException("Category name already exists");
         }
 
+        String name = guideDTO.getName();
+        String description = guideDTO.getDescription();
+        String iconClass = guideDTO.getIconClass();
+
+        // Name validation: at least 2 characters, letters and spaces
+        if (name == null || !name.matches("^[A-Za-z]{2}[A-Za-z ]*$")) {
+            throw new RuntimeException("Invalid category name! Only letters and spaces, minimum 2 characters.");
+        }
+
+        // Description validation: not null or empty, min length
+        if (description == null || description.trim().length() < 5) {
+            throw new RuntimeException("Description must be at least 5 characters long.");
+        }
+
+        if (!description.matches("^[a-zA-Z0-9 ,.]+$")) {
+            throw new RuntimeException("Description can only contain letters, numbers, spaces, commas, and periods.");
+        }
+
+
+        // Icon class validation: not empty, must be a valid class format (e.g., "fa fa-icon")
+        if (iconClass == null || iconClass.trim().isEmpty()) {
+            throw new RuntimeException("Icon class is required.");
+        }
+
+        if (!iconClass.matches("^[a-zA-Z\\- ]+$")) {
+            throw new RuntimeException("Invalid icon class format.");
+        }
+
         GuideCategory guideCategory = new GuideCategory();
         guideCategory.setName(guideDTO.getName());
         guideCategory.setDescription(guideDTO.getDescription());
@@ -64,6 +92,33 @@ public class GuideCategoryService {
     @Transactional
     public GuideCategory updateGuideCategory(int id, GuideCatDTO dto) {
         GuideCategory category = getCategoryById(id);
+
+        String name = dto.getName();
+        String description = dto.getDescription();
+        String iconClass = dto.getIconClass();
+
+        // Name validation: at least 2 characters, letters and spaces
+        if (name == null || !name.matches("^[A-Za-z]{2}[A-Za-z ]*$")) {
+            throw new RuntimeException("Invalid category name! Only letters and spaces, minimum 2 characters.");
+        }
+
+        // Description validation: not null or empty, min length
+        if (description == null || description.trim().length() < 5) {
+            throw new RuntimeException("Description must be at least 5 characters long.");
+        }
+
+        if (!description.matches("^[a-zA-Z0-9 ,.]+$")) {
+            throw new RuntimeException("Description can only contain letters, numbers, spaces, commas, and periods.");
+        }
+
+        // Icon class validation: not empty, must be a valid class format (e.g., "fa fa-icon")
+        if (iconClass == null || iconClass.trim().isEmpty()) {
+            throw new RuntimeException("Icon class is required.");
+        }
+
+        if (!iconClass.matches("^[a-zA-Z\\- ]+$")) {
+            throw new RuntimeException("Invalid icon class format.");
+        }
 
         category.setName(dto.getName());
         category.setDescription(dto.getDescription());
