@@ -36,6 +36,31 @@ public class UserService {
                 throw new RuntimeException("Email is already in use!");
             }
 
+            String name = userDTO.getName();
+            String email = userDTO.getEmail();
+            String password = userDTO.getPassword();
+            String confirmPassword = userDTO.getConfirmPassword();
+
+            if (!name.matches("^[A-Za-z]{2}[A-Za-z ]*$")) {
+                throw new RuntimeException("Invalid name!");
+            }
+
+            if (!name.matches("^[A-Za-z]{2}[A-Za-z ]*$")) {
+                throw new RuntimeException("Invalid name! Name must start with at least two letters, and contain only letters and spaces.");
+            }
+
+            if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$")) {
+                throw new RuntimeException("Invalid email format!");
+            }
+
+            if (!password.matches("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?]).{6,}$") || password.contains(" ")) {
+                throw new RuntimeException("Password must be at least 6 characters long, contain at least 1 uppercase letter, 1 lowercase letter, 1 number, 1 special character, and no white spaces.");
+            }
+
+            if (!password.equals(confirmPassword)) {
+                throw new RuntimeException("Password and Confirm Password do not match!");
+            }
+
             User user = new User();
             user.setName(userDTO.getName());
             user.setEmail(userDTO.getEmail());
@@ -64,7 +89,6 @@ public class UserService {
                 throw new RuntimeException("Invalid credentials!");
             }
             session.setAttribute("userId", user.getId());
-            System.out.println("id is " + user.getId());
 
             return user;
         } catch (Exception e) {

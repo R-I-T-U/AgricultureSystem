@@ -32,7 +32,7 @@ public class GuideCatController {
             guideCategoryService.saveGuideCat(guideDTO);
             return "redirect:/adminGuides";
         }catch (Exception e){
-            return "error"+e.getMessage();
+            return "redirect:/addGuideCategory?error=" + e.getMessage();
         }
     }
 
