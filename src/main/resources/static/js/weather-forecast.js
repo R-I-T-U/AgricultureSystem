@@ -311,6 +311,16 @@ function updateForecastUI(forecastData) {
     `;
     forecastContainer.appendChild(forecastCard);
   });
+
+  // Prepare daily summary for impact analysis
+  const impactForecastData = forecastDays.map(day => ({
+    temp: { day: Math.round((Math.max(...day.temps) + Math.min(...day.temps)) / 2) },
+    humidity: day.humidity
+  }));
+
+  // Call the impact analysis function
+  renderImpactAnalysis(impactForecastData);
+
 }
 
 // Helper function to map OpenWeatherMap icons to Font Awesome icons
@@ -355,3 +365,76 @@ function loadAlerts() {
     </div>
   `;
 }
+
+const tabs = document.querySelectorAll(".impact-tab");
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    // Remove active class from all tabs
+    tabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+
+    const selectedCrop = tab.getAttribute("data-crop");
+    const impactCards = document.querySelectorAll(".impact-card");
+
+    impactCards.forEach(card => {
+      const crops = card.getAttribute("data-crops").split(",");
+      if (selectedCrop === "all" || crops.includes(selectedCrop)) {
+        card.style.display = "flex";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  });
+});
+
+function renderImpactAnalysis(forecastData) {
+  const impactContainer = document.getElementById("impactContainer");
+  impactContainer.innerHTML = "";
+
+  // Define thresholds for each crop
+  const cropThresholds = {
+    maize: { highTemp: 15, lowTemp: 10, highHumidity: 80 },
+    wheat: { highTemp: 30, lowTemp: 5, highHumidity: 85 },
+    potato: { highTemp: 28, lowTemp: 7, highHumidity: 90 },
+    tomato: { highTemp: 32, lowTemp: 12, highHumidity: 75 },
+    onion: { highTemp: 35, lowTemp: 10, highHumidity: 80 },
+    all: { highTemp: 35, lowTemp: 5, highHumidity: 85 }
+  };
+
+  // Get selected crop from active tab
+  const activeTab = document.querySelector(".impact-tab.active");
+  const selectedCrop = activeTab?.getAttribute("data-crop") || "all";
+  const { highTemp, lowTemp, highHumidity } = cropThresholds[selectedCrop] || cropThresholds["all"];
+
+  let showImpact = false;
+
+  for (const day of forecastData) {
+    const temp = day.temp?.day || 0;
+    const humidity = day.humidity || 0;
+
+    if (temp > highTemp || temp < lowTemp || humidity > highHumidity) {
+      showImpact = true;
+      break;
+    }
+  }
+
+  if (showImpact) {
+    // Show only cards related to selected crop
+    document.querySelectorAll(".impact-card").forEach(card => {
+      const crops = card.getAttribute("data-crops").split(",");
+      if (selectedCrop === "all" || crops.includes(selectedCrop)) {
+        card.style.display = "flex";
+        impactContainer.appendChild(card);
+      }
+    });
+  } else {
+    const safeMessage = document.createElement("div");
+    safeMessage.className = "impact-safe-message";
+    safeMessage.innerHTML = `
+      <div class="safe-icon"><i class="fas fa-check-circle"></i></div>
+      <div class="safe-text">Weather is favorable for <strong>${selectedCrop === "all" ? "all crops" : selectedCrop}</strong>. No significant issues expected.</div>
+    `;
+    impactContainer.appendChild(safeMessage);
+  }
+}
+

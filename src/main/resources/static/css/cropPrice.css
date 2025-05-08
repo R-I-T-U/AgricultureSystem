@@ -133,10 +133,3 @@ input:focus, select:focus {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
-
-footer {
-    text-align: center;
-    margin-top: 40px;
-    padding: 20px 0;
-    color: #666;
-}
