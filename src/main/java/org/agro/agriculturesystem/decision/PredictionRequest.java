@@ -28,7 +28,7 @@ public class PredictionRequest {
     private double TransportCost;
 
     @JsonProperty("Demand Indicator")
-    private int DemandIndicator;
+    private double DemandIndicator;
 
     public String getCrop() {
         return Crop;
@@ -94,11 +94,11 @@ public class PredictionRequest {
         TransportCost = transportCost;
     }
 
-    public int getDemandIndicator() {
+    public double getDemandIndicator() {
         return DemandIndicator;
     }
 
-    public void setDemandIndicator(int demandIndicator) {
+    public void setDemandIndicator(double demandIndicator) {
         DemandIndicator = demandIndicator;
     }
 }

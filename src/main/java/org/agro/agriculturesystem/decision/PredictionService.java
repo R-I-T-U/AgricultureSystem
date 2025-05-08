@@ -15,7 +15,7 @@ public class PredictionService {
 
     private DecisionTree decisionTree;
     private List<Map<String, Object>> historicalData;
-    private static final String CSV_FILE_PATH = "datasets/nepal_crop_price_data_2_years_weekly.csv";
+    private static final String CSV_FILE_PATH = "datasets/nepal_crop_prices_per_kg.csv";
 
     @PostConstruct
     public void init() {

@@ -89,12 +89,6 @@ public class DashboardController {
         return "plantDisease";
     }
 
-    @GetMapping("/cropPrice")
-    public String cropPrice(){
-        return "cropPrice";
-    }
-
-
     @GetMapping("/marketForecast")
     public String marketForecast(){
         return "market-forecast";
