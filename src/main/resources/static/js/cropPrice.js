@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
             date: new Date(formValues.date).toISOString().split('T')[0],
             holiday: 0,
             transportCost: safeParseFloat(formValues.transportCost, 5.0),
-            demandIndicator: safeParseInt(formValues.demandIndicator, 5)
+            demandIndicator: safeParseFloat(formValues.demandIndicator, 5)
         };
 
         console.log("Sending prediction request:", predictionData);
