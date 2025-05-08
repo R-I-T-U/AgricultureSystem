@@ -527,14 +527,30 @@
   .impact-description {
     line-height: 1.6;
   }
-  
-  .impact-severity {
+
+.impact-safe-message {
+  display: flex;
+  align-items: center;
+  background: #e6f4ea;
+  border: 1px solid #a5d6a7;
+  padding: 20px;
+  border-radius: 10px;
+  color: #2e7d32;
+  font-size: 1.1rem;
+  gap: 10px;
+}
+.safe-icon i {
+  font-size: 2rem;
+}
+
+
+.impact-severity {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-top: auto;
   }
-  
+
   .severity-label {
     font-size: 0.9rem;
     color: var(--weather-text-light);

@@ -78,151 +78,100 @@
       </div>
   </section>
 
-  <section class="weather-alerts-section">
-      <div class="container">
-          <h2>Weather Alerts</h2>
-          <div class="alerts-container" id="alertsContainer">
-              <!-- Alerts will be populated by JavaScript -->
-          </div>
-      </div>
-  </section>
-
   <section class="weather-impact-section">
       <div class="container">
           <h2>Weather Impact Analysis</h2>
           <div class="impact-tabs">
               <button class="impact-tab active" data-crop="all">All Crops</button>
-              <button class="impact-tab" data-crop="corn">Corn</button>
+              <button class="impact-tab" data-crop="maize">Maize</button>
               <button class="impact-tab" data-crop="wheat">Wheat</button>
-              <button class="impact-tab" data-crop="soybeans">Soybeans</button>
-              <button class="impact-tab" data-crop="vegetables">Vegetables</button>
+              <button class="impact-tab" data-crop="potato">Potato</button>
+              <button class="impact-tab" data-crop="tomato">Tomato</button>
+              <button class="impact-tab" data-crop="onion">Onion</button>
           </div>
           <div class="impact-container" id="impactContainer">
-              <!-- Impact analysis will be populated by JavaScript -->
-          </div>
-      </div>
-  </section>
-
-  <section class="weather-data-section">
-      <div class="container">
-          <div class="weather-data-header">
-              <h2>Historical Weather Data</h2>
-              <div class="date-range-selector">
-                  <label for="dateRange">Select Period:</label>
-                  <select id="dateRange">
-                      <option value="7">Last 7 Days</option>
-                      <option value="30" selected>Last 30 Days</option>
-                      <option value="90">Last 90 Days</option>
-                      <option value="365">Last Year</option>
-                  </select>
-              </div>
-          </div>
-          <div class="weather-charts">
-              <div class="chart-container">
-                  <h3>Temperature Trends</h3>
-                  <canvas id="temperatureChart"></canvas>
-              </div>
-              <div class="chart-container">
-                  <h3>Precipitation</h3>
-                  <canvas id="precipitationChart"></canvas>
-              </div>
-              <div class="chart-container">
-                  <h3>Growing Degree Days</h3>
-                  <canvas id="gddChart"></canvas>
-              </div>
-              <div class="chart-container">
-                  <h3>Soil Moisture</h3>
-                  <canvas id="soilMoistureChart"></canvas>
-              </div>
-          </div>
-      </div>
-  </section>
-
-  <section class="weather-maps-section">
-      <div class="container">
-          <h2>Weather Maps</h2>
-          <div class="maps-controls">
-              <div class="map-type-selector">
-                  <button class="map-type-btn active" data-map="precipitation">Precipitation</button>
-                  <button class="map-type-btn" data-map="temperature">Temperature</button>
-                  <button class="map-type-btn" data-map="wind">Wind</button>
-                  <button class="map-type-btn" data-map="humidity">Humidity</button>
-              </div>
-              <div class="map-time-slider">
-                  <label for="timeSlider">Forecast Time:</label>
-                  <input type="range" id="timeSlider" min="0" max="24" value="0" step="3">
-                  <span id="timeDisplay">Now</span>
-              </div>
-          </div>
-          <div class="weather-map-container">
-              <div id="weatherMap">
-                  <!-- Weather map will be displayed here -->
-                  <img src="/placeholder.svg?height=400&width=800" alt="Weather Map" class="placeholder-map">
-                  <div class="map-overlay">
-                      <div class="map-legend">
-                          <h4>Precipitation (mm)</h4>
-                          <div class="legend-gradient precipitation-gradient"></div>
-                          <div class="legend-values">
-                              <span>0</span>
-                              <span>5</span>
-                              <span>10</span>
-                              <span>25</span>
-                              <span>50+</span>
+                  <!-- Heat Stress Risk -->
+                  <div class="impact-card" data-crops="all,corn,vegetables,maize,tomato">
+                      <div class="impact-header">
+                          <div class="impact-icon">
+                              <i class="fas fa-temperature-high"></i>
                           </div>
+                          <div class="impact-title">Heat Stress Risk</div>
+                      </div>
+                      <div class="impact-description">
+                          Current high temperatures may cause heat stress in crops. Consider increasing irrigation frequency and applying shade cloth where possible.
+                      </div>
+                      <div class="impact-severity">
+                          <div class="severity-label">Impact Level:</div>
+                          <div class="severity-indicator">
+                              <div class="severity-fill medium"></div>
+                          </div>
+                          <div class="severity-value medium">Moderate</div>
                       </div>
                   </div>
-              </div>
-          </div>
-      </div>
-  </section>
 
-  <section class="weather-notifications-section">
-      <div class="container">
-          <h2>Custom Weather Notifications</h2>
-          <p class="section-description">Set up personalized alerts for specific weather conditions that affect your farm operations.</p>
-
-          <div class="notifications-container">
-              <div class="notification-settings">
-                  <h3>Alert Settings</h3>
-                  <form id="notificationForm">
-                      <div class="form-group">
-                          <label for="alertType">Alert Type</label>
-                          <select id="alertType" required>
-                              <option value="">Select Alert Type</option>
-                              <option value="frost">Frost Warning</option>
-                              <option value="precipitation">Precipitation</option>
-                              <option value="temperature">Temperature Threshold</option>
-                              <option value="wind">High Wind</option>
-                              <option value="humidity">Humidity Level</option>
-                          </select>
+                  <!-- Disease Pressure -->
+                  <div class="impact-card" data-crops="all,wheat,vegetables,tomato">
+                      <div class="impact-header">
+                          <div class="impact-icon">
+                              <i class="fas fa-disease"></i>
+                          </div>
+                          <div class="impact-title">Disease Pressure</div>
                       </div>
-                      <div class="form-group">
-                          <label for="thresholdValue">Threshold Value</label>
-                          <input type="number" id="thresholdValue" placeholder="Enter value" required>
-                          <span id="thresholdUnit">°C</span>
+                      <div class="impact-description">
+                          Humid conditions increase risk of fungal diseases. Monitor crops closely and consider preventative fungicide application.
                       </div>
-                      <div class="form-group">
-                          <label for="notificationMethod">Notification Method</label>
-                          <select id="notificationMethod" required>
-                              <option value="email">Email</option>
-                              <option value="sms">SMS</option>
-                              <option value="app">App Notification</option>
-                          </select>
-                      </div>
-                      <button type="submit" class="btn btn-primary">Save Alert</button>
-                  </form>
-              </div>
-              <div class="active-notifications">
-                  <h3>Active Alerts</h3>
-                  <div class="notifications-list" id="notificationsList">
-                      <!-- Active notifications will be populated by JavaScript -->
-                      <div class="empty-notifications">
-                          <i class="fas fa-bell-slash"></i>
-                          <p>No active alerts. Set up an alert to get started.</p>
+                      <div class="impact-severity">
+                          <div class="severity-label">Impact Level:</div>
+                          <div class="severity-indicator">
+                              <div class="severity-fill high"></div>
+                          </div>
+                          <div class="severity-value high">High</div>
                       </div>
                   </div>
+
+                  <!-- Irrigation Needs -->
+                  <div class="impact-card" data-crops="all,corn,soybeans,vegetables,maize,potato">
+                      <div class="impact-header">
+                          <div class="impact-icon">
+                              <i class="fas fa-tint"></i>
+                          </div>
+                          <div class="impact-title">Irrigation Needs</div>
+                      </div>
+                      <div class="impact-description">
+                          Soil moisture levels are adequate but expected to decline with forecasted heat. Plan irrigation accordingly.
+                      </div>
+                      <div class="impact-severity">
+                          <div class="severity-label">Impact Level:</div>
+                          <div class="severity-indicator">
+                              <div class="severity-fill low"></div>
+                          </div>
+                          <div class="severity-value low">Low</div>
+                      </div>
+                  </div>
+
+                  <!-- Harvest Conditions -->
+                  <div class="impact-card" data-crops="all,wheat,onion">
+                      <div class="impact-header">
+                          <div class="impact-icon">
+                              <i class="fas fa-tractor"></i>
+                          </div>
+                          <div class="impact-title">Harvest Conditions</div>
+                      </div>
+                      <div class="impact-description">
+                          Favorable conditions for harvest operations.
+                      </div>
+                      <div class="impact-severity">
+                          <div class="severity-label">Impact Level:</div>
+                          <div class="severity-indicator">
+                              <div class="severity-fill low"></div>
+                          </div>
+                          <div class="severity-value low">Low</div>
+                      </div>
+                  </div>
+
               </div>
-          </div>
+
       </div>
   </section>
 
