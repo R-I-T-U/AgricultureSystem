@@ -39,7 +39,7 @@ public class UserService {
             String name = userDTO.getName();
             String email = userDTO.getEmail();
             String password = userDTO.getPassword();
-            String confirmPassword = userDTO.getConfirmPassword();
+//            String confirmPassword = userDTO.getConfirmPassword();
 
             if (!name.matches("^[A-Za-z]{2}[A-Za-z ]*$")) {
                 throw new RuntimeException("Invalid name!");
@@ -57,9 +57,9 @@ public class UserService {
                 throw new RuntimeException("Password must be at least 6 characters long, contain at least 1 uppercase letter, 1 lowercase letter, 1 number, 1 special character, and no white spaces.");
             }
 
-            if (!password.equals(confirmPassword)) {
-                throw new RuntimeException("Password and Confirm Password do not match!");
-            }
+//            if (!password.equals(confirmPassword)) {
+//                throw new RuntimeException("Password and Confirm Password do not match!");
+//            }
 
             User user = new User();
             user.setName(userDTO.getName());
@@ -136,7 +136,7 @@ public class UserService {
         String name = userDTO.getName();
         String email = userDTO.getEmail();
         String password = userDTO.getPassword();
-        String confirmPassword = userDTO.getConfirmPassword();
+//        String confirmPassword = userDTO.getConfirmPassword();
 
         if (!name.matches("^[A-Za-z]{2}[A-Za-z ]*$")) {
             throw new RuntimeException("Invalid name!");
@@ -154,9 +154,9 @@ public class UserService {
             throw new RuntimeException("Password must be at least 6 characters long, contain at least 1 uppercase letter, 1 lowercase letter, 1 number, 1 special character, and no white spaces.");
         }
 
-        if (!password.equals(confirmPassword)) {
-            throw new RuntimeException("Password and Confirm Password do not match!");
-        }
+//        if (!password.equals(confirmPassword)) {
+//            throw new RuntimeException("Password and Confirm Password do not match!");
+//        }
 
 
         user.setName(userDTO.getName());
