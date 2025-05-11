@@ -68,7 +68,7 @@
                         <span class="guide-category" th:text="${fguide.category}"></span>
                         <h3 th:text="${fguide.title}"></h3>
                         <p th:text="${fguide.excerpt}"></p>
-                        <a href="guide-spring-planting.html" class="btn btn-primary">Read Guide</a>
+                        <a th:href="@{'/guide/' + ${fguide.slug}}" class="btn btn-primary">Read Guide</a>
                     </div>
                 </div>
             </div>
