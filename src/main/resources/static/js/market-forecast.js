@@ -5,9 +5,25 @@ document.addEventListener('DOMContentLoaded', function() {
     const predictionForm = document.getElementById('predictionForm');
     const predictionResult = document.getElementById('predictionResult');
     const loadingSpinner = document.getElementById('loadingSpinner');
+    const predictBtn = document.getElementById('predictBtn');
 
     predictionForm.addEventListener('submit', function(e) {
         e.preventDefault();
+
+        const isLoggedIn = document.getElementById('isLoggedIn').value === "true";
+        if (!isLoggedIn) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Hold on!',
+                text: 'Please login to predict prices.',
+                confirmButtonText: 'Login Now',
+                confirmButtonColor: '#3085d6',
+                footer: '<a href="/login">Click here to login</a>'
+            });
+            return;
+        }
+
+
         loadingSpinner.style.display = 'flex';
 
         // Get all form values

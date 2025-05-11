@@ -13,6 +13,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -73,6 +74,14 @@ public class DashboardController {
 
         return "guides";
     }
+
+    @GetMapping("/guide/{slug}")
+    public String readGuide(@PathVariable String slug, Model model) {
+        FarmGuide guide = farmGuideService.getFarmGuideBySlug(slug);
+        model.addAttribute("guide", guide);
+        return "readGuide";
+    }
+
 
     @GetMapping("/machinery")
     public String farmMachinery(){
