@@ -41,8 +41,8 @@ public class FarmGuide {
     @JoinColumn(name = "author_id")
     private User authorId;
 
-    @Column(name = "view_count")
-    private int viewCount;
+//    @Column(name = "view_count")
+//    private int viewCount;
 
     @Column(name = "meta_title")
     private String metaTitle;

@@ -123,18 +123,19 @@ public class AuthController {
         }
     }
 
-    @DeleteMapping("/deleteUser/{id}")
-    public ResponseEntity<String> deleteUser(@PathVariable int id, HttpSession session) {
-        try {
-            if (session.getAttribute("userId") == null || !"admin".equals(session.getAttribute("role"))) {
-                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error");
-            }
+//    @DeleteMapping("/deleteUser/{id}")
+//    public ResponseEntity<String> softDeleteUser(@PathVariable int id, HttpSession session) {
+//        try {
+//            if (session.getAttribute("userId") == null || !"admin".equals(session.getAttribute("role"))) {
+//                return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Access denied");
+//            }
+//
+//            userService.softDeleteUserById(id);
+//            return ResponseEntity.ok("User deactivated (soft deleted) successfully");
+//        } catch (Exception e) {
+//            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error: " + e.getMessage());
+//        }
+//    }
 
-            userService.deleteUserById(id);
-            return ResponseEntity.ok("User deleted successfully");
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error: " + e.getMessage());
-        }
-    }
 
 }

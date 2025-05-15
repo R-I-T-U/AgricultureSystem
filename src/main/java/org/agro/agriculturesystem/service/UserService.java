@@ -168,14 +168,17 @@ public class UserService {
         userRepository.save(user);
     }
 
-    @Transactional
-    public void deleteUserById(int id) throws Exception {
-        if (!userRepository.existsById(id)) {
-            throw new Exception("User not found");
-        }
-        userRepository.deleteById(id);
-    }
+//    @Transactional
+//    public void deleteUserById(int id) throws Exception {
+//        if (!userRepository.existsById(id)) {
+//            throw new Exception("User not found");
+//        }
+//        userRepository.deleteById(id);
+//    }
 
+//    public void softDeleteUserById(int id) {
+//        userRepository.softDeleteById(id);
+//    }
 
     public User getUserById(int id) {
         return userRepository.findById(id).orElseThrow(() -> new RuntimeException("user not found with id: " + id));

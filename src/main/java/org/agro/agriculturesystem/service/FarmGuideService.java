@@ -106,7 +106,7 @@ public class FarmGuideService {
             farmGuide.setFeatured(isFeatured);
 
             farmGuide.setStatus(FarmGuide.GuideStatus.valueOf(farmGuideDTO.getStatus()));
-            farmGuide.setViewCount(0);
+//            farmGuide.setViewCount(0);
             farmGuide.setCreatedAt(LocalDateTime.now());
             farmGuide.setUpdatedAt(LocalDateTime.now());
 
@@ -212,7 +212,7 @@ public class FarmGuideService {
         guide.setCategory(dto.getCategory());
         guide.setSubcategory(dto.getSubcategory());
         guide.setAuthorId(dto.getAuthorId());// session bata
-        guide.setViewCount(dto.getViewCount());
+//        guide.setViewCount(dto.getViewCount());
         guide.setMetaTitle(dto.getMetaTitle());
         guide.setMetaDescription(dto.getMetaDescription());
         guide.setUpdatedAt(LocalDateTime.now());

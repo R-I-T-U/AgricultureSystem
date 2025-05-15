@@ -170,7 +170,7 @@
                 <th>Role</th>
                 <th>Joined Date</th>
 <!--                <th>Status</th>-->
-                <th>Actions</th>
+<!--                <th>Actions</th>-->
               </tr>
             </thead>
             <tbody>
@@ -180,16 +180,16 @@
                 <td th:text="${u.role}"></td>
                 <td th:text="${#temporals.format(u.joinedDate, 'MMM dd, yyyy')}"></td>
 <!--                <td><span class="admin-status active">Active</span></td>-->
-                <td>
-                  <div class="admin-table-actions" th:if="${u.role != 'admin'}">
-                    <a class="admin-table-action edit" th:onclick="'editUser('+${u.id}+')'">
-                      <i class="fas fa-edit"></i>
-                    </a>
-                    <a class="admin-table-action edit" th:onclick="'deleteUser('+${u.id}+')'">
-                    <i class="fas fa-trash-alt"></i>
-                    </a>
-                  </div>
-                </td>
+<!--                <td>-->
+<!--                  <div class="admin-table-actions" th:if="${u.role != 'admin'}">-->
+<!--                    <a class="admin-table-action edit" th:onclick="'editUser('+${u.id}+')'">-->
+<!--                      <i class="fas fa-edit"></i>-->
+<!--                    </a>-->
+<!--                    <a class="admin-table-action edit" th:onclick="'deleteUser('+${u.id}+')'">-->
+<!--                    <i class="fas fa-trash-alt"></i>-->
+<!--                    </a>-->
+<!--                  </div>-->
+<!--                </td>-->
               </tr>
 
             </tbody>
