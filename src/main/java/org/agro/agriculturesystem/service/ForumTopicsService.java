@@ -40,12 +40,12 @@ public class ForumTopicsService {
     public ForumTopics createForumTopic(ForumTopicsDTO dto) {
         String title = dto.getTitle();
         String content = dto.getContent();
-//        String tags = dto.getTags();
+        String tags = dto.getTags();
 
         if (topicsRepo.findByTitle(dto.getTitle()).isPresent()) {
             throw new IllegalArgumentException("Topic title must be unique");
         }
-        // === VALIDATIONS ===
+
         if (title == null || title.trim().length() < 5 || !title.matches("^[A-Za-z0-9 ,.\\-!?']{5,100}$")) {
             throw new IllegalArgumentException("Invalid title. It must be 5–100 characters long and can include letters, numbers, basic punctuation, and spaces.");
         }
@@ -54,9 +54,9 @@ public class ForumTopicsService {
             throw new IllegalArgumentException("Content must be at least 10 characters long.");
         }
 
-//        if (tags != null && !tags.matches("^[a-zA-Z0-9,\\- ]{0,100}$")) {
-//            throw new IllegalArgumentException("Tags can only contain letters, numbers, commas, hyphens, and spaces.");
-//        }
+        if (tags != null && !tags.matches("^[a-zA-Z0-9,\\- ]{0,100}$")) {
+            throw new IllegalArgumentException("Tags can only contain letters, numbers, commas, hyphens, and spaces.");
+        }
 
         ForumCategory category = catRepo.findById(dto.getCategoryId())
                 .orElseThrow(() -> new IllegalArgumentException("Invalid category ID"));
@@ -82,54 +82,54 @@ public class ForumTopicsService {
         return topicsRepo.findById(id);
     }
 
-    public Optional<ForumTopics> getTopicBySlug(String slug) {
+    public ForumTopics getTopicBySlug(String slug) {
         return topicsRepo.findBySlug(slug);
     }
 
     public Page<ForumTopics> getAllTopics(Pageable pageable) {
         return topicsRepo.findAll(pageable);
     }
-
-    @Transactional
-    public ForumTopics updateTopic(Long id, ForumTopicsDTO dto) {
-        ForumTopics existing = topicsRepo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Topic not found"));
-
-        if (dto.getTitle() != null) {
-            String title = dto.getTitle().trim();
-            if (title.length() < 5 || !title.matches("^[A-Za-z0-9 ,.\\-!?']{5,100}$")) {
-                throw new IllegalArgumentException("Invalid title. Must be 5–100 characters and contain only letters, numbers, punctuation, and spaces.");
-            }
-
-            if (!title.equalsIgnoreCase(existing.getTitle()) &&
-                    topicsRepo.findByTitle(title).isPresent()) {
-                throw new IllegalArgumentException("Another topic with this title already exists.");
-            }
-
-            existing.setTitle(title);
-            existing.setSlug(generateSlug(title));
-        }
-        if (dto.getContent() != null) {
-            String content = dto.getContent().trim();
-            if (content.length() < 10) {
-                throw new IllegalArgumentException("Content must be at least 10 characters long.");
-            }
-            existing.setContent(content);
-        }
-//        if (dto.getTags() != null) existing.setTags(dto.getTags());
 //
-//        if (dto.getTags() != null) {
-//            String tags = dto.getTags().trim();
-//            if (!tags.matches("^[a-zA-Z0-9,\\- ]{0,100}$")) {
-//                throw new IllegalArgumentException("Tags can only contain letters, numbers, commas, hyphens, and spaces.");
+//    @Transactional
+//    public ForumTopics updateTopic(Long id, ForumTopicsDTO dto) {
+//        ForumTopics existing = topicsRepo.findById(id)
+//                .orElseThrow(() -> new RuntimeException("Topic not found"));
+//
+//        if (dto.getTitle() != null) {
+//            String title = dto.getTitle().trim();
+//            if (title.length() < 5 || !title.matches("^[A-Za-z0-9 ,.\\-!?']{5,100}$")) {
+//                throw new IllegalArgumentException("Invalid title. Must be 5–100 characters and contain only letters, numbers, punctuation, and spaces.");
 //            }
-//            existing.setTags(tags);
+//
+//            if (!title.equalsIgnoreCase(existing.getTitle()) &&
+//                    topicsRepo.findByTitle(title).isPresent()) {
+//                throw new IllegalArgumentException("Another topic with this title already exists.");
+//            }
+//
+//            existing.setTitle(title);
+//            existing.setSlug(generateSlug(title));
 //        }
-        return topicsRepo.save(existing);
-    }
-
-    @Transactional
-    public void deleteTopic(Long id) {
-        topicsRepo.deleteById(id);
-    }
+//        if (dto.getContent() != null) {
+//            String content = dto.getContent().trim();
+//            if (content.length() < 10) {
+//                throw new IllegalArgumentException("Content must be at least 10 characters long.");
+//            }
+//            existing.setContent(content);
+//        }
+////        if (dto.getTags() != null) existing.setTags(dto.getTags());
+////
+////        if (dto.getTags() != null) {
+////            String tags = dto.getTags().trim();
+////            if (!tags.matches("^[a-zA-Z0-9,\\- ]{0,100}$")) {
+////                throw new IllegalArgumentException("Tags can only contain letters, numbers, commas, hyphens, and spaces.");
+////            }
+////            existing.setTags(tags);
+////        }
+//        return topicsRepo.save(existing);
+//    }
+//
+//    @Transactional
+//    public void deleteTopic(Long id) {
+//        topicsRepo.deleteById(id);
+//    }
 }

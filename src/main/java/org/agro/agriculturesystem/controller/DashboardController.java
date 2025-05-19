@@ -114,11 +114,21 @@ public class DashboardController {
         List<ForumCategory> forumCategories = forumCatService.getAllCategories();
         model.addAttribute("fcategories", forumCategories);
 
-        // Get paginated topics
         Page<ForumTopics> forumTopicsPage = forumTopicsService.getAllTopics(pageable);
         model.addAttribute("topicsPage", forumTopicsPage);
 
         return "forum";
+    }
+
+    @GetMapping("/forum/{slug}")
+    public String readforumTopic(@PathVariable String slug, Model model, HttpSession session){
+        if (session.getAttribute("userId") == null) {
+            return "redirect:/login";
+        }
+        ForumTopics forumTopic = forumTopicsService.getTopicBySlug(slug);
+        model.addAttribute("forumTopic", forumTopic);
+
+        return "forum-topic";
     }
 
     @GetMapping("/register")

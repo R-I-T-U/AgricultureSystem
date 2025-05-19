@@ -76,28 +76,25 @@
 
             <div class="forum-topics">
                 <div class="topic-card" th:each="topic : ${topicsPage.content}">
-
+                    <a th:href="@{'/forum/' + ${topic.slug}}">
                     <div class="topic-info">
                         <h3 th:text="${topic.title}"></h3>
                         <div class="topic-meta">
-                            <span class="author"><i class="fas fa-user"></i> John Farmer</span>
+                            <span class="author"><i class="fas fa-user"></i><span th:text="${topic.author.name}"></span></span>
                             <span class="date"><i class="fas fa-calendar"></i>
                                 <span th:text="${#temporals.format(topic.updatedAt, 'MMMM dd, yyyy')}">Date</span></span>
                             <span class="replies">
-            <i class="fas fa-comments"></i>
-            <span th:text="${topic.replyCount}">15</span> &nbsp; Replies
-        </span>
+                                <i class="fas fa-comments"></i>
+                                <span th:text="${topic.replyCount}">15</span> &nbsp; Replies
+                            </span>
                         </div>
                         <p class="topic-preview" th:text="${topic.content}"></p>
                     </div>
-<!--                    <div class="topic-tags">-->
-<!--                        <span class="tag">Wheat</span>-->
-<!--                        <span class="tag">Drought</span>-->
-<!--                        <span class="tag">Irrigation</span>-->
-<!--                    </div>-->
+                    <div class="topic-tags" th:if="${!#lists.isEmpty(topic.tags)}">
+                        <span th:each="tag : ${topic.tags.split(',')}" class="tag" th:text="${tag}"></span>
+                    </div>
+                    </a>
                 </div>
-
-
             </div>
 
             <div class="pagination">
@@ -184,7 +181,6 @@
             <span class="close-modal">&times;</span>
             <h2>Create New Topic</h2>
             <form id="newTopicForm">
-                <!-- Remove th:action as we're handling via JavaScript -->
                 <div class="form-group">
                     <label for="topicTitle">Title*</label>
                     <input type="text" id="topicTitle" name="title" required
@@ -209,8 +205,7 @@
 
                 <div class="form-group">
                     <label for="topicTags">Tags (comma separated)</label>
-                    <input type="text" id="topicTags" name="tags"
-                           placeholder="e.g., corn, irrigation, organic">
+                    <input type="text" id="topicTags" name="tags" placeholder="e.g., corn, irrigation, organic">
                 </div>
 
                 <div class="form-actions">

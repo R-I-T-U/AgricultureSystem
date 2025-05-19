@@ -45,18 +45,15 @@ public class ForumTopics {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime updatedAt;
 
+    private String tags;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "category_id")
     private ForumCategory category;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "author_id")
+    @ManyToOne
+    @JoinColumn(name = "author_id", referencedColumnName = "id")
     private User author;
-
-    @ElementCollection
-    @CollectionTable(name = "topic_tags", joinColumns = @JoinColumn(name = "topic_id"))
-    @Column(name = "tag")
-    private Set<String> tags = new HashSet<>();
 
     @PrePersist
     protected void onCreate() {
@@ -70,4 +67,5 @@ public class ForumTopics {
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
+
 }

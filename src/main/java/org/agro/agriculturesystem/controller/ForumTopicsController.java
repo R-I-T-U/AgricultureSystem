@@ -57,32 +57,27 @@ public class ForumTopicsController {
         return ResponseEntity.of(forumTopicsService.getTopicById(id));
     }
 
-    @GetMapping("/slug/{slug}")
-    public ResponseEntity<ForumTopics> getTopicBySlug(@PathVariable String slug) {
-        return ResponseEntity.of(forumTopicsService.getTopicBySlug(slug));
-    }
-
     @GetMapping
     public ResponseEntity<Page<ForumTopics>> getAllTopics(Pageable pageable) {
         return ResponseEntity.ok(forumTopicsService.getAllTopics(pageable));
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<?> updateTopic(
-            @PathVariable Long id,
-            @RequestBody ForumTopicsDTO dto) {
-        try {
-            ForumTopics updated = forumTopicsService.updateTopic(id, dto);
-            return ResponseEntity.ok(updated);
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("error", e.getMessage()));
-        }
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteTopic(@PathVariable Long id) {
-        forumTopicsService.deleteTopic(id);
-        return ResponseEntity.noContent().build();
-    }
+//    @PutMapping("/{id}")
+//    public ResponseEntity<?> updateTopic(
+//            @PathVariable Long id,
+//            @RequestBody ForumTopicsDTO dto) {
+//        try {
+//            ForumTopics updated = forumTopicsService.updateTopic(id, dto);
+//            return ResponseEntity.ok(updated);
+//        } catch (RuntimeException e) {
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+//                    .body(Map.of("error", e.getMessage()));
+//        }
+//    }
+//
+//    @DeleteMapping("/{id}")
+//    public ResponseEntity<Void> deleteTopic(@PathVariable Long id) {
+//        forumTopicsService.deleteTopic(id);
+//        return ResponseEntity.noContent().build();
+//    }
 }
