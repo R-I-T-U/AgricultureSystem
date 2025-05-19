@@ -34,9 +34,6 @@ async function handleSubmit(e) {
                 content: document.getElementById('topicContent').value,
                 categoryId: parseInt(document.getElementById('topicCategory').value),
                 tags: document.getElementById('topicTags').value
-                    .split(',')
-                    .map(tag => tag.trim())
-                    .filter(tag => tag)
             })
         });
 

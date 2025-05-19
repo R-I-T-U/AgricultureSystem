@@ -16,7 +16,7 @@ public class ForumTopicsDTO {
     private Integer replyCount;
     private int categoryId;
     private int authorId;
-    private Set<String> tags;
+    private String tags;
     private LocalDateTime updatedAt;
 
 }
