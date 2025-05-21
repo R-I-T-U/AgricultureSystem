@@ -15,7 +15,7 @@ public class FarmGuideDTO {
     private MultipartFile featuredImage;
     private String category;
     private String subcategory;
-    private User authorId;
+    private int authorId;
 //    private Integer viewCount = 0;
     private String metaTitle;
     private String metaDescription;

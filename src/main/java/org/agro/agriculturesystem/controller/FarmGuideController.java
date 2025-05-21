@@ -1,5 +1,6 @@
 package org.agro.agriculturesystem.controller;
 
+import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.dto.FarmGuideDTO;
 import org.agro.agriculturesystem.model.FarmGuide;
 import org.agro.agriculturesystem.service.FarmGuideService;
@@ -17,9 +18,11 @@ public class FarmGuideController {
     private FarmGuideService farmGuideService;
 
     @PostMapping(value = "/createFarmGuide")
-    public String createFarmGuide(@ModelAttribute("farmGuide") FarmGuideDTO farmGuideDTO) {
+    public String createFarmGuide(@ModelAttribute("farmGuide") FarmGuideDTO farmGuideDTO, HttpSession session) {
         try{
-            farmGuideService.addFarmGuide(farmGuideDTO);
+            Integer userId = (Integer) session.getAttribute("userId");
+
+            farmGuideService.addFarmGuide(farmGuideDTO, userId);
             return "redirect:/adminGuides";
         }catch (Exception e){
             return "redirect:/adminGuides?error=" + e.getMessage();
@@ -45,9 +48,13 @@ public class FarmGuideController {
     }
 
     @PostMapping("/updateFarmGuide/{id}")
-    public String updateFarmGuideById(@PathVariable int id, @ModelAttribute("guide") FarmGuideDTO farmGuideDTO) {
+    public String updateFarmGuideById(@PathVariable int id, @ModelAttribute("guide") FarmGuideDTO farmGuideDTO, HttpSession session) {
         try{
-            farmGuideService.updateFarmGuide(farmGuideDTO, id);
+            Integer userId = (Integer) session.getAttribute("userId");
+
+            farmGuideService.addFarmGuide(farmGuideDTO, userId);
+
+            farmGuideService.updateFarmGuide(farmGuideDTO, id, userId);
             return "redirect:/adminGuides";
         }catch (Exception e){
             return "redirect:/adminGuides?error=" + e.getMessage();

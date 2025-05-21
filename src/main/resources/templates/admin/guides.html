@@ -263,7 +263,7 @@
               <tr th:each="guide: ${guides}">
                 <td th:text="${guide.title}"></td>
                 <td th:text="${guide.category}"></td>
-                <td>author name</td>
+<!--                <td th:text="${guide.author.name}"></td>-->
 
                 <td th:text="${#temporals.format(guide.createdAt, 'MMMM d, yyyy')}"></td>
 <!--                <td th:text="${guide.viewCount}"></td>-->

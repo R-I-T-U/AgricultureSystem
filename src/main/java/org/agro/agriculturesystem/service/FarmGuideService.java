@@ -4,8 +4,6 @@ import jakarta.persistence.EntityNotFoundException;
 import org.agro.agriculturesystem.dto.FarmGuideDTO;
 import org.agro.agriculturesystem.model.FarmGuide;
 import org.agro.agriculturesystem.repository.FarmGuideRepo;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -29,7 +27,7 @@ public class FarmGuideService {
     private FarmGuideRepo farmGuideRepo;
 
     @Transactional
-    public FarmGuide addFarmGuide(FarmGuideDTO farmGuideDTO) {
+    public FarmGuide addFarmGuide(FarmGuideDTO farmGuideDTO, Integer userId) {
         try {
             // Title
             String title = farmGuideDTO.getTitle();
@@ -72,15 +70,12 @@ public class FarmGuideService {
                 throw new IllegalArgumentException("Meta description must be 10-200 characters and contain only valid characters.");
             }
 
-            // Author
-            if (farmGuideDTO.getAuthorId() == null) {
-                throw new IllegalArgumentException("Author ID is required.");
-            }
-
             // Featured Image
             if (farmGuideDTO.getFeaturedImage() == null || farmGuideDTO.getFeaturedImage().isEmpty()) {
                 throw new IllegalArgumentException("Featured image is required.");
             }
+
+
 
             FarmGuide farmGuide = new FarmGuide();
             farmGuide.setTitle(farmGuideDTO.getTitle());
@@ -89,7 +84,7 @@ public class FarmGuideService {
             farmGuide.setContent(farmGuideDTO.getContent());
             farmGuide.setCategory(farmGuideDTO.getCategory());
             farmGuide.setSubcategory(farmGuideDTO.getSubcategory());
-            farmGuide.setAuthorId(farmGuideDTO.getAuthorId());
+            farmGuide.setAuthorId(userId);
             farmGuide.setMetaTitle(farmGuideDTO.getMetaTitle());
             farmGuide.setMetaDescription(farmGuideDTO.getMetaDescription());
             farmGuide.setKeywords(farmGuideDTO.getKeywords());
@@ -143,7 +138,7 @@ public class FarmGuideService {
     }
 
     @Transactional
-    public void updateFarmGuide(FarmGuideDTO dto, int id) {
+    public void updateFarmGuide(FarmGuideDTO dto, int id, Integer userId) {
         FarmGuide guide = farmGuideRepo.findById(id).orElseThrow(() -> new RuntimeException("Guide not found"));
 
         // === VALIDATIONS ===
@@ -179,10 +174,6 @@ public class FarmGuideService {
             throw new IllegalArgumentException("Invalid status. Allowed values: draft, published, pending_review");
         }
 
-        if (dto.getAuthorId() == null) {
-            throw new IllegalArgumentException("Author ID is required.");
-        }
-
         // === UPDATING FIELDS AFTER VALIDATION ===
         if (dto.getFeaturedImage() != null && !dto.getFeaturedImage().isEmpty()) {
             String newImageFileName = saveImage(dto.getFeaturedImage());
@@ -200,7 +191,7 @@ public class FarmGuideService {
         guide.setContent(dto.getContent());
         guide.setCategory(dto.getCategory());
         guide.setSubcategory(dto.getSubcategory());
-        guide.setAuthorId(dto.getAuthorId());// session bata
+        guide.setAuthorId(userId);
 //        guide.setViewCount(dto.getViewCount());
         guide.setMetaTitle(dto.getMetaTitle());
         guide.setMetaDescription(dto.getMetaDescription());
