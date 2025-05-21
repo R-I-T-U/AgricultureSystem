@@ -110,8 +110,7 @@ public class AuthController {
                 return "redirect:/adminLogin?error=Unauthorized access";
             }
 
-            if (userDTO.getEmail() == null || userDTO.getEmail().trim().isEmpty() ||
-                    userDTO.getName() == null || userDTO.getName().trim().isEmpty()) {
+            if (userDTO.getEmail() == null || userDTO.getEmail().trim().isEmpty() || userDTO.getName() == null || userDTO.getName().trim().isEmpty()) {
                 model.addAttribute("error-message", "All fields are required");
                 return "redirect:/users";
             }
