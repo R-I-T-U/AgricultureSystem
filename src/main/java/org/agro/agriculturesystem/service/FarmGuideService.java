@@ -25,13 +25,6 @@ import java.util.List;
 @Service
 public class FarmGuideService {
 
-    //    logger instance for the GuideCategoryService class using the SLF4J (Simple Logging Facade for Java) logging framework.
-//    Helps with debugging, auditing, and monitoring application behavior.
-//    SLF4J's factory method to create a logger for the specified class (GuideCategoryService.class).
-//    The logger will automatically identify the class name in log messages.
-
-    private static final Logger log = LoggerFactory.getLogger(FarmGuideService.class);
-
     @Autowired
     private FarmGuideRepo farmGuideRepo;
 
@@ -141,12 +134,8 @@ public class FarmGuideService {
    @Transactional
     public void deleteFarmGuide(int id) {
        FarmGuide f = farmGuideRepo.findById(id).orElseThrow(() -> new EntityNotFoundException("FarmGuide not found with id: " + id));
-       try{
-           farmGuideRepo.delete(f);
-           log.info("");
-       }catch (Exception e) {
-           log.error("Error deleting guide ID: {}", id, e);
-       }
+       farmGuideRepo.delete(f);
+
     }
 
     public FarmGuide getFarmGuideById(int id) {

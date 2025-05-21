@@ -27,7 +27,7 @@ public class AuthController {
     public String registerUser(@ModelAttribute("user") UserDTO userDTO) {
         try {
             userService.registerUser(userDTO);
-            return "index";
+            return "login";
         } catch (Exception e) {
             return "redirect:/register?error=" + e.getMessage();
         }
