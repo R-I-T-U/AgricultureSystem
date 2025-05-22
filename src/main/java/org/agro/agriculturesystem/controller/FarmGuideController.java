@@ -51,9 +51,6 @@ public class FarmGuideController {
     public String updateFarmGuideById(@PathVariable int id, @ModelAttribute("guide") FarmGuideDTO farmGuideDTO, HttpSession session) {
         try{
             Integer userId = (Integer) session.getAttribute("userId");
-
-            farmGuideService.addFarmGuide(farmGuideDTO, userId);
-
             farmGuideService.updateFarmGuide(farmGuideDTO, id, userId);
             return "redirect:/adminGuides";
         }catch (Exception e){
