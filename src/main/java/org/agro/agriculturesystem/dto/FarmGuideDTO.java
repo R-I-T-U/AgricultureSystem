@@ -25,4 +25,6 @@ public class FarmGuideDTO {
     private int featuredPosition = 1;
     private String status;
     private String keywords;
+    private String sourceUrl;
+    private String sourceName;
 }

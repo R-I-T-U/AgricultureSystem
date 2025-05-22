@@ -252,7 +252,7 @@
               <tr>
                 <th>Title</th>
                 <th>Category</th>
-                <th>Author</th>
+                <th>Source</th>
                 <th>Published Date</th>
 <!--                <th>Views</th>-->
                 <th>Status</th>
@@ -263,7 +263,7 @@
               <tr th:each="guide: ${guides}">
                 <td th:text="${guide.title}"></td>
                 <td th:text="${guide.category}"></td>
-<!--                <td th:text="${guide.author.name}"></td>-->
+                <td th:text="${guide.sourceName}"></td>
 
                 <td th:text="${#temporals.format(guide.createdAt, 'MMMM d, yyyy')}"></td>
 <!--                <td th:text="${guide.viewCount}"></td>-->
@@ -474,9 +474,19 @@
             </select>
           </div>
           </div>
+          <div class="same-row">
+          <div class="admin-form-group">
+            <label for="sourceName">Source name</label>
+            <input type="text" id="sourceName" name="sourceName">
+          </div>
+          <div class="admin-form-group">
+            <label for="sourceUrl">Source url</label>
+            <input type="text" id="sourceUrl" name="sourceUrl">
+          </div>
           <div class="admin-form-group">
             <label for="keywords">Keywords</label>
             <input type="text" id="keywords" name="keywords">
+          </div>
           </div>
           <div class="admin-form-group">
             <label>Is Featured?</label>
@@ -508,10 +518,10 @@
           <div class="guide-header">
             <h1 id="readGuideTitle"></h1>
             <div class="guide-header-meta">
-              <div class="guide-author">
-                <div class="author-avatar" style="background-image: url('/placeholder.svg?height=100&width=100')"></div>
-                <span>By <span id="readGuideAuthor">Admin</span></span>
-              </div>
+<!--              <div class="guide-author">-->
+<!--                <div class="author-avatar" style="background-image: url('/placeholder.svg?height=100&width=100')"></div>-->
+<!--                <span>By <span id="readGuideAuthor">Admin</span></span>-->
+<!--              </div>-->
               <div class="guide-date">
                 <i class="fas fa-calendar-alt"></i>
                 <span id="readGuideDate"></span>
@@ -699,6 +709,8 @@
       fetch(`/getFarmGuide/${id}`)
               .then(res => res.json())
               .then(data => {
+                document.getElementById('addGuideForm').reset();
+
                 document.getElementById('title').value = data.title;
                 document.getElementById('excerpt').value = data.excerpt;
                 document.getElementById('content').value = data.content;
@@ -706,23 +718,23 @@
                 document.getElementById('subcategory').value = data.subcategory;
                 document.getElementById('status').value = data.status;
                 document.getElementById('keywords').value = data.keywords;
+                document.getElementById('sourceName').value = data.sourceName;
+                document.getElementById('sourceUrl').value = data.sourceUrl;
                 document.getElementById('editFarmId').value = data.id;
 
                 const featuredValue = data.featured ? "true" : "false";
                 document.querySelector(`input[name="featured"][value="${featuredValue}"]`).checked = true;
 
-                const slug = generateSlug(data.title);
-                document.getElementById('slug').value = slug;
-
-
-                // Change form action to update endpoint
                 const form = document.getElementById('addGuideForm');
-                form.action = `/updateFarmGuide/${id}`;
+                form.action = `/updateFarmGuide/${data.id}`;
+                form.method = "POST";
 
-                // Show modal
                 document.getElementById('addGuideModal').style.display = 'block';
               })
-              .catch(err => alert("Failed to load guide: " + err));
+              .catch(err => {
+                console.error("Failed to load guide:", err);
+                alert("Failed to load guide details");
+              });
     }
 
     function readFarmGuide(id) {

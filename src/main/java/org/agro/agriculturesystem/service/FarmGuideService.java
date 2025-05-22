@@ -89,6 +89,8 @@ public class FarmGuideService {
             farmGuide.setMetaDescription(farmGuideDTO.getMetaDescription());
             farmGuide.setKeywords(farmGuideDTO.getKeywords());
             farmGuide.setFeaturedPosition(1);
+            farmGuide.setSourceUrl(farmGuideDTO.getSourceUrl());
+            farmGuide.setSourceName(farmGuideDTO.getSourceName());
 
             Boolean isFeatured = farmGuideDTO.getFeatured() != null ? farmGuideDTO.getFeatured() : false;
             farmGuide.setFeatured(isFeatured);
@@ -196,6 +198,8 @@ public class FarmGuideService {
         guide.setMetaTitle(dto.getMetaTitle());
         guide.setMetaDescription(dto.getMetaDescription());
         guide.setUpdatedAt(LocalDateTime.now());
+        guide.setSourceUrl(dto.getSourceUrl());
+        guide.setSourceName(dto.getSourceName());
 
         if (dto.getFeatured() != null) {
             guide.setFeatured(dto.getFeatured());

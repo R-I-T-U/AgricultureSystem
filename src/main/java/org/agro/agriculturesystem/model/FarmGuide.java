@@ -66,4 +66,7 @@ public class FarmGuide {
 
     @Column(name = "keywords")
     private String keywords;
+
+    private String sourceUrl;
+    private String sourceName;
 }
