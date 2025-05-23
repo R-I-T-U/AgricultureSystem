@@ -49,7 +49,7 @@ public class FarmGuideService {
             // Status
             String status = farmGuideDTO.getStatus();
             if (status != null && !isValidStatus(status)) {
-                throw new IllegalArgumentException("Invalid status. Allowed values: draft, published, pending_review");
+                throw new IllegalArgumentException("Invalid status. Allowed values: draft, published");
             }
 
             // Excerpt (optional)
@@ -120,8 +120,7 @@ public class FarmGuideService {
 
     private boolean isValidStatus(String status) {
         return status.equals("draft") ||
-                status.equals("published") ||
-                status.equals("pending_review");
+                status.equals("published");
     }
 
     public List<FarmGuide> getAllFarmGuides() {
@@ -173,7 +172,7 @@ public class FarmGuideService {
         }
 
         if (dto.getStatus() != null && !isValidStatus(dto.getStatus())) {
-            throw new IllegalArgumentException("Invalid status. Allowed values: draft, published, pending_review");
+            throw new IllegalArgumentException("Invalid status. Allowed values: draft, published");
         }
 
         // === UPDATING FIELDS AFTER VALIDATION ===

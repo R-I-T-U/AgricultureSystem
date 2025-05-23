@@ -48,15 +48,16 @@ public class DashboardController {
                 .collect(Collectors.toList());
         model.addAttribute("categories", filteredCategories);
 
-        List<FarmGuide> featuredGuides = farmGuideRepo.findByFeaturedTrue();
+        List<FarmGuide> featuredGuides = farmGuideRepo.findByFeaturedTrue().stream()
+                .filter(c -> "published".equalsIgnoreCase(String.valueOf(c.getStatus())))
+                .collect(Collectors.toList());
         model.addAttribute("featuredGuides", featuredGuides);
 
-        // Get all guides grouped by category
         Map<String, List<FarmGuide>> guidesByCategory = farmGuideService.getAllFarmGuides()
                 .stream()
+                .filter(g -> "published".equalsIgnoreCase(String.valueOf(g.getStatus())))
                 .collect(Collectors.groupingBy(FarmGuide::getCategory));
 
-        // Create a map of distinct subcategories per category
         Map<String, List<String>> subcategoriesByCategory = new HashMap<>();
 
         guidesByCategory.forEach((category, guides) -> {
@@ -71,6 +72,7 @@ public class DashboardController {
 
         model.addAttribute("guidesByCategory", guidesByCategory);
         model.addAttribute("subcategoriesByCategory", subcategoriesByCategory);
+
 
         return "guides";
     }
