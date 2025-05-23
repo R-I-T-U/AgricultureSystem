@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drought-resistant corn varieties for 2025 - AgriTech Forums</title>
+    <title>Farmer Community Forums - KrishiTech</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" th:href="@{/css/forum.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -26,7 +26,6 @@
             <!--                <li><a th:href="@{/machinery}">Machinery</a></li>-->
             <li><a th:href="@{/weatherForecast}">Weather</a></li>
             <li><a th:href="@{/marketForecast}">Market</a></li>
-            <!-- Show Profile Dropdown If User Is Logged In -->
             <li class="dropdown" th:if="${session.userId}">
                 <a href="#" class="dropbtn">Profile ▼</a>
                 <ul class="dropdown-content">
@@ -37,7 +36,6 @@
                 </ul>
             </li>
 
-            <!-- Show Login Option If User Is NOT Logged In -->
             <li th:if="${session.userId == null}">
                 <a th:href="@{/login}">Login</a>
             </li>
@@ -48,18 +46,14 @@
 <div class="topic-container">
     <div class="topic-breadcrumbs">
         <a th:href="@{/forum}">Forums</a> &gt;
-        <span>Crop Farming</span> &gt;
-        <span>Drought-resistant corn varieties for 2025</span>
+        <span th:text="${forumTopic.category.name}"></span> &gt;
+        <span th:text="${forumTopic.title}"></span>
     </div>
 
     <div class="topic-header">
         <h1 th:text="${forumTopic.title}"></h1>
         <div class="topic-meta">
             <span class="topic-category" th:text="${forumTopic.category.name}"></span>
-<!--            <div class="topic-stats">-->
-<!--                <span><i class="fas fa-eye"></i> 342 views</span>-->
-<!--                <span><i class="fas fa-comments"></i> 24 replies</span>-->
-<!--            </div>-->
         </div>
         <div class="topic-tags" th:if="${!#lists.isEmpty(forumTopic.tags)}">
             <span th:each="tag : ${forumTopic.tags.split(',')}" class="topic-tag" th:text="${tag}"></span>
@@ -67,20 +61,14 @@
     </div>
 
     <div class="topic-actions">
-        <button class="btn btn-secondary"><i class="fas fa-bookmark"></i> Follow</button>
-        <button class="btn btn-secondary"><i class="fas fa-share-alt"></i> Share</button>
-        <button class="btn btn-primary" id="replyTopicBtn"><i class="fas fa-reply"></i> Reply</button>
+        <a href="#reply"><button class="btn btn-primary" id="replyTopicBtn"><i class="fas fa-reply"></i> Reply</button></a>
     </div>
 
     <div class="post original-post">
         <div class="post-sidebar">
-            <div class="user-avatar" style="background-image: url('/placeholder.svg?height=100&width=100')"></div>
             <div class="user-info">
                 <div class="user-name" th:text="${forumTopic.author.name}"></div>
-<!--                <div class="user-title">Senior Member</div>-->
                 <div class="user-stats">
-<!--                    <span><i class="fas fa-map-marker-alt"></i> Iowa, USA</span>-->
-<!--                    <span><i class="fas fa-comments"></i> 156 posts</span>-->
                     <span><i class="fas fa-calendar-alt"></i><span>Joined: </span> <span th:text="${#temporals.format(forumTopic.author.joinedDate, 'MMMM, yyyy')}"></span></span>
                 </div>
             </div>
@@ -88,32 +76,15 @@
         <div class="post-content">
             <div class="post-header">
                 <span class="post-date">Posted on <span th:text="${#temporals.format(forumTopic.createdAt, 'MMMM dd, yyyy')}"></span> at     <span th:text="${#temporals.format(forumTopic.createdAt, 'hh:mm a')}"></span></span>
-                <div class="post-actions">
-                    <button class="action-btn"><i class="fas fa-flag"></i></button>
-                    <button class="action-btn"><i class="fas fa-ellipsis-h"></i></button>
-                </div>
             </div>
             <div class="post-body">
-                <p>With the increasing drought conditions we've been experiencing in the Midwest, I'm looking to switch to more drought-resistant corn varieties for the 2025 planting season. Has anyone had success with specific varieties that maintain good yield under water stress?</p>
-
-                <p>I've been considering the following options:</p>
-                <ul>
-                    <li>Pioneer P1234DR</li>
-                    <li>DeKalb DK5678</li>
-                    <li>AgriGold A6544</li>
-                </ul>
-
-                <p>Would appreciate any feedback on these varieties or recommendations for others that have performed well in drought conditions. I'm particularly interested in hearing about actual field performance rather than just marketing claims.</p>
-
-                <p>Also, if anyone has data on how these varieties perform with reduced irrigation schedules, that would be extremely helpful.</p>
-
-                <p>Thanks in advance!</p>
+                <p th:text="${forumTopic.content}"></p>
             </div>
             <div class="post-footer">
                 <div class="post-reactions">
-                    <button class="reaction-btn"><i class="fas fa-thumbs-up"></i> 15</button>
-                    <button class="reaction-btn"><i class="fas fa-heart"></i> 3</button>
-                    <button class="reaction-btn"><i class="fas fa-lightbulb"></i> 8</button>
+                    <button class="reaction-btn"><i class="fas fa-thumbs-up"></i> 0</button>
+                    <button class="reaction-btn"><i class="fas fa-heart"></i> 0</button>
+                    <button class="reaction-btn"><i class="fas fa-lightbulb"></i> 0</button>
                 </div>
             </div>
         </div>
@@ -122,13 +93,9 @@
     <div class="post-replies">
         <div class="post">
             <div class="post-sidebar">
-                <div class="user-avatar" style="background-image: url('/placeholder.svg?height=100&width=100')"></div>
                 <div class="user-info">
                     <div class="user-name">Sarah Williams</div>
-                    <div class="user-title">Verified Farmer</div>
                     <div class="user-stats">
-                        <span><i class="fas fa-map-marker-alt"></i> Nebraska, USA</span>
-                        <span><i class="fas fa-comments"></i> 132 posts</span>
                         <span><i class="fas fa-calendar-alt"></i> Joined: Mar 2022</span>
                     </div>
                 </div>
@@ -136,27 +103,15 @@
             <div class="post-content">
                 <div class="post-header">
                     <span class="post-date">Posted on May 15, 2025 at 11:45 AM</span>
-                    <div class="post-actions">
-                        <button class="action-btn"><i class="fas fa-flag"></i></button>
-                        <button class="action-btn"><i class="fas fa-ellipsis-h"></i></button>
-                    </div>
                 </div>
                 <div class="post-body">
-                    <p>Hi Michael,</p>
-
-                    <p>I've been using Pioneer P1234DR for the past two seasons here in Nebraska, and it's performed remarkably well during our dry spells. Last summer, we had about 40% less rainfall than average, and while yields were down across the board, the P1234DR only dropped about 12% compared to 25-30% for some of our other varieties.</p>
-
-                    <p>One thing to note is that it seems to respond very well to early season moisture conservation practices. We've been using no-till with heavy residue cover, and I think that's helped maximize the drought tolerance of these hybrids.</p>
-
-                    <p>I haven't tried the DeKalb variety you mentioned, but I've heard good things from neighbors who have.</p>
-
-                    <p>Hope that helps!</p>
+                    <p></p>
                 </div>
                 <div class="post-footer">
                     <div class="post-reactions">
-                        <button class="reaction-btn"><i class="fas fa-thumbs-up"></i> 12</button>
-                        <button class="reaction-btn"><i class="fas fa-heart"></i> 2</button>
-                        <button class="reaction-btn"><i class="fas fa-lightbulb"></i> 5</button>
+                        <button class="reaction-btn"><i class="fas fa-thumbs-up"></i> 0</button>
+                        <button class="reaction-btn"><i class="fas fa-heart"></i> 0</button>
+                        <button class="reaction-btn"><i class="fas fa-lightbulb"></i> 0</button>
                     </div>
                 </div>
             </div>
@@ -168,6 +123,8 @@
         </div>
     </div>
 
+    <section id="reply">
+        <div style="padding: 3rem"></div>
     <div class="reply-box" id="replyBox">
         <h3>Post a Reply</h3>
         <form id="replyForm">
@@ -186,6 +143,7 @@
             </div>
         </form>
     </div>
+    </section>
 </div>
 
 <footer>
@@ -222,9 +180,6 @@
                 </ul>
             </div>
         </div>
-    </div>
-    <div class="footer-bottom">
-        <p>&copy; 2025 AgriTech. All rights reserved.</p>
     </div>
 </footer>
 
