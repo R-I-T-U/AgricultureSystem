@@ -60,7 +60,7 @@ public class FarmGuide {
     @Column(name = "featured_position")
     private int featuredPosition;
 
-    public enum GuideStatus { published, draft, pending_review }
+    public enum GuideStatus { published, draft }
     @Enumerated(EnumType.STRING)
     private GuideStatus status;
 

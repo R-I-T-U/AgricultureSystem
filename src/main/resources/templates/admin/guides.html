@@ -269,8 +269,8 @@
 <!--                <td th:text="${guide.viewCount}"></td>-->
                 <td>
                  <span class="admin-status"
-                       th:classappend="${#strings.trim(guide.status) == 'published'} ? ' active' : (${#strings.trim(guide.status) == 'draft'} ? ' inactive' : ' pending')"
-                       th:text="${#strings.trim(guide.status) == 'published'} ? 'Published' : (${#strings.trim(guide.status) == 'draft'} ? 'Draft' : 'Pending review')"></span>
+                       th:classappend="${#strings.trim(guide.status) == 'published'} ? ' active' : ' inactive' "
+                       th:text="${#strings.trim(guide.status) == 'published'} ? 'Published' : 'Draft'"></span>
 
                 </td>
                 <td>
@@ -468,7 +468,6 @@
           <div class="admin-form-group">
             <label>Status</label>
             <select name="status" id="status">
-              <option value="pending_review">Pending Review</option>
               <option value="draft">Draft</option>
               <option value="published">Published</option>
             </select>
