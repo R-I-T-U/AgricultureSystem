@@ -47,40 +47,40 @@ public class ForumReplyService {
         return convertToDTO(savedReply);
     }
 
-    public ForumReplyDTO getReplyById(int id) {
-        ForumReply reply = forumReplyRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Reply not found with id: " + id));
-        return convertToDTO(reply);
-    }
-
-    public List<ForumReplyDTO> getRepliesByTopicId(Long topicId) {
-        List<ForumReply> replies = forumReplyRepository.findByTopicId(topicId);
-        return replies.stream()
-                .map(this::convertToDTO)
-                .collect(Collectors.toList());
-    }
-
-    @Transactional
-    public ForumReplyDTO updateReply(int id, ForumReplyDTO replyDTO) {
-        ForumReply existingReply = forumReplyRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Reply not found with id: " + id));
-
-        existingReply.setContent(replyDTO.getContent());
-        if (replyDTO.getNotifyReplies() != null) {
-            existingReply.setNotifyReplies(replyDTO.getNotifyReplies());
-        }
-        existingReply.setUpdatedAt(LocalDateTime.now());
-
-        ForumReply updatedReply = forumReplyRepository.save(existingReply);
-        return convertToDTO(updatedReply);
-    }
-
-    @Transactional
-    public void deleteReply(int id) {
-        ForumReply reply = forumReplyRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Reply not found with id: " + id));
-        forumReplyRepository.delete(reply);
-    }
+//    public ForumReplyDTO getReplyById(int id) {
+//        ForumReply reply = forumReplyRepository.findById(id)
+//                .orElseThrow(() -> new RuntimeException("Reply not found with id: " + id));
+//        return convertToDTO(reply);
+//    }
+//
+//    public List<ForumReplyDTO> getRepliesByTopicId(Long topicId) {
+//        List<ForumReply> replies = forumReplyRepository.findByTopicId(topicId);
+//        return replies.stream()
+//                .map(this::convertToDTO)
+//                .collect(Collectors.toList());
+//    }
+//
+//    @Transactional
+//    public ForumReplyDTO updateReply(int id, ForumReplyDTO replyDTO) {
+//        ForumReply existingReply = forumReplyRepository.findById(id)
+//                .orElseThrow(() -> new RuntimeException("Reply not found with id: " + id));
+//
+//        existingReply.setContent(replyDTO.getContent());
+//        if (replyDTO.getNotifyReplies() != null) {
+//            existingReply.setNotifyReplies(replyDTO.getNotifyReplies());
+//        }
+//        existingReply.setUpdatedAt(LocalDateTime.now());
+//
+//        ForumReply updatedReply = forumReplyRepository.save(existingReply);
+//        return convertToDTO(updatedReply);
+//    }
+//
+//    @Transactional
+//    public void deleteReply(int id) {
+//        ForumReply reply = forumReplyRepository.findById(id)
+//                .orElseThrow(() -> new RuntimeException("Reply not found with id: " + id));
+//        forumReplyRepository.delete(reply);
+//    }
 
     private ForumReplyDTO convertToDTO(ForumReply reply) {
         ForumReplyDTO dto = new ForumReplyDTO();

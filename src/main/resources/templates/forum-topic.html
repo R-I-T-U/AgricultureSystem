@@ -56,7 +56,7 @@
             <span class="topic-category" th:text="${forumTopic.category.name}"></span>
         </div>
         <div class="topic-tags" th:if="${!#lists.isEmpty(forumTopic.tags)}">
-            <span th:each="tag : ${forumTopic.tags.split(',')}" class="topic-tag" th:text="${tag}"></span>
+            Tags: <span th:each="tag : ${forumTopic.tags.split(',')}" class="topic-tag" th:text="${tag}"></span>
         </div>
     </div>
 
