@@ -3,15 +3,9 @@ package org.agro.agriculturesystem.controller;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.agro.agriculturesystem.dto.ForumReplyDTO;
-import org.agro.agriculturesystem.model.ForumReply;
 import org.agro.agriculturesystem.service.ForumReplyService;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -26,23 +20,22 @@ public class ForumReplyController {
 
     @PostMapping
     public ResponseEntity<?> addForumReply(@Valid @RequestBody ForumReplyDTO forumReplyDTO, HttpSession session) {
-        int userId = (Integer) session.getAttribute("userId");
-        if(userId == 0) {
+        Integer userId = (Integer) session.getAttribute("userId");
+        if (userId == null || userId == 0) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of(
                     "status", "error",
-                    "message", "user not logged in"
+                    "message", "User not logged in"
             ));
         }
         forumReplyDTO.setUserId(userId);
 
-        try{
+        try {
             ForumReplyDTO reply = forumReplyService.createReply(forumReplyDTO);
-            System.out.println("Posting reply: " + forumReplyDTO);
-
             return ResponseEntity.ok(Map.of(
-                    "status", "sucess",
+                    "status", "success",
                     "message", "Reply created successfully",
-                    "redirectUrl", "/forum"
+                    "data", reply,
+                    "redirectUrl", "/forum/topic/" + forumReplyDTO.getTopicId()
             ));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of(

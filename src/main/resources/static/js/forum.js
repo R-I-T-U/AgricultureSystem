@@ -1,28 +1,49 @@
+// forum.js
 document.addEventListener('DOMContentLoaded', function() {
-    // Modal handling
+    // Modal handling (if you have modals)
     const newTopicBtn = document.getElementById('new-topic-btn');
-    const modal = document.getElementById('newTopicModal');
+    if (newTopicBtn) {
+        newTopicBtn.addEventListener('click', openModal);
+    }
+
     const closeBtn = document.querySelector('.close-modal');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+    }
 
-    // Open modal
-    newTopicBtn.addEventListener('click', openModal);
-    closeBtn.addEventListener('click', closeModal);
+    // Form submission for new topics (if exists)
+    const topicForm = document.getElementById('newTopicForm');
+    if (topicForm) {
+        topicForm.addEventListener('submit', handleSubmit);
+    }
 
-    // Form submission
-    const form = document.getElementById('newTopicForm');
-    form.addEventListener('submit', handleSubmit);
+    // Reply form handling
+    const replyForm = document.getElementById('replyForm');
+    if (replyForm) {
+        replyForm.addEventListener('submit', handleReplySubmit);
+    }
+
+    // Date formatting
+    document.querySelectorAll(".date").forEach(function(el) {
+        const rawDate = el.getAttribute("data-updated-at");
+        if (rawDate) {
+            el.querySelector("span").innerText = timeAgo(rawDate);
+        }
+    });
 });
 
 function openModal() {
-    document.getElementById('newTopicModal').style.display = 'block';
+    const modal = document.getElementById('newTopicModal');
+    if (modal) modal.style.display = 'block';
 }
 
 function closeModal() {
-    document.getElementById('newTopicModal').style.display = 'none';
+    const modal = document.getElementById('newTopicModal');
+    if (modal) modal.style.display = 'none';
 }
+
 async function handleSubmit(e) {
     e.preventDefault();
-
     try {
         const response = await fetch('/api/forum/topics', {
             method: 'POST',
@@ -38,21 +59,11 @@ async function handleSubmit(e) {
         });
 
         const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Failed to create topic");
 
-        if (!response.ok) {
-            throw new Error(result.message || "Failed to create topic");
-        }
-
-        // Handle successful creation
         if (result.status === "success") {
             closeModal();
-
-            // Option 1: Hard redirect to forum list
             window.location.href = result.redirectUrl;
-
-            // Option 2: Soft reload (if using SPA)
-            // loadForumList();
-            // closeModal();
         }
     } catch (err) {
         console.error('Error:', err);
@@ -60,7 +71,7 @@ async function handleSubmit(e) {
     }
 }
 
-    function timeAgo(dateString) {
+function timeAgo(dateString) {
     const date = new Date(dateString);
     const now = new Date();
     const diffMs = now - date;
@@ -81,42 +92,48 @@ async function handleSubmit(e) {
     return `${diffYears} year${diffYears > 1 ? 's' : ''} ago`;
 }
 
-    document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll(".date").forEach(function (el) {
-        const rawDate = el.getAttribute("data-updated-at");
-        if (rawDate) {
-            el.querySelector("span").innerText = timeAgo(rawDate);
-        }
-    });
-});
-
-document.getElementById("replyForm").addEventListener('submit', function (e){
+function handleReplySubmit(e) {
     e.preventDefault();
 
     const replyData = {
-        topicId: document.getElementById("topicId").value,
-        content: document.getElementById("replyContent").value,
+        topicId: parseInt(document.getElementById("topicId").value),
+        content: document.getElementById("replyContent").value.trim(),
         notifyReplies: document.getElementById("notifyReplies").checked
     };
 
-    fetch('api/forum/replies', {
+    if (!replyData.content) {
+        alert("Please enter your reply content");
+        return;
+    }
+
+    console.log("Submitting reply:", replyData); // Debug log
+
+    fetch('/api/forum/replies', {
         method: 'POST',
         headers: {
-            'Content-Type':'application/json',
+            'Content-Type': 'application/json',
         },
+        credentials: 'include',
         body: JSON.stringify(replyData)
     })
-        .then(response =>{
-            if(!response.ok){
-                throw new Error('Network response was not ok');
+        .then(response => {
+            console.log("Response status:", response.status); // Debug log
+            if (!response.ok) {
+                return response.json().then(err => { throw err; });
             }
             return response.json();
         })
         .then(data => {
-            window.location.reload();
+            console.log("Response data:", data); // Debug log
+            if (data.status === "success") {
+                document.getElementById("replyContent").value = "";
+                window.location.reload();
+            } else {
+                throw new Error(data.message || "Failed to post reply");
+            }
         })
-        .catch(error =>{
-            console.error('Error: ', error);
-            alert('Error posting reply: '+ error.message);
+        .catch(error => {
+            console.error('Error:', error);
+            alert("Error: " + (error.message || "Failed to post reply"));
         });
-});
+}
