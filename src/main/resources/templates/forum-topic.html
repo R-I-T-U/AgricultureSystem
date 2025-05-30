@@ -131,6 +131,7 @@
             <div class="form-group">
                 <textarea id="replyContent" name="replyContent" rows="6" placeholder="Share your thoughts or experiences..." required></textarea>
             </div>
+            <input type="hidden" id="topicId" th:value="${forumTopic.id}" />
             <div class="form-group">
                 <label class="checkbox-label">
                     <input type="checkbox" id="notifyReplies" name="notifyReplies" checked>
@@ -139,7 +140,7 @@
             </div>
             <div class="form-actions">
                 <button type="button" class="btn btn-secondary" id="cancelReply">Cancel</button>
-                <button type="submit" class="btn btn-primary">Post Reply</button>
+                <button type="submit" class="btn btn-primary" >Post Reply</button>
             </div>
         </form>
     </div>
