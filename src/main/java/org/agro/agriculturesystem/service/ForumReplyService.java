@@ -7,6 +7,10 @@ import org.agro.agriculturesystem.model.User;
 import org.agro.agriculturesystem.repository.ForumReplyRepo;
 import org.agro.agriculturesystem.repository.ForumTopicsRepo;
 import org.agro.agriculturesystem.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -64,5 +68,8 @@ public class ForumReplyService {
         return dto;
     }
 
+    public Page<ForumReply> getRepliesByTopicId(Long topicId, Pageable pageable) {
+        return forumReplyRepository.findByTopicIdOrderByCreatedAtAsc(topicId, pageable);
+    }
 
 }

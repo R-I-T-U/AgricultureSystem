@@ -56,7 +56,7 @@
             <span class="topic-category" th:text="${forumTopic.category.name}"></span>
         </div>
         <div class="topic-tags" th:if="${!#lists.isEmpty(forumTopic.tags)}">
-            Tags: <span th:each="tag : ${forumTopic.tags.split(',')}" class="topic-tag" th:text="${tag}"></span>
+            <span th:each="tag : ${forumTopic.tags.split(',')}" class="topic-tag" th:text="${tag}"></span>
         </div>
     </div>
 
@@ -91,21 +91,22 @@
     </div>
 
     <div class="post-replies">
-        <div class="post">
+        <div class="post" th:each="reply : ${repliesPage}">
             <div class="post-sidebar">
                 <div class="user-info">
-                    <div class="user-name">Sarah Williams</div>
+                    <div class="user-name" th:text="${reply.user.name}"></div>
                     <div class="user-stats">
-                        <span><i class="fas fa-calendar-alt"></i> Joined: Mar 2022</span>
+                        <span><i class="fas fa-calendar-alt"></i> Joined: <span th:text="${#temporals.format(reply.user.joinedDate, 'MMM yyyy')}"></span></span>
                     </div>
                 </div>
             </div>
             <div class="post-content">
                 <div class="post-header">
-                    <span class="post-date">Posted on May 15, 2025 at 11:45 AM</span>
+                    <span class="post-date">Posted on  <span th:text="${#temporals.format(reply.createdAt, 'MMM dd, yyyy')}"></span> at
+                    <span th:text="${#temporals.format(reply.createdAt, 'hh:mm a')}"></span></span>
                 </div>
                 <div class="post-body">
-                    <p></p>
+                    <p th:text="${reply.content}"></p>
                 </div>
                 <div class="post-footer">
                     <div class="post-reactions">
@@ -117,9 +118,17 @@
             </div>
         </div>
 
-        <div class="load-more">
-            <button class="btn btn-secondary">Load More Replies</button>
-            <span>Showing 3 of 24 replies</span>
+        <div class="load-more" th:if="${repliesPage.totalPages > 1}">
+            <button class="btn btn-secondary"
+                    th:if="${!repliesPage.isLast()}"
+                    onclick="loadMoreReplies()">Load More Replies</button>
+            <span th:text="'Showing ' + ${repliesPage.number * repliesPage.size + repliesPage.numberOfElements} + ' of ' + ${repliesPage.totalElements} + ' replies'">
+            Showing X of Y replies
+        </span>
+        </div>
+
+        <div class="no-replies" th:if="${repliesPage.totalElements == 0}">
+            <p>No replies yet. Be the first to reply!</p>
         </div>
     </div>
 
@@ -185,5 +194,40 @@
 </footer>
 
 <script th:src="@{/js/forum.js}"></script>
+<!-- JavaScript for Load More functionality -->
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    const currentTopicSlug = /*[[${forumTopic.slug}]]*/ '';
+    let currentPage = /*[[${repliesPage.number}]]*/ 0;
+
+    function loadMoreReplies() {
+        currentPage++;
+        fetch('/forum/' + currentTopicSlug + '?page=' + currentPage)
+            .then(response => response.text())
+            .then(html => {
+                // Extract just the new replies from the response
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const newReplies = doc.querySelectorAll('.post-replies .post');
+
+                // Append new replies to the list
+                const repliesContainer = document.querySelector('.post-replies');
+                newReplies.forEach(reply => {
+                    repliesContainer.insertBefore(reply, document.querySelector('.load-more'));
+                });
+
+                // Update the "Showing X of Y" text
+                const showingText = doc.querySelector('.load-more span').textContent;
+                document.querySelector('.load-more span').textContent = showingText;
+
+                // Hide Load More button if we've reached the end
+                if (currentPage >= /*[[${repliesPage.totalPages - 1}]]*/ 0) {
+                    document.querySelector('.load-more button').style.display = 'none';
+                }
+            })
+            .catch(error => console.error('Error loading more replies:', error));
+    }
+    /*]]>*/
+</script>
 </body>
 </html>

@@ -4,6 +4,8 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.agro.agriculturesystem.dto.ForumReplyDTO;
 import org.agro.agriculturesystem.service.ForumReplyService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
@@ -44,4 +46,5 @@ public class ForumReplyController {
             ));
         }
     }
+
 }
