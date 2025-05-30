@@ -1,6 +1,7 @@
 package org.agro.agriculturesystem.controller;
 
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import org.agro.agriculturesystem.dto.ForumReplyDTO;
 import org.agro.agriculturesystem.model.ForumReply;
 import org.agro.agriculturesystem.service.ForumReplyService;
@@ -24,7 +25,7 @@ public class ForumReplyController {
     }
 
     @PostMapping
-    public ResponseEntity<?> addForumReply(@RequestBody ForumReplyDTO forumReply, HttpSession session) {
+    public ResponseEntity<?> addForumReply(@Valid @RequestBody ForumReplyDTO forumReplyDTO, HttpSession session) {
         int userId = (Integer) session.getAttribute("userId");
         if(userId == 0) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of(
@@ -32,10 +33,22 @@ public class ForumReplyController {
                     "message", "user not logged in"
             ));
         }
-        forumReply.setUserId(userId);
+        forumReplyDTO.setUserId(userId);
 
         try{
+            ForumReplyDTO reply = forumReplyService.createReply(forumReplyDTO);
+            System.out.println("Posting reply: " + forumReplyDTO);
 
+            return ResponseEntity.ok(Map.of(
+                    "status", "sucess",
+                    "message", "Reply created successfully",
+                    "redirectUrl", "/forum"
+            ));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "status", "error",
+                    "message", e.getMessage()
+            ));
         }
     }
 }
