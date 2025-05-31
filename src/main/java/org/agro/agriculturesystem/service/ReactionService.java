@@ -31,36 +31,44 @@ public class ReactionService {
     }
 
     @Transactional
-    public ReactionDTO addReaction(ReactionDTO reactionDTO) {
+    public void addReaction(ReactionDTO reactionDTO) {
+        try {
+            User user = userRepo.findById(reactionDTO.getUserId())
+                    .orElseThrow(() -> new IllegalArgumentException("User  not found"));
 
-        User user = userRepo.findById(reactionDTO.getUserId())
-                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+            ForumTopics topic = forumTopicsRepo.findById(reactionDTO.getTopicId()).orElse(null);
+            ForumReply reply = forumReplyRepo.findById(reactionDTO.getReplyId()).orElse(null);
 
-        ForumTopics topic = forumTopicsRepo.findById(reactionDTO.getTopicId()).orElse(null);
+            Reaction reaction = Reaction.builder()
+                    .reactionType(reactionDTO.getReactionType())
+                    .topic(topic)
+                    .user(user)
+                    .reply(reply)
+                    .createdAt(LocalDateTime.now())
+                    .build();
 
-        ForumReply reply = forumReplyRepo.findById(reactionDTO.getReplyId()).orElse(null);
-
-        Reaction reaction = Reaction.builder()
-                .reactionType(reactionDTO.getReactionType())
-                .topic(topic)
-                .user(user)
-                .reply(reply)
-                .createdAt(LocalDateTime.now())
-                .build();
-
-        Reaction savedReaction = reactionRepo.save(reaction);
-        return convertToDTO(savedReaction);
-
+            Reaction savedReaction = reactionRepo.save(reaction);
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw e;
+        }
     }
 
     private ReactionDTO convertToDTO(Reaction reaction) {
         ReactionDTO reactionDTO = new ReactionDTO();
         reactionDTO.setId(reaction.getId());
-        reactionDTO.setTopicId(reaction.getTopic().getId());
         reactionDTO.setReactionType(reaction.getReactionType());
         reactionDTO.setUserId(reaction.getUser().getId());
-        reactionDTO.setReplyId(reaction.getReply().getId());
         reactionDTO.setCreatedAt(reaction.getCreatedAt());
+
+        if (reaction.getTopic() != null) {
+            reactionDTO.setTopicId(reaction.getTopic().getId());
+        }
+
+        if (reaction.getReply() != null) {
+            reactionDTO.setReplyId(reaction.getReply().getId());
+        }
+
         return reactionDTO;
     }
 }

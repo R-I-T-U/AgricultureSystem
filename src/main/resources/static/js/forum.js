@@ -141,6 +141,7 @@ function handleReplySubmit(e) {
 async function handleReaction(button) {
     const reactionType = button.getAttribute('data-reaction-type');
     const topicId = button.getAttribute('data-topic-id');
+    const replyId = button.getAttribute('data-reply-id');
 
     try {
         const response = await fetch('/api/reactions', {
@@ -150,8 +151,8 @@ async function handleReaction(button) {
             },
             body: JSON.stringify({
                 reactionType: reactionType,
-                topicId: topicId ? parseInt(topicId) : null,
-                replyId: null
+                topicId: topicId,
+                replyId: replyId
             })
         });
 
