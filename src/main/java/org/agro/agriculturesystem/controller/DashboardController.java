@@ -167,6 +167,14 @@ public class DashboardController {
         return "profile";
     }
 
+    @GetMapping("settings")
+    public String settings(HttpSession session) {
+        if (session.getAttribute("userId") == null) {
+            return "redirect:/login";
+        }
+        return "settings";
+    }
+
     // for admin
 
     @GetMapping("/adminLogin")
@@ -217,8 +225,8 @@ public class DashboardController {
         return "admin/machinery";
     }
 
-    @GetMapping("settings")
-    public String settings(HttpSession session) {
+    @GetMapping("adminSettings")
+    public String adminSettings(HttpSession session) {
         if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";
         }

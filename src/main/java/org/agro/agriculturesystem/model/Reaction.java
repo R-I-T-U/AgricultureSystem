@@ -1,14 +1,16 @@
 package org.agro.agriculturesystem.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@Getter
+@Setter
 @Table(name = "reactions",
         uniqueConstraints = {
                 @UniqueConstraint(columnNames = {"user_id", "reaction_type", "topic_id"}),
