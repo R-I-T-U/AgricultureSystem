@@ -17,7 +17,6 @@ public class ForumCatService {
     @Autowired
     private ForumCatRepo forumCatRepo;
 
-    // CREATE operation
     @Transactional
     public ForumCategory addForumCat(ForumCatDTO forumCatDTO) {
         if(forumCatRepo.findByName(forumCatDTO.getName()).isPresent()) {
@@ -26,7 +25,6 @@ public class ForumCatService {
         String name = forumCatDTO.getName();
         String description = forumCatDTO.getDescription();
 
-        // === VALIDATIONS ===
         if (name == null || name.trim().length() < 3 || !name.matches("^[A-Za-z][A-Za-z0-9 ]+$")) {
             throw new RuntimeException("Invalid category name. It must be at least 3 characters long and contain only letters, numbers, and spaces.");
         }
@@ -47,7 +45,6 @@ public class ForumCatService {
         return forumCatRepo.save(forumCat);
     }
 
-    // READ operations
     public List<ForumCategory> getAllCategories() {
         return forumCatRepo.findAll();
     }
@@ -57,7 +54,6 @@ public class ForumCatService {
                 .orElseThrow(() -> new RuntimeException("Forum category not found with id: " + id));
     }
 
-    // UPDATE operation
     @Transactional
     public ForumCategory updateForumCategory(int id, ForumCatDTO forumCatDTO) {
         ForumCategory existingCat = getCategoryById(id);
@@ -81,7 +77,6 @@ public class ForumCatService {
         return forumCatRepo.save(existingCat);
     }
 
-    // DELETE operation
     @Transactional
     public void deleteForumCategory(int id) {
         ForumCategory category = getCategoryById(id);
@@ -95,7 +90,6 @@ public class ForumCatService {
         forumCatRepo.delete(category);
     }
 
-    // Custom exception classes
     public static class ForumOperationException extends RuntimeException {
         public ForumOperationException(String message) {
             super(message);

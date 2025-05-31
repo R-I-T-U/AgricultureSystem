@@ -137,3 +137,66 @@ function handleReplySubmit(e) {
             alert("Error: " + (error.message || "Failed to post reply"));
         });
 }
+
+async function handleReaction(button) {
+    const reactionType = button.getAttribute('data-reaction-type');
+    const topicId = button.getAttribute('data-topic-id');
+
+    try {
+        const response = await fetch('/api/reactions', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                reactionType: reactionType,
+                topicId: topicId ? parseInt(topicId) : null,
+                replyId: null
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(await response.text());
+        }
+
+    } catch (error) {
+        console.error("Reaction error:", error);
+        alert("You need to login to react to posts");
+    }
+}
+
+
+
+
+
+
+const currentTopicSlug = /*[[${forumTopic.slug}]]*/ '';
+let currentPage = /*[[${repliesPage.number}]]*/ 0;
+
+function loadMoreReplies() {
+    currentPage++;
+    fetch('/forum/' + currentTopicSlug + '?page=' + currentPage)
+        .then(response => response.text())
+        .then(html => {
+            // Extract just the new replies from the response
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const newReplies = doc.querySelectorAll('.post-replies .post');
+
+            // Append new replies to the list
+            const repliesContainer = document.querySelector('.post-replies');
+            newReplies.forEach(reply => {
+                repliesContainer.insertBefore(reply, document.querySelector('.load-more'));
+            });
+
+            // Update the "Showing X of Y" text
+            const showingText = doc.querySelector('.load-more span').textContent;
+            document.querySelector('.load-more span').textContent = showingText;
+
+            // Hide Load More button if we've reached the end
+            if (currentPage >= /*[[${repliesPage.totalPages - 1}]]*/ 0) {
+                document.querySelector('.load-more button').style.display = 'none';
+            }
+        })
+        .catch(error => console.error('Error loading more replies:', error));
+}

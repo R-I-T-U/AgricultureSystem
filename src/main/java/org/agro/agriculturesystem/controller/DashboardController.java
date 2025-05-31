@@ -7,6 +7,7 @@ import org.agro.agriculturesystem.repository.UserRepository;
 import org.agro.agriculturesystem.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -32,6 +34,8 @@ public class DashboardController {
     @Autowired
     private FarmGuideService farmGuideService;
 
+    @Autowired
+    private ForumReplyService forumReplyService;
 
     @GetMapping("/")
     public String index() {
@@ -122,14 +126,20 @@ public class DashboardController {
         return "forum";
     }
 
+
     @GetMapping("/forum/{slug}")
-    public String readforumTopic(@PathVariable String slug, Model model, HttpSession session){
+    public String readforumTopic(@PathVariable String slug, Model model, HttpSession session, @RequestParam(defaultValue = "0") int page){
         if (session.getAttribute("userId") == null) {
             return "redirect:/login";
         }
         ForumTopics forumTopic = forumTopicsService.getTopicBySlug(slug);
         model.addAttribute("forumTopic", forumTopic);
 
+        Pageable pageable = PageRequest.of(page, 5, Sort.by("createdAt").ascending());
+        Page<ForumReply> replies = forumReplyService.getRepliesByTopicId(forumTopic.getId(), pageable);
+
+        model.addAttribute("repliesPage", replies);
+        model.addAttribute("currentPage", page);
         return "forum-topic";
     }
 
@@ -155,6 +165,14 @@ public class DashboardController {
             return "redirect:/login";
         }
         return "profile";
+    }
+
+    @GetMapping("settings")
+    public String settings(HttpSession session) {
+        if (session.getAttribute("userId") == null) {
+            return "redirect:/login";
+        }
+        return "settings";
     }
 
     // for admin
@@ -207,8 +225,8 @@ public class DashboardController {
         return "admin/machinery";
     }
 
-    @GetMapping("settings")
-    public String settings(HttpSession session) {
+    @GetMapping("adminSettings")
+    public String adminSettings(HttpSession session) {
         if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";
         }
