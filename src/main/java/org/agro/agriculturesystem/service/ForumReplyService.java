@@ -7,6 +7,8 @@ import org.agro.agriculturesystem.model.User;
 import org.agro.agriculturesystem.repository.ForumReplyRepo;
 import org.agro.agriculturesystem.repository.ForumTopicsRepo;
 import org.agro.agriculturesystem.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,14 +35,14 @@ public class ForumReplyService {
         ForumTopics topic = forumTopicRepository.findById(replyDTO.getTopicId())
                 .orElseThrow(() -> new IllegalArgumentException("Invalid Topic ID"));
 
-        User author = userRepository.findById( replyDTO.getUserId())
+        User user = userRepository.findById( replyDTO.getUserId())
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
         ForumReply reply = ForumReply.builder()
                 .content(replyDTO.getContent())
                 .notifyReplies(replyDTO.getNotifyReplies() != null ? replyDTO.getNotifyReplies() : true)
                 .topic(topic)
-                .user(author)
+                .user(user)
                 .createdAt(LocalDateTime.now())
                 .updatedAt(LocalDateTime.now())
                 .build();
@@ -64,5 +66,8 @@ public class ForumReplyService {
         return dto;
     }
 
+    public Page<ForumReply> getRepliesByTopicId(Long topicId, Pageable pageable) {
+        return forumReplyRepository.findByTopicIdOrderByCreatedAtAsc(topicId, pageable);
+    }
 
 }
