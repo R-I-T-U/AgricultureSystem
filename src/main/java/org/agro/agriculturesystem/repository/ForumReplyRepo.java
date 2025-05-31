@@ -7,6 +7,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface ForumReplyRepo extends JpaRepository<ForumReply, Integer> {
+public interface ForumReplyRepo extends JpaRepository<ForumReply, Long> {
     Page<ForumReply> findByTopicIdOrderByCreatedAtAsc(Long topicId, Pageable pageable);
 }

@@ -7,7 +7,6 @@ import org.agro.agriculturesystem.model.User;
 import org.agro.agriculturesystem.repository.ForumCatRepo;
 import org.agro.agriculturesystem.repository.ForumTopicsRepo;
 import org.agro.agriculturesystem.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -22,7 +21,6 @@ public class ForumTopicsService {
     private final ForumCatRepo catRepo;
     private final UserRepository userRepo;
 
-    @Autowired
     public ForumTopicsService(ForumTopicsRepo topicsRepo, ForumCatRepo catRepo, UserRepository userRepo) {
         this.topicsRepo = topicsRepo;
         this.catRepo = catRepo;

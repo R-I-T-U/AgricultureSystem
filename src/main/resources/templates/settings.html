@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - KrishiTech</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/profile.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <h1>KrishiTech</h1>
+            <span class="tagline">Smart Farming Solutions</span>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/guides">Farming Guides</a></li>
+            <li><a href="/weatherForecast">Weather</a></li>
+            <li><a href="/marketForecast">Market</a></li>
+            <!-- Show Profile Dropdown If User Is Logged In -->
+            <li class="dropdown">
+                <a href="#" class="dropbtn active">Profile ▼</a>
+                <ul class="dropdown-content">
+                    <li><a href="/profile">View Profile</a></li>
+                    <li><a href="/settings" class="active">Settings</a></li>
+                    <li><a href="/forum">Community</a></li>
+                    <li><a href="/logout">Logout</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<section class="profile-hero">
+    <div class="profile-hero-content">
+        <div class="profile-avatar">
+            <div class="profile-avatar-placeholder">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-avatar-edit">
+                <label for="profileImageUpload">
+                    <i class="fas fa-camera"></i>
+                </label>
+                <input type="file" id="profileImageUpload" accept="image/*" style="display: none;">
+            </div>
+        </div>
+        <h1>Farmer Name</h1>
+        <!--    <p class="profile-location"><i class="fas fa-map-marker-alt"></i> <span>Kathmandu, Nepal</span></p>-->
+    </div>
+</section>
+
+
+<section class="profile-content">
+    <div class="container">
+        <!-- Settings Tab -->
+        <div class="profile-tab-content active" id="settings-content">
+            <div class="settings-header">
+                <h2>Account Settings</h2>
+            </div>
+
+            <div class="settings-container">
+                <div class="settings-section">
+                    <h3>Account Information</h3>
+                    <form id="accountInfoForm" class="settings-form">
+                        <div class="form-group">
+                            <label for="settingsName">Full Name</label>
+                            <input type="text" id="settingsName" name="settingsName" value="Farmer Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsEmail">Email Address</label>
+                            <input type="email" id="settingsEmail" name="settingsEmail" value="farmer@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsPhone">Phone Number</label>
+                            <input type="tel" id="settingsPhone" name="settingsPhone" value="+977 9800000000">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Change Password</h3>
+                    <form id="passwordForm" class="settings-form">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" name="currentPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" name="newPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Change Password</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Notification Preferences</h3>
+                    <form id="notificationForm" class="settings-form">
+                        <div class="form-group">
+                            <label>Email Notifications</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox">
+                                    <input type="checkbox" id="emailWeather" name="emailWeather" checked>
+                                    <label for="emailWeather">Weather Alerts</label>
+                                </div>
+                                <div class="checkbox">
+                                    <input type="checkbox" id="emailMarket" name="emailMarket" checked>
+                                    <label for="emailMarket">Market Updates</label>
+                                </div>
+                                <div class="checkbox">
+                                    <input type="checkbox" id="emailSystem" name="emailSystem" checked>
+                                    <label for="emailSystem">System Notifications</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Preferences</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-logo">
+            <h2><i class="fas fa-leaf"></i> KrishiTech</h2>
+            <p>Smart Farming Solutions</p><br>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="guides.html">Farming Guides</a></li>
+                    <li><a href="weather-forecast.html">Weather Forecast</a></li>
+                    <li><a href="forum.html">Community Forum</a></li>
+                    <li><a href="market-forecast.html">Market Insights</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</li>
+                    <li><i class="fas fa-phone"></i> 9800000000</li>
+                    <li><i class="fas fa-envelope"></i> KrishiTech@gmail.com</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

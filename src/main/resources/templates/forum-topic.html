@@ -82,7 +82,10 @@
             </div>
             <div class="post-footer">
                 <div class="post-reactions">
-                    <button class="reaction-btn"><i class="fas fa-thumbs-up"></i> 0</button>
+                    <button class="reaction-btn" data-reaction-type="LIKE" th:data-topic-id="${forumTopic.id}" onclick="handleReaction(this)">
+                        <i class="fas fa-thumbs-up"></i>
+                        <span class="count" >0</span>
+                    </button>
                     <button class="reaction-btn"><i class="fas fa-heart"></i> 0</button>
                     <button class="reaction-btn"><i class="fas fa-lightbulb"></i> 0</button>
                 </div>
@@ -194,40 +197,5 @@
 </footer>
 
 <script th:src="@{/js/forum.js}"></script>
-<!-- JavaScript for Load More functionality -->
-<script th:inline="javascript">
-    /*<![CDATA[*/
-    const currentTopicSlug = /*[[${forumTopic.slug}]]*/ '';
-    let currentPage = /*[[${repliesPage.number}]]*/ 0;
-
-    function loadMoreReplies() {
-        currentPage++;
-        fetch('/forum/' + currentTopicSlug + '?page=' + currentPage)
-            .then(response => response.text())
-            .then(html => {
-                // Extract just the new replies from the response
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(html, 'text/html');
-                const newReplies = doc.querySelectorAll('.post-replies .post');
-
-                // Append new replies to the list
-                const repliesContainer = document.querySelector('.post-replies');
-                newReplies.forEach(reply => {
-                    repliesContainer.insertBefore(reply, document.querySelector('.load-more'));
-                });
-
-                // Update the "Showing X of Y" text
-                const showingText = doc.querySelector('.load-more span').textContent;
-                document.querySelector('.load-more span').textContent = showingText;
-
-                // Hide Load More button if we've reached the end
-                if (currentPage >= /*[[${repliesPage.totalPages - 1}]]*/ 0) {
-                    document.querySelector('.load-more button').style.display = 'none';
-                }
-            })
-            .catch(error => console.error('Error loading more replies:', error));
-    }
-    /*]]>*/
-</script>
 </body>
 </html>

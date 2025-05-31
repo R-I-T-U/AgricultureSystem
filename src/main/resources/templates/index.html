@@ -24,15 +24,14 @@
     <ul class="nav-menu">
       <li><a th:href="@{/}" class="active">Home</a></li>
       <li><a th:href="@{/guides}">Farming Guides</a></li>
-<!--      <li><a th:href="@{/machinery}">Machinery</a></li>-->
       <li><a th:href="@{/weatherForecast}">Weather</a></li>
       <li><a th:href="@{/marketForecast}">Market</a></li>
-      <!-- Show Profile Dropdown If User Is Logged In -->
+
       <li class="dropdown" th:if="${session.userId}">
         <a href="#" class="dropbtn">Profile ▼</a>
         <ul class="dropdown-content">
           <li><a th:href="@{/profile}">View Profile</a></li>
-          <li><a href="#">Settings</a></li>
+          <li><a th:href="@{/settings}">Settings</a></li>
           <li><a th:href="@{/forum}">Community</a></li>
           <li><a th:href="@{/logout}">Logout</a></li>
         </ul>
