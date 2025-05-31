@@ -106,8 +106,6 @@ function handleReplySubmit(e) {
         return;
     }
 
-    console.log("Submitting reply:", replyData); // Debug log
-
     fetch('/api/forum/replies', {
         method: 'POST',
         headers: {
@@ -117,14 +115,12 @@ function handleReplySubmit(e) {
         body: JSON.stringify(replyData)
     })
         .then(response => {
-            console.log("Response status:", response.status); // Debug log
             if (!response.ok) {
                 return response.json().then(err => { throw err; });
             }
             return response.json();
         })
         .then(data => {
-            console.log("Response data:", data); // Debug log
             if (data.status === "success") {
                 document.getElementById("replyContent").value = "";
                 window.location.reload();
@@ -133,7 +129,6 @@ function handleReplySubmit(e) {
             }
         })
         .catch(error => {
-            console.error('Error:', error);
             alert("Error: " + (error.message || "Failed to post reply"));
         });
 }
