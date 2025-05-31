@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Tab navigation
+    // --- Tab navigation ---
     const tabLinks = document.querySelectorAll('.profile-tabs a');
     const tabContents = document.querySelectorAll('.profile-tab-content');
 
@@ -20,25 +20,64 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Farmer Info Edit Toggle
+    // --- Farmer Info Edit Toggle ---
     const editFarmerInfoBtn = document.getElementById('editFarmerInfoBtn');
     const farmerInfoDisplay = document.getElementById('farmerInfoDisplay');
     const farmerInfoEdit = document.getElementById('farmerInfoEdit');
     const cancelFarmerInfoBtn = document.getElementById('cancelFarmerInfoBtn');
+    const farmerInfoForm = document.getElementById('farmerInfoForm');
+    const formNotice = document.getElementById('formNotice');
 
     if (editFarmerInfoBtn && farmerInfoDisplay && farmerInfoEdit && cancelFarmerInfoBtn) {
-        editFarmerInfoBtn.addEventListener('click', function() {
+        editFarmerInfoBtn.addEventListener('click', async function() {
             farmerInfoDisplay.classList.add('hidden');
             farmerInfoEdit.classList.remove('hidden');
         });
 
         cancelFarmerInfoBtn.addEventListener('click', function() {
-            farmerInfoDisplay.classList.remove('hidden');
             farmerInfoEdit.classList.add('hidden');
+            farmerInfoDisplay.classList.remove('hidden');
         });
     }
 
-    // Add Farm Modal
+    if (farmerInfoForm) {
+        farmerInfoForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const payload = {
+                id: parseInt(document.getElementById("id").value),
+                fullName: document.getElementById("fullName").value,
+                phone: document.getElementById("phone").value,
+                experience: parseInt(document.getElementById("experience").value),
+                specialization: document.getElementById("specialization").value
+            };
+
+            try {
+                const method = id ? 'PATCH' : 'POST';
+                const response = await fetch('/api/profile', {
+                    method,
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert(`Profile ${id ? 'updated' : 'created'} successfully!`);
+                    location.reload();
+                } else {
+                    alert('Error: ' + (result.message || 'Something went wrong.'));
+                }
+            } catch (error) {
+                alert('Network error: ' + error.message);
+            }
+        });
+    }
+
+    // --- Add Farm Modal ---
     const addFarmBtn = document.getElementById('addFarmBtn');
     const addFarmModal = document.getElementById('addFarmModal');
     const closeModalBtns = document.querySelectorAll('.close-modal, .cancel-modal');
@@ -49,7 +88,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Close all modals
     if (closeModalBtns) {
         closeModalBtns.forEach(btn => {
             btn.addEventListener('click', function() {
@@ -60,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Profile image upload preview
+    // --- Profile image upload preview ---
     const profileImageUpload = document.getElementById('profileImageUpload');
     const profileAvatar = document.querySelector('.profile-avatar img');
     const profileAvatarPlaceholder = document.querySelector('.profile-avatar-placeholder');
@@ -69,41 +107,18 @@ document.addEventListener('DOMContentLoaded', function() {
         profileImageUpload.addEventListener('change', function() {
             if (this.files && this.files[0]) {
                 const reader = new FileReader();
-
                 reader.onload = function(e) {
                     if (profileAvatar) {
                         profileAvatar.src = e.target.result;
                     } else if (profileAvatarPlaceholder) {
-                        // Create new image element
                         const newImg = document.createElement('img');
                         newImg.src = e.target.result;
                         newImg.alt = 'Profile Picture';
-
-                        // Replace placeholder with image
                         profileAvatarPlaceholder.parentNode.replaceChild(newImg, profileAvatarPlaceholder);
                     }
-                }
-
+                };
                 reader.readAsDataURL(this.files[0]);
             }
         });
     }
-
-    // Form submissions (prevent default for demo)
-    const forms = document.querySelectorAll('form');
-    forms.forEach(form => {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Form submitted successfully! (This is a demo)');
-
-            // Close modal if form is in a modal
-            const modal = this.closest('.modal');
-            if (modal) {
-                modal.classList.remove('show');
-            }
-
-            // Reset form
-            this.reset();
-        });
-    });
 });

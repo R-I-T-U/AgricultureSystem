@@ -1,14 +1,15 @@
 package org.agro.agriculturesystem.dto;
 
 import lombok.Data;
+import org.springframework.web.multipart.MultipartFile;
 
 @Data
 public class ProfileDTO {
     private Long id;
+    private String fullName;
     private String phone;
-    private String location;
     private String experience;
-    private String profileImage;
+    private MultipartFile profileImage;
     private String specialization;
-    private Long userId;
+    private int userId;
 }
