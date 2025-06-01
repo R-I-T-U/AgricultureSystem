@@ -8,5 +8,5 @@ import java.util.Optional;
 
 @Repository
 public interface ProfileRepo extends JpaRepository<Profile, Long> {
-    Optional<Profile> findByUserId(Integer userId);
+    Profile findByUserId(Integer userId);
 }

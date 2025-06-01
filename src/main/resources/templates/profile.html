@@ -69,51 +69,50 @@
         <div class="profile-card-content" id="farmerInfoDisplay">
           <div class="info-row">
             <span class="info-label">Full Name:</span>
-            <span class="info-value">Farmer Name</span>
+            <span class="info-value" th:text="${profile != null && !#strings.isEmpty(profile.fullName) ? profile.fullName : user.name}"></span>
           </div>
           <div class="info-row">
             <span class="info-label">Email:</span>
-            <span class="info-value">farmer@example.com</span>
+            <span class="info-value" th:text="${user.email}"></span>
           </div>
           <div class="info-row">
             <span class="info-label">Phone:</span>
-            <span class="info-value">+977 9800000000</span>
+            <span class="info-value" th:text="${profile != null ? profile.phone:''}"></span>
           </div>
           <div class="info-row">
             <span class="info-label">Farming Experience:</span>
-            <span class="info-value">15 years</span>
+            <span class="info-value" th:text="${profile != null ? profile.experience + ' years':''}"></span>
           </div>
           <div class="info-row">
             <span class="info-label">Farming Specification:</span>
-            <span class="info-value">Organic Farming</span>
+            <span class="info-value" th:text="${profile != null ? profile.specialization:''}"></span>
           </div>
           <div class="info-row">
             <span class="info-label">Member Since:</span>
-            <span class="info-value">June 2023</span>
+            <span class="info-value" th:text="${#temporals.format(user.joinedDate, 'MMMM, yyyy')}"></span>
           </div>
         </div>
 
         <div class="profile-card-content hidden" id="farmerInfoEdit">
           <form id="farmerInfoForm">
-            <input type="text" id="id" name="id" hidden>
-
+            <input type="text" id="id" name="id" th:value="${profile != null ? profile.id : ''}" hidden>
             <div id="formNotice" style="color: gray; font-style: italic; margin-bottom: 10px;"></div>
 
             <div class="form-group">
               <label for="fullName">Full Name</label>
-              <input type="text" id="fullName" name="fullName">
+              <input type="text" id="fullName" name="fullName" th:value="${profile != null && !#strings.isEmpty(profile.fullName) ? profile.fullName : user.name}">
             </div>
             <div class="form-group">
               <label for="phone">Phone</label>
-              <input type="tel" id="phone" name="phone">
+              <input type="tel" id="phone" name="phone"  th:value="${profile != null && profile.phone != null ? profile.phone : ''}">
             </div>
             <div class="form-group">
               <label for="experience">Farming Experience</label>
-              <input type="text" id="experience" name="experience">
+              <input type="text" id="experience" name="experience" th:value="${profile != null && profile.experience != null ? profile.experience : ''}">
             </div>
             <div class="form-group">
               <label for="specialization">Specification</label>
-              <input type="text" id="specialization" name="specialization">
+              <input type="text" id="specialization" name="specialization" th:value="${profile != null && profile.specialization != null ? profile.specialization : ''}">
             </div>
 
             <div class="form-actions">
