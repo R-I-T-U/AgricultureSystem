@@ -44,35 +44,37 @@ document.addEventListener('DOMContentLoaded', function() {
         farmerInfoForm.addEventListener('submit', async function(e) {
             e.preventDefault();
 
-            const payload = {
-                id: parseInt(document.getElementById("id").value),
-                fullName: document.getElementById("fullName").value,
-                phone: document.getElementById("phone").value,
-                experience: parseInt(document.getElementById("experience").value),
-                specialization: document.getElementById("specialization").value
-            };
+            const formData = new FormData();
+            formData.append('fullName', document.getElementById("fullName").value);
+            formData.append('phone', document.getElementById("phone").value);
+            formData.append('experience', document.getElementById("experience").value);
+            formData.append('specialization', document.getElementById("specialization").value);
+
+            // const fileInput = document.getElementById('profileImage');
+            // if (fileInput.files[0]) {
+            //     formData.append('profileImage', fileInput.files[0]);
+            // }
 
             try {
                 const method = id ? 'PATCH' : 'POST';
+
                 const response = await fetch('/api/profile', {
                     method,
                     credentials: 'include',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(payload)
+                    body: formData
                 });
 
-                const result = await response.json();
-
-                if (response.ok) {
-                    alert(`Profile ${id ? 'updated' : 'created'} successfully!`);
-                    location.reload();
-                } else {
-                    alert('Error: ' + (result.message || 'Something went wrong.'));
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to save profile');
                 }
+
+                formNotice.textContent = 'Profile saved successfully!';
+                formNotice.style.color = 'green';
+                setTimeout(() => location.reload(), 1500);
             } catch (error) {
-                alert('Network error: ' + error.message);
+                formNotice.textContent = 'Error: ' + error.message;
+                formNotice.style.color = 'red';
             }
         });
     }

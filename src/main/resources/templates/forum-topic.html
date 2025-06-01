@@ -84,7 +84,7 @@
                 <div class="post-reactions">
                     <button class="reaction-btn" data-reaction-type="like" th:data-topic-id="${forumTopic.id}" th:data-reply-id="0" onclick="handleReaction(this)">
                         <i class="fas fa-thumbs-up"></i>
-                        <span class="count" >0</span>
+                        <span class="count" th:text="${totalLikes}">0</span>
                     </button>
                     <button class="reaction-btn" data-reaction-type="love" th:data-topic-id="${forumTopic.id}" th:data-reply-id="0" onclick="handleReaction(this)">
                         <i class="fas fa-heart"></i>
@@ -94,8 +94,6 @@
                         <i class="fas fa-lightbulb"></i>
                         <span class="count" >0</span>
                     </button>
-<!--                    <button class="reaction-btn"><i class="fas fa-heart"></i> 0</button>-->
-<!--                    <button class="reaction-btn"><i class="fas fa-lightbulb"></i> 0</button>-->
                 </div>
             </div>
         </div>
@@ -121,9 +119,18 @@
                 </div>
                 <div class="post-footer">
                     <div class="post-reactions">
-                        <button class="reaction-btn"><i class="fas fa-thumbs-up"></i> 0</button>
-                        <button class="reaction-btn"><i class="fas fa-heart"></i> 0</button>
-                        <button class="reaction-btn"><i class="fas fa-lightbulb"></i> 0</button>
+                        <button class="reaction-btn" data-reaction-type="like" th:data-topic-id="0" th:data-reply-id="${reply.id}" onclick="handleReaction(this)">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span class="count" >0</span>
+                        </button>
+                        <button class="reaction-btn" data-reaction-type="love" th:data-topic-id="0" th:data-reply-id="${reply.id}" onclick="handleReaction(this)">
+                            <i class="fas fa-heart"></i>
+                            <span class="count" >0</span>
+                        </button>
+                        <button class="reaction-btn" data-reaction-type="insightful" th:data-topic-id="0" th:data-reply-id="${reply.id}" onclick="handleReaction(this)">
+                            <i class="fas fa-lightbulb"></i>
+                            <span class="count" >0</span>
+                        </button>
                     </div>
                 </div>
             </div>
