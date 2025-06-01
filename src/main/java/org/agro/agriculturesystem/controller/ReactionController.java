@@ -3,7 +3,6 @@ package org.agro.agriculturesystem.controller;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.agro.agriculturesystem.dto.ReactionDTO;
-import org.agro.agriculturesystem.model.Reaction;
 import org.agro.agriculturesystem.service.ReactionService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,7 +34,7 @@ public class ReactionController {
         }
         reactionDTO.setUserId(userId);
         try{
-            ReactionDTO reactionDTO1 = reactionService.addReaction(reactionDTO);
+            reactionService.addReaction(reactionDTO);
             return ResponseEntity.ok(Map.of(
                     "status", "success",
                     "message", "Reaction added successfully"
@@ -47,4 +46,6 @@ public class ReactionController {
             ));
         }
     }
+
+
 }

@@ -80,40 +80,42 @@
             <span class="info-value">+977 9800000000</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Location:</span>
-            <span class="info-value">Kathmandu, Nepal</span>
-          </div>
-          <div class="info-row">
             <span class="info-label">Farming Experience:</span>
             <span class="info-value">15 years</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Farming Specification:</span>
+            <span class="info-value">Organic Farming</span>
           </div>
           <div class="info-row">
             <span class="info-label">Member Since:</span>
             <span class="info-value">June 2023</span>
           </div>
         </div>
+
         <div class="profile-card-content hidden" id="farmerInfoEdit">
           <form id="farmerInfoForm">
+            <input type="text" id="id" name="id" hidden>
+
+            <div id="formNotice" style="color: gray; font-style: italic; margin-bottom: 10px;"></div>
+
             <div class="form-group">
               <label for="fullName">Full Name</label>
-              <input type="text" id="fullName" name="fullName" value="Farmer Name">
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" value="farmer@example.com">
+              <input type="text" id="fullName" name="fullName">
             </div>
             <div class="form-group">
               <label for="phone">Phone</label>
-              <input type="tel" id="phone" name="phone" value="+977 9800000000">
-            </div>
-            <div class="form-group">
-              <label for="location">Location</label>
-              <input type="text" id="location" name="location" value="Kathmandu, Nepal">
+              <input type="tel" id="phone" name="phone">
             </div>
             <div class="form-group">
               <label for="experience">Farming Experience</label>
-              <input type="text" id="experience" name="experience" value="15 years">
+              <input type="text" id="experience" name="experience">
             </div>
+            <div class="form-group">
+              <label for="specialization">Specification</label>
+              <input type="text" id="specialization" name="specialization">
+            </div>
+
             <div class="form-actions">
               <button type="button" class="btn btn-secondary" id="cancelFarmerInfoBtn">Cancel</button>
               <button type="submit" class="btn btn-primary">Save Changes</button>

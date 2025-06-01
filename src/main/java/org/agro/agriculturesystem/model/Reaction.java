@@ -11,11 +11,7 @@ import java.time.LocalDateTime;
 @Builder
 @Getter
 @Setter
-@Table(name = "reactions",
-        uniqueConstraints = {
-                @UniqueConstraint(columnNames = {"user_id", "reaction_type", "topic_id"}),
-                @UniqueConstraint(columnNames = {"user_id", "reaction_type", "reply_id"})
-        })
+@Table(name = "reactions")
 public class Reaction {
 
     @Id
