@@ -37,6 +37,12 @@ public class DashboardController {
     @Autowired
     private ForumReplyService forumReplyService;
 
+    @Autowired
+    private ProfileService profileService;
+
+    @Autowired
+    private UserService userService;
+
     @GetMapping("/")
     public String index() {
         return "index";
@@ -160,10 +166,17 @@ public class DashboardController {
     }
 
     @GetMapping("/profile")
-    public String profile(HttpSession session) {
+    public String profile(HttpSession session, Model model) {
         if (session.getAttribute("userId") == null) {
             return "redirect:/login";
         }
+        int userId = Integer.parseInt(session.getAttribute("userId").toString());
+
+        Profile profile = profileService.getProfileByUserId(userId);
+        model.addAttribute("profile", profile);
+
+        User user = userService.getUserById(userId);
+        model.addAttribute("user", user);
         return "profile";
     }
 

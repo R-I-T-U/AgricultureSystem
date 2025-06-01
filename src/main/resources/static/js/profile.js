@@ -54,9 +54,10 @@ document.addEventListener('DOMContentLoaded', function() {
             // if (fileInput.files[0]) {
             //     formData.append('profileImage', fileInput.files[0]);
             // }
+            const id = document.getElementById("id");
 
             try {
-                const method = id ? 'PATCH' : 'POST';
+                const method = id && id.value? 'PATCH' : 'POST';
 
                 const response = await fetch('/api/profile', {
                     method,
@@ -69,9 +70,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     throw new Error(error.message || 'Failed to save profile');
                 }
 
-                formNotice.textContent = 'Profile saved successfully!';
-                formNotice.style.color = 'green';
-                setTimeout(() => location.reload(), 1500);
+                alert("Profile saved successfully!");
+                location.reload();
             } catch (error) {
                 formNotice.textContent = 'Error: ' + error.message;
                 formNotice.style.color = 'red';
@@ -79,16 +79,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // --- Add Farm Modal ---
-    const addFarmBtn = document.getElementById('addFarmBtn');
-    const addFarmModal = document.getElementById('addFarmModal');
-    const closeModalBtns = document.querySelectorAll('.close-modal, .cancel-modal');
 
-    if (addFarmBtn && addFarmModal) {
-        addFarmBtn.addEventListener('click', function() {
-            addFarmModal.classList.add('show');
-        });
-    }
+    const closeModalBtns = document.querySelectorAll('.close-modal, .cancel-modal');
 
     if (closeModalBtns) {
         closeModalBtns.forEach(btn => {
