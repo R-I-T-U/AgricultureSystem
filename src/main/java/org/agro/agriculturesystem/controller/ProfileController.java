@@ -21,6 +21,7 @@ public class ProfileController {
     @PostMapping
     public ResponseEntity<?> addProfile(@ModelAttribute ProfileDTO profileDTO, HttpSession session) {
         Integer userId = (Integer) session.getAttribute("userId");
+        System.out.println("Received profile data: " + profileDTO);
         if (userId == null || userId == 0) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of(
                     "status", "error",
@@ -30,6 +31,7 @@ public class ProfileController {
 
         profileDTO.setUserId(userId);
         try {
+            System.out.println("Saving profile with data: " + profileDTO);
             profileService.addProfile(profileDTO);
             return ResponseEntity.ok(Map.of("status", "success", "message", "Profile created successfully"));
         } catch (IllegalArgumentException e) {

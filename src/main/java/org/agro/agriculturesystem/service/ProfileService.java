@@ -41,7 +41,7 @@ public class ProfileService {
                     .specialization(profileDTO.getSpecialization())
                     .user(user)
                     .build();
-
+            System.out.println("Entity to save: " + profile);
             profileRepo.save(profile);
         } catch (Exception e) {
             throw new RuntimeException("Failed to create profile: " + e.getMessage());
