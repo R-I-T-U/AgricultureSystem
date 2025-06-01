@@ -41,7 +41,6 @@ public class ProfileService {
                     .specialization(profileDTO.getSpecialization())
                     .user(user)
                     .build();
-            System.out.println("Entity to save: " + profile);
             profileRepo.save(profile);
         } catch (Exception e) {
             throw new RuntimeException("Failed to create profile: " + e.getMessage());
@@ -51,8 +50,7 @@ public class ProfileService {
     public void updateProfile(ProfileDTO profileDTO) {
         try {
             // Find existing profile by user ID
-            Profile existingProfile = profileRepo.findByUserId(profileDTO.getUserId())
-                    .orElseThrow(() -> new IllegalArgumentException("Profile not found for user"));
+            Profile existingProfile = profileRepo.findByUserId(profileDTO.getUserId());
 
             // Update fields
             existingProfile.setPhone(profileDTO.getPhone());
@@ -112,7 +110,7 @@ public class ProfileService {
         }
     }
 
-    public Optional<Profile> getProfileByUserId(Integer userId) {
+    public Profile getProfileByUserId(Integer userId) {
         return profileRepo.findByUserId(userId);
     }
 }
