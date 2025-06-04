@@ -31,9 +31,6 @@ public class ForumTopics {
     @Column(nullable = false, length = 20)
     private String status;
 
-    @Column(name = "view_count", nullable = false)
-    private Integer viewCount;
-
     @Column(name = "reply_count", nullable = false)
     private Integer replyCount;
 
@@ -59,7 +56,6 @@ public class ForumTopics {
     protected void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = createdAt;
-        if (viewCount == null) viewCount = 0;
         if (replyCount == null) replyCount = 0;
     }
 

@@ -67,7 +67,6 @@ public class ForumTopicsService {
                         .content(dto.getContent())
                         .slug(generateSlug(dto.getTitle()))
                         .status("active")
-                        .viewCount(0)
                         .replyCount(0)
                         .tags(dto.getTags())
                         .category(category)
@@ -87,6 +86,11 @@ public class ForumTopicsService {
     public Page<ForumTopics> getAllTopics(Pageable pageable) {
         return topicsRepo.findAll(pageable);
     }
+
+    public long getTotalTopics() {
+        return topicsRepo.count();
+    }
+
 //
 //    @Transactional
 //    public ForumTopics updateTopic(Long id, ForumTopicsDTO dto) {

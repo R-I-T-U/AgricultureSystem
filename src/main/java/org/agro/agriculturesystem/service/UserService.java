@@ -188,6 +188,11 @@ public class UserService {
         Pageable pageable = PageRequest.of(page - 1, size);
         return userRepository.findAll(pageable);
     }
+
+    public long getTotalRegularUsers() {
+        return userRepository.countByRole("user");
+    }
+
 }
 
     

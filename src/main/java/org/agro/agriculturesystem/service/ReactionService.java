@@ -1,10 +1,8 @@
 package org.agro.agriculturesystem.service;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.agro.agriculturesystem.dto.ReactionDTO;
-import org.agro.agriculturesystem.model.ForumReply;
-import org.agro.agriculturesystem.model.ForumTopics;
-import org.agro.agriculturesystem.model.Reaction;
-import org.agro.agriculturesystem.model.User;
+import org.agro.agriculturesystem.model.*;
 import org.agro.agriculturesystem.repository.ForumReplyRepo;
 import org.agro.agriculturesystem.repository.ForumTopicsRepo;
 import org.agro.agriculturesystem.repository.ReactionRepo;
@@ -13,6 +11,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Service
 public class ReactionService {
@@ -70,6 +71,33 @@ public class ReactionService {
         }
 
         return reactionDTO;
+    }
+
+    public Map<String, Long> getReactionTypeCountsForTopic(Long topicId) {
+        List<Object[]> results = reactionRepo.countReactionsByTypeForTopic(topicId);
+        Map<String, Long> reactionMap = new HashMap<>();
+        for (Object[] row : results) {
+            reactionMap.put((String) row[0], (Long) row[1]);
+        }
+        return reactionMap;
+    }
+
+    public Map<String, Long> getReactionTypeCountsForReply(Long replyId) {
+        List<Object[]> results = reactionRepo.countReactionsByTypeForReply(replyId);
+        Map<String, Long> reactionMap = new HashMap<>();
+        for (Object[] row : results) {
+            reactionMap.put((String) row[0], (Long) row[1]);
+        }
+        return reactionMap;
+    }
+
+    @Transactional
+    public void deleteReaction(Long reactionId) {
+        if (reactionRepo.existsById(reactionId)) {
+            reactionRepo.deleteById(reactionId);
+        } else {
+            throw new EntityNotFoundException("Reaction not found with id: " + reactionId);
+        }
     }
 
 }
