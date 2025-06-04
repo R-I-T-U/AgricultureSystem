@@ -3,6 +3,7 @@ package org.agro.agriculturesystem.controller;
 import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.model.*;
 import org.agro.agriculturesystem.repository.FarmGuideRepo;
+import org.agro.agriculturesystem.repository.ForumTopicsRepo;
 import org.agro.agriculturesystem.repository.UserRepository;
 import org.agro.agriculturesystem.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,6 +43,9 @@ public class DashboardController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private ReactionService reactionService;
 
     @GetMapping("/")
     public String index() {
@@ -129,6 +133,12 @@ public class DashboardController {
         Page<ForumTopics> forumTopicsPage = forumTopicsService.getAllTopics(pageable);
         model.addAttribute("topicsPage", forumTopicsPage);
 
+        long totalRegularUsers = userService.getTotalRegularUsers();
+        model.addAttribute("totalUsers", totalRegularUsers);
+
+        long totalTopics = forumTopicsService.getTotalTopics();
+        model.addAttribute("totalTopics", totalTopics);
+
         return "forum";
     }
 
@@ -141,11 +151,21 @@ public class DashboardController {
         ForumTopics forumTopic = forumTopicsService.getTopicBySlug(slug);
         model.addAttribute("forumTopic", forumTopic);
 
+        Map<String, Long> topicReactionCounts = reactionService.getReactionTypeCountsForTopic(forumTopic.getId());
+        model.addAttribute("topicReactionCounts", topicReactionCounts);
+
         Pageable pageable = PageRequest.of(page, 5, Sort.by("createdAt").ascending());
         Page<ForumReply> replies = forumReplyService.getRepliesByTopicId(forumTopic.getId(), pageable);
 
         model.addAttribute("repliesPage", replies);
         model.addAttribute("currentPage", page);
+
+        Map<Long, Map<String, Long>> replyReactionCounts = new HashMap<>();
+        for (ForumReply reply : replies.getContent()) {
+            replyReactionCounts.put(reply.getId(), reactionService.getReactionTypeCountsForReply(reply.getId()));
+        }
+        model.addAttribute("replyReactionCounts", replyReactionCounts);
+
         return "forum-topic";
     }
 
@@ -209,6 +229,9 @@ public class DashboardController {
 
         List<FarmGuide> guides = farmGuideService.getAllFarmGuides();
         model.addAttribute("guides", guides);
+
+        long totalTopics = forumTopicsService.getTotalTopics();
+        model.addAttribute("totalTopics", totalTopics);
 
         return "admin/dashboard";
     }

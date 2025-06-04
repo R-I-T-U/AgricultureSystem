@@ -221,7 +221,6 @@
             <th>Category</th>
             <th>Author</th>
             <th>Replies</th>
-            <th>Views</th>
             <th>Last Activity</th>
             <th>Status</th>
             <th>Actions</th>
@@ -233,7 +232,6 @@
             <td>Category</td>
             <td>Michael Brown</td>
             <td th:text="${topic.replyCount}"></td>
-            <td th:text="${topic.viewCount}"></td>
             <td th:text="${#temporals.format(topic.updatedAt, 'MMMM dd, yyyy')}"></td>
             <td><span class="admin-status active" th:text="${topic.status}"></span></td>
             <td>

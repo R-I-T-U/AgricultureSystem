@@ -137,6 +137,9 @@ async function handleReaction(button) {
     const reactionType = button.getAttribute('data-reaction-type');
     const topicId = button.getAttribute('data-topic-id');
     const replyId = button.getAttribute('data-reply-id');
+    const countSpan = button.querySelector(".count");
+    const currentCount = parseInt(countSpan.innerText, 10);
+
 
     try {
         const response = await fetch('/api/reactions', {
@@ -151,13 +154,18 @@ async function handleReaction(button) {
             })
         });
 
-        if (!response.ok) {
-            throw new Error(await response.text());
+        if (!response.ok) throw new Error(await response.text());
+
+        const result = await response.json();
+
+        if (result.action === "added") {
+            countSpan.innerText = currentCount + 1;
+        } else if (result.action === "removed") {
+            countSpan.innerText = currentCount - 1;
         }
 
     } catch (error) {
         console.error("Reaction error:", error);
-        alert("You need to login to react to posts");
     }
 }
 
