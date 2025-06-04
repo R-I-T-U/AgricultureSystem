@@ -31,7 +31,7 @@
                 <ul class="dropdown-content">
                     <li><a th:href="@{/profile}">View Profile</a></li>
                     <li><a href="#">Settings</a></li>
-                    <li><a th:href="@{/forum}">Community</a></li>
+                    <li><a th:href="@{/forum}" class="active">Community</a></li>
                     <li><a th:href="@{/logout}">Logout</a></li>
                 </ul>
             </li>
@@ -84,16 +84,14 @@
                 <div class="post-reactions">
                     <button class="reaction-btn" data-reaction-type="like" th:data-topic-id="${forumTopic.id}" th:data-reply-id="0" onclick="handleReaction(this)">
                         <i class="fas fa-thumbs-up"></i>
-                        <span class="count" th:text="${totalLikes}">0</span>
+                        <span class="count" th:text="${topicReactionCounts['like'] ?: 0}">0</span>
                     </button>
                     <button class="reaction-btn" data-reaction-type="love" th:data-topic-id="${forumTopic.id}" th:data-reply-id="0" onclick="handleReaction(this)">
                         <i class="fas fa-heart"></i>
-                        <span class="count" >0</span>
-                    </button>
+                        <span class="count" th:text="${topicReactionCounts['love'] ?: 0}">0</span>                    </button>
                     <button class="reaction-btn" data-reaction-type="insightful" th:data-topic-id="${forumTopic.id}" th:data-reply-id="0" onclick="handleReaction(this)">
                         <i class="fas fa-lightbulb"></i>
-                        <span class="count" >0</span>
-                    </button>
+                        <span class="count" th:text="${topicReactionCounts['insightful'] ?: 0}">0</span>                    </button>
                 </div>
             </div>
         </div>
@@ -121,16 +119,13 @@
                     <div class="post-reactions">
                         <button class="reaction-btn" data-reaction-type="like" th:data-topic-id="0" th:data-reply-id="${reply.id}" onclick="handleReaction(this)">
                             <i class="fas fa-thumbs-up"></i>
-                            <span class="count" >0</span>
-                        </button>
+                            <span class="count" th:text="${replyReactionCounts[reply.id]?.get('like') ?: 0}">0</span>                        </button>
                         <button class="reaction-btn" data-reaction-type="love" th:data-topic-id="0" th:data-reply-id="${reply.id}" onclick="handleReaction(this)">
                             <i class="fas fa-heart"></i>
-                            <span class="count" >0</span>
-                        </button>
+                            <span class="count" th:text="${replyReactionCounts[reply.id]?.get('love') ?: 0}">0</span>                        </button>
                         <button class="reaction-btn" data-reaction-type="insightful" th:data-topic-id="0" th:data-reply-id="${reply.id}" onclick="handleReaction(this)">
                             <i class="fas fa-lightbulb"></i>
-                            <span class="count" >0</span>
-                        </button>
+                            <span class="count" th:text="${replyReactionCounts[reply.id]?.get('insightful') ?: 0}">0</span>                        </button>
                     </div>
                 </div>
             </div>

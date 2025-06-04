@@ -12,7 +12,6 @@ public class ForumTopicsDTO {
     private String slug;
     private String content;
     private String status;
-    private Integer viewCount;
     private Integer replyCount;
     private int categoryId;
     private int authorId;

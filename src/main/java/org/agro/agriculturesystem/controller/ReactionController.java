@@ -6,10 +6,7 @@ import org.agro.agriculturesystem.dto.ReactionDTO;
 import org.agro.agriculturesystem.service.ReactionService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -37,6 +34,7 @@ public class ReactionController {
             reactionService.addReaction(reactionDTO);
             return ResponseEntity.ok(Map.of(
                     "status", "success",
+                    "action", "added",
                     "message", "Reaction added successfully"
             ));
         }catch (IllegalArgumentException e) {
@@ -47,5 +45,21 @@ public class ReactionController {
         }
     }
 
+    @DeleteMapping("/{id}")
+    private ResponseEntity<?> removeReaction(Long id){
+        try{
+            reactionService.deleteReaction(id);
+            return ResponseEntity.ok(Map.of(
+                    "status", "success",
+                    "action", "removed",
+                    "message", "Reaction removed successfully"
+            ));
+        }catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "status", "error",
+                    "message", e.getMessage()
+            ));
+        }
+    }
 
 }

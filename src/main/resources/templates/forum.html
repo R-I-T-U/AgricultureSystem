@@ -32,7 +32,7 @@
                     <ul class="dropdown-content">
                         <li><a th:href="@{/profile}">View Profile</a></li>
                         <li><a th:href="@{/settings}">Settings</a></li>
-                        <li><a th:href="@{/forum}">Community</a></li>
+                        <li><a th:href="@{/forum}" class="active">Community</a></li>
                         <li><a th:href="@{/logout}">Logout</a></li>
                     </ul>
                 </li>
@@ -85,7 +85,7 @@
                                 <span th:text="${#temporals.format(topic.updatedAt, 'MMMM dd, yyyy')}">Date</span></span>
                             <span class="replies">
                                 <i class="fas fa-comments"></i>
-                                <span th:text="${topic.replyCount}">15</span> &nbsp; Replies
+                                <span th:text="${topic.replyCount}"></span> &nbsp; Replies
                             </span>
                         </div>
                         <p class="topic-preview" th:text="${topic.content}"></p>
@@ -110,14 +110,14 @@
                 <div class="stat">
                     <i class="fas fa-users"></i>
                     <div class="stat-info">
-                        <span class="stat-value">5,280</span>
+                        <span class="stat-value" th:text="${totalUsers}"></span>
                         <span class="stat-label">Community Members</span>
                     </div>
                 </div>
                 <div class="stat">
                     <i class="fas fa-comments"></i>
                     <div class="stat-info">
-                        <span class="stat-value">12,456</span>
+                        <span class="stat-value" th:text="${totalTopics}"></span>
                         <span class="stat-label">Total Discussions</span>
                     </div>
                 </div>
