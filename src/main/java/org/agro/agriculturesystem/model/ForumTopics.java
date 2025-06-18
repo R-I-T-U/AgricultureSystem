@@ -25,7 +25,7 @@ public class ForumTopics {
     @Column(nullable = false, unique = true, length = 200)
     private String slug;
 
-    @Column(nullable = false)
+    @Column(columnDefinition = "TEXT")
     private String content;
 
     @Column(nullable = false, length = 20)
