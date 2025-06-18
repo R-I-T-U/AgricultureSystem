@@ -64,13 +64,17 @@
       <p>Comprehensive tools to manage your farm efficiently</p>
     </div>
     <div class="feature-cards">
+      <a th:href="@{/guides}" class="active">
       <div class="feature-card">
         <div class="feature-icon">
           <i class="fas fa-book"></i>
         </div>
         <h3>Farming Guides</h3>
+
         <p>Comprehensive guides on crop cultivation, livestock management, and sustainable practices.</p>
       </div>
+      </a>
+      <a th:href="@{/weatherForecast}">
       <div class="feature-card">
         <div class="feature-icon">
           <i class="fas fa-cloud-sun"></i>
@@ -78,13 +82,15 @@
         <h3>Weather Forecast</h3>
         <p>Real-time weather updates and forecasts specific to your farm location</p>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">
-          <i class="fas fa-tractor"></i>
-        </div>
-        <h3>Machinery Guides</h3>
-        <p>Information on agricultural machinery, maintenance tips, and usage guidelines.</p>
-      </div>
+      </a>
+<!--      <div class="feature-card">-->
+<!--        <div class="feature-icon">-->
+<!--          <i class="fas fa-tractor"></i>-->
+<!--        </div>-->
+<!--        <h3>Machinery Guides</h3>-->
+<!--        <p>Information on agricultural machinery, maintenance tips, and usage guidelines.</p>-->
+<!--      </div>-->
+      <a th:href="@{/forum}">
       <div class="feature-card">
         <div class="feature-icon">
           <i class="fas fa-users"></i>
@@ -92,6 +98,8 @@
         <h3>Community Forum</h3>
         <p>Connect with fellow farmers, share experiences, and seek advice from experts.</p>
       </div>
+      </a>
+      <a th:href="@{/marketForecast}">
       <div class="feature-card">
         <div class="feature-icon">
 
@@ -100,14 +108,15 @@
         <h3>Market Insights</h3>
         <p>Stay updated with market trends, pricing forecasts, and demand analysis.</p>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">
+      </a>
+<!--      <div class="feature-card">-->
+<!--        <div class="feature-icon">-->
 
-          <i class="fas fa-calendar-alt"></i>
-        </div>
-        <h3>Seasonal Reminders</h3>
-        <p>Timely notifications for seasonal farming activities and crop rotation.</p>
-      </div>
+<!--          <i class="fas fa-calendar-alt"></i>-->
+<!--        </div>-->
+<!--        <h3>Seasonal Reminders</h3>-->
+<!--        <p>Timely notifications for seasonal farming activities and crop rotation.</p>-->
+<!--      </div>-->
     </div>
   </div>
 </section>
