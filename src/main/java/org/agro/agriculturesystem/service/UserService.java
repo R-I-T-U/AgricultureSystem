@@ -21,7 +21,7 @@ import java.util.Optional;
 
 //handle business logic.
 @Service
-public class UserService {
+public class UserService extends User {
 
     @Autowired
     private UserRepository userRepository;
@@ -180,6 +180,26 @@ public class UserService {
 //        userRepository.softDeleteById(id);
 //    }
 
+    @Transactional
+    public void forgotPassword(String email) {
+
+    }
+
+    @Transactional
+    public void updatePassword(String oldPassword, String newPassword, int userId) throws Exception {
+        User user = userRepository.findById(userId).orElseThrow(() -> new Exception("User not found"));
+
+        if (!passwordEncoder.matches(oldPassword, user.getPassword())) {
+            throw new RuntimeException("Current password is incorrect");
+        } else if (!newPassword.matches("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?]).{6,}$") || newPassword.contains(" ")) {
+            throw new RuntimeException("Password must be at least 6 characters long, contain at least 1 uppercase letter, 1 lowercase letter, 1 number, 1 special character, and no white spaces.");
+        } else if (oldPassword.equals(newPassword)) {
+            throw new RuntimeException("New password must be different from current password");
+        }
+
+        user.setPassword(passwordEncoder.encode(newPassword));
+        userRepository.save(user);
+    }
     public User getUserById(int id) {
         return userRepository.findById(id).orElseThrow(() -> new RuntimeException("user not found with id: " + id));
     }

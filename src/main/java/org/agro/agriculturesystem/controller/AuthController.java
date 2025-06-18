@@ -136,5 +136,22 @@ public class AuthController {
 //        }
 //    }
 
+    @PostMapping("/updatePassword")
+    public String updatePassword(
+            @RequestParam String currentPassword,
+            @RequestParam String newPassword,
+            @RequestParam String confirmPassword,
+            HttpSession session) {
+
+        Integer userId = (Integer) session.getAttribute("userId");
+
+        try {
+            userService.updatePassword(currentPassword, newPassword, userId);
+            return "redirect:/login";
+        } catch (Exception e) {
+            return "redirect:/settings?error=" + e.getMessage();
+        }
+    }
+
 
 }
