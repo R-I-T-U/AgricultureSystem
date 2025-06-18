@@ -50,17 +50,12 @@
         <h1 th:text="${guide.title}"></h1>
         <div class="guide-header-meta">
             <div class="guide-author">
-                <div class="author-avatar" style="background-image: url('/placeholder.svg?height=100&width=100')"></div>
-                <span>By Dr. Sarah Johnson</span>
+                <span>Source: </span><a th:href="${guide.sourceUrl}"><span th:text="${guide.sourceName}"></span></a>
             </div>
             <div class="guide-date">
                 <i class="fas fa-calendar-alt"></i>
                 <span th:text="${guide.createdAt != null ? #temporals.format(guide.createdAt, 'MMMM d, yyyy') : 'Date not available'}"></span>
             </div>
-<!--            <div class="guide-read-time">-->
-<!--                <i class="fas fa-clock"></i>-->
-<!--                <span>15 min read</span>-->
-<!--            </div>-->
         </div>
         <div class="guide-featured-image"
              th:style="'background-image: url(\'/uploads/farmguides/' + ${guide.featuredImage} + '\')'"></div>

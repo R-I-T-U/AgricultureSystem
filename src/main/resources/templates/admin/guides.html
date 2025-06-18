@@ -35,12 +35,6 @@
               <span>User Management</span>
             </a>
           </li>
-<!--          <li>-->
-<!--            <a th:href="@{content}">-->
-<!--              <i class="fas fa-file-alt"></i>-->
-<!--              <span>Content Management</span>-->
-<!--            </a>-->
-<!--          </li>-->
           <li>
             <a th:href="@{adminGuides}" class="active">
               <i class="fas fa-book"></i>
@@ -66,23 +60,6 @@
 <!--            </a>-->
 <!--          </li>-->
         </ul>
-
-<!--        <div class="admin-sidebar-divider"></div>-->
-
-<!--        <ul>-->
-<!--          <li>-->
-<!--            <a href="analytics.html">-->
-<!--              <i class="fas fa-chart-bar"></i>-->
-<!--              <span>Analytics</span>-->
-<!--            </a>-->
-<!--          </li>-->
-<!--          <li>-->
-<!--            <a th:href="@{settings}">-->
-<!--              <i class="fas fa-cog"></i>-->
-<!--              <span>Settings</span>-->
-<!--            </a>-->
-<!--          </li>-->
-<!--        </ul>-->
       </nav>
     </aside>
     
@@ -254,7 +231,6 @@
                 <th>Category</th>
                 <th>Source</th>
                 <th>Published Date</th>
-<!--                <th>Views</th>-->
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -266,7 +242,6 @@
                 <td th:text="${guide.sourceName}"></td>
 
                 <td th:text="${#temporals.format(guide.createdAt, 'MMMM d, yyyy')}"></td>
-<!--                <td th:text="${guide.viewCount}"></td>-->
                 <td>
                  <span class="admin-status"
                        th:classappend="${#strings.trim(guide.status) == 'published'} ? ' active' : ' inactive' "
@@ -517,10 +492,6 @@
           <div class="guide-header">
             <h1 id="readGuideTitle"></h1>
             <div class="guide-header-meta">
-<!--              <div class="guide-author">-->
-<!--                <div class="author-avatar" style="background-image: url('/placeholder.svg?height=100&width=100')"></div>-->
-<!--                <span>By <span id="readGuideAuthor">Admin</span></span>-->
-<!--              </div>-->
               <div class="guide-date">
                 <i class="fas fa-calendar-alt"></i>
                 <span id="readGuideDate"></span>

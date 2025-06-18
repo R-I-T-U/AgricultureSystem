@@ -53,7 +53,6 @@
             </div>
         </div>
         <h1>Farmer Name</h1>
-        <!--    <p class="profile-location"><i class="fas fa-map-marker-alt"></i> <span>Kathmandu, Nepal</span></p>-->
     </div>
 </section>
 
@@ -90,7 +89,7 @@
 
                 <div class="settings-section">
                     <h3>Change Password</h3>
-                    <form id="passwordForm" class="settings-form">
+                    <form id="passwordForm" class="settings-form" action="/updatePassword" method="POST">
                         <div class="form-group">
                             <label for="currentPassword">Current Password</label>
                             <input type="password" id="currentPassword" name="currentPassword" required>
@@ -103,10 +102,14 @@
                             <label for="confirmPassword">Confirm New Password</label>
                             <input type="password" id="confirmPassword" name="confirmPassword" required>
                         </div>
+                        <div th:if="${param.error}" class="error-message">
+                            <p th:text="${param.error}" style="color: red">Invalid credentials!</p>
+                        </div>
                         <div class="form-actions">
                             <button type="submit" class="btn btn-primary">Change Password</button>
                         </div>
                     </form>
+
                 </div>
 
             </div>
