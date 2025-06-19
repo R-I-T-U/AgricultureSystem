@@ -94,6 +94,15 @@
                         <span th:each="tag : ${topic.tags.split(',')}" class="tag" th:text="${tag}"></span>
                     </div>
                     </a>
+                    <div class="admin-table-actions" th:if="${session.userId == topic.author.id}">
+                        <!--                            th:onclick="'editCategory(' + ${category.id} + ')'"-->
+                        <button class="admin-table-action edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button th:onclick="'deleteForum(' + ${topic.id} + ')'" class="admin-table-action delete">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
 

@@ -173,34 +173,61 @@ async function handleReaction(button) {
 
 
 
-
-const currentTopicSlug = /*[[${forumTopic.slug}]]*/ '';
-let currentPage = /*[[${repliesPage.number}]]*/ 0;
+let currentPage = /*[[${currentPage}]]*/ 0;
+const currentTopicSlug = window.location.pathname.split('/').pop();
+const totalPages = /*[[${repliesPage.totalPages}]]*/ 0;
 
 function loadMoreReplies() {
     currentPage++;
-    fetch('/forum/' + currentTopicSlug + '?page=' + currentPage)
-        .then(response => response.text())
+    fetch('/forum/' + currentTopicSlug + '?page=' + currentPage, {
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest' // Important for server-side detection
+        }
+    })
+        .then(response => {
+            if (!response.ok) throw new Error('Network response was not ok');
+            return response.text();
+        })
         .then(html => {
-            // Extract just the new replies from the response
             const parser = new DOMParser();
             const doc = parser.parseFromString(html, 'text/html');
             const newReplies = doc.querySelectorAll('.post-replies .post');
 
-            // Append new replies to the list
+            if (newReplies.length === 0) {
+                throw new Error('No new replies found');
+            }
+
             const repliesContainer = document.querySelector('.post-replies');
             newReplies.forEach(reply => {
-                repliesContainer.insertBefore(reply, document.querySelector('.load-more'));
+                repliesContainer.appendChild(reply.cloneNode(true));
             });
 
-            // Update the "Showing X of Y" text
-            const showingText = doc.querySelector('.load-more span').textContent;
-            document.querySelector('.load-more span').textContent = showingText;
+            // Update showing text
+            const newShowingText = doc.querySelector('.load-more span');
+            if (newShowingText) {
+                document.querySelector('.load-more span').textContent = newShowingText.textContent;
+            }
 
-            // Hide Load More button if we've reached the end
-            if (currentPage >= /*[[${repliesPage.totalPages - 1}]]*/ 0) {
+            // Hide button if no more pages
+            if (currentPage >= totalPages - 1) {
                 document.querySelector('.load-more button').style.display = 'none';
             }
         })
-        .catch(error => console.error('Error loading more replies:', error));
+        .catch(error => {
+            console.error('Error loading more replies:', error);
+            currentPage--; // Revert page increment on error
+        });
+}
+
+function deleteForum(id) {
+    if (confirm("Are you sure you want to delete this topic?")) {
+        fetch(`/api/forum/topics/${id}`, { method: 'DELETE' })
+            .then(res => {
+                if (!res.ok) {
+                    return res.text().then(text => { throw new Error(text); });
+                }
+                location.reload();
+            })
+            .catch(err => alert(err.message));
+    }
 }

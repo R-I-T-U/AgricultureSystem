@@ -65,28 +65,34 @@
                 <h2>Account Settings</h2>
             </div>
 
-            <div class="settings-container">
-                <div class="settings-section">
-                    <h3>Account Information</h3>
-                    <form id="accountInfoForm" class="settings-form">
-                        <div class="form-group">
-                            <label for="settingsName">Full Name</label>
-                            <input type="text" id="settingsName" name="settingsName" value="Farmer Name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="settingsEmail">Email Address</label>
-                            <input type="email" id="settingsEmail" name="settingsEmail" value="farmer@example.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="settingsPhone">Phone Number</label>
-                            <input type="tel" id="settingsPhone" name="settingsPhone" value="+977 9800000000">
-                        </div>
-                        <div class="form-actions">
-                            <button type="submit" class="btn btn-primary">Save Changes</button>
-                        </div>
-                    </form>
-                </div>
+<!--            <div class="settings-section">-->
+<!--                <h3>Notification Preferences</h3>-->
+<!--                <div class="form-group">-->
+<!--                    <label>-->
+<!--                        <input type="checkbox" th:checked="${user.emailNotifications}"> Email Notifications-->
+<!--                    </label>-->
+<!--                </div>-->
+<!--                <div class="form-group">-->
+<!--                    <label>-->
+<!--                        <input type="checkbox" th:checked="${user.smsNotifications}"> SMS Alerts-->
+<!--                    </label>-->
+<!--                </div>-->
+<!--                <button type="button" class="btn btn-secondary">Save Preferences</button>-->
+<!--            </div>-->
 
+<!--            <div class="settings-section">-->
+<!--                <h3>Security</h3>-->
+<!--                <div class="form-group">-->
+<!--                    <label>Two-Factor Authentication</label>-->
+<!--                    <label class="switch">-->
+<!--                        <input type="checkbox" th:checked="${user.twoFactorEnabled}">-->
+<!--                        <span class="slider round"></span>-->
+<!--                    </label>-->
+<!--                    <small>Add an extra layer of security to your account</small>-->
+<!--                </div>-->
+<!--            </div>-->
+
+            <div class="settings-container">
                 <div class="settings-section">
                     <h3>Change Password</h3>
                     <form id="passwordForm" class="settings-form" action="/updatePassword" method="POST">
