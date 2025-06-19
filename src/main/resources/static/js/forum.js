@@ -218,3 +218,16 @@ function loadMoreReplies() {
             currentPage--; // Revert page increment on error
         });
 }
+
+function deleteForum(id) {
+    if (confirm("Are you sure you want to delete this topic?")) {
+        fetch(`/api/forum/topics/${id}`, { method: 'DELETE' })
+            .then(res => {
+                if (!res.ok) {
+                    return res.text().then(text => { throw new Error(text); });
+                }
+                location.reload();
+            })
+            .catch(err => alert(err.message));
+    }
+}
