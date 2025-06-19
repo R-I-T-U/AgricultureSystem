@@ -121,8 +121,33 @@
 }
 
 
+.admin-table-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+}
 
+.admin-table-action {
+    background: none;
+    border: none;
+    color: var(--admin-text-light);
+    cursor: pointer;
+    padding: 0.3rem;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
 
+.admin-table-action:hover {
+    color: var(--admin-primary);
+}
+
+.admin-table-action.edit:hover {
+    color: var(--admin-info);
+}
+
+.admin-table-action.delete:hover {
+    color: var(--admin-danger);
+}
 
 
 
@@ -141,7 +166,6 @@
 /* Forum Section */
 .forum {
     padding: 80px 0;
-    background-color: var(--background-alt);
 }
 
 .forum-actions {
