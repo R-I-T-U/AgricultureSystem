@@ -231,3 +231,30 @@ function deleteForum(id) {
             .catch(err => alert(err.message));
     }
 }
+
+function editForum(id) {
+    document.querySelector('#newTopicModal h2').textContent = 'Update Forum Topic';
+
+    fetch(`/api/forum/topics/${id}`)
+        .then(response => {
+            console.log(`Fetching from: /api/forum/topics/${id}`);
+            if (!response.ok) {
+                throw new Error('Failed to fetch topic');
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Parsed data:', data);
+            document.getElementById('topicTitle').value = data.title;
+            document.getElementById('topicCategory').value = data.categoryId;
+            document.getElementById('topicContent').value = data.content;
+            document.getElementById('topicTags').value = data.tags;
+
+            const form = document.getElementById('newTopicForm');
+            form.action = `/api/forum/topics/${id}`;
+            form.method = "PATCH"
+
+            document.getElementById('newTopicModal').style.display = 'block';
+        })
+        .catch(err => alert("Failed to load topic: " + err));
+}
