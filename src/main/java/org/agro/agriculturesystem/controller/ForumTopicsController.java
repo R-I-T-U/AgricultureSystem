@@ -53,8 +53,35 @@ public class ForumTopicsController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ForumTopics> getTopicById(@PathVariable Long id) {
-        return ResponseEntity.of(forumTopicsService.getTopicById(id));
+    public ResponseEntity<ForumTopicsDTO> getTopicById(@PathVariable Long id) {
+        try {
+            ForumTopics topic = forumTopicsService.getTopicById(id);
+            ForumTopicsDTO dto = mapToDto(topic);
+            return ResponseEntity.ok(dto);
+        } catch (Exception ex) {
+            return ResponseEntity.internalServerError().build();
+        }
+    }
+
+    private ForumTopicsDTO mapToDto(ForumTopics topic) {
+        ForumTopicsDTO dto = new ForumTopicsDTO();
+        dto.setId(topic.getId());
+        dto.setTitle(topic.getTitle());
+        dto.setContent(topic.getContent());
+        dto.setTags(topic.getTags());
+        dto.setSlug(topic.getSlug());
+        dto.setStatus(topic.getStatus());
+        dto.setUpdatedAt(topic.getUpdatedAt());
+
+        if (topic.getCategory() != null) {
+            dto.setCategoryId(topic.getCategory().getId());
+        }
+
+        if (topic.getAuthor() != null) {
+            dto.setAuthorId(topic.getAuthor().getId());
+        }
+
+        return dto;
     }
 
     @GetMapping
@@ -62,22 +89,21 @@ public class ForumTopicsController {
         return ResponseEntity.ok(forumTopicsService.getAllTopics(pageable));
     }
 
-//    @PutMapping("/{id}")
-//    public ResponseEntity<?> updateTopic(
-//            @PathVariable Long id,
-//            @RequestBody ForumTopicsDTO dto) {
-//        try {
-//            ForumTopics updated = forumTopicsService.updateTopic(id, dto);
-//            return ResponseEntity.ok(updated);
-//        } catch (RuntimeException e) {
-//            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-//                    .body(Map.of("error", e.getMessage()));
-//        }
-//    }
-//
-//    @DeleteMapping("/{id}")
-//    public ResponseEntity<Void> deleteTopic(@PathVariable Long id) {
-//        forumTopicsService.deleteTopic(id);
-//        return ResponseEntity.noContent().build();
-//    }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTopic(@PathVariable Long id) {
+        forumTopicsService.deleteTopic(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<ForumTopics> updateTopic(
+            @PathVariable Long id,
+            @RequestBody ForumTopicsDTO dto) {
+        try {
+            ForumTopics updatedTopic = forumTopicsService.updateForumTopic(id, dto);
+            return ResponseEntity.ok(updatedTopic);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(null);
+        }
+    }
 }

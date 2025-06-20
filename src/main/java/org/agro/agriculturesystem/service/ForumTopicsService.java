@@ -75,8 +75,8 @@ public class ForumTopicsService {
         );
     }
 
-    public Optional<ForumTopics> getTopicById(Long id) {
-        return topicsRepo.findById(id);
+    public ForumTopics getTopicById(Long id) {
+        return topicsRepo.findById(id).orElseThrow(() -> new RuntimeException("Topic not found"));
     }
 
     public ForumTopics getTopicBySlug(String slug) {
@@ -91,47 +91,46 @@ public class ForumTopicsService {
         return topicsRepo.count();
     }
 
-//
-//    @Transactional
-//    public ForumTopics updateTopic(Long id, ForumTopicsDTO dto) {
-//        ForumTopics existing = topicsRepo.findById(id)
-//                .orElseThrow(() -> new RuntimeException("Topic not found"));
-//
-//        if (dto.getTitle() != null) {
-//            String title = dto.getTitle().trim();
-//            if (title.length() < 5 || !title.matches("^[A-Za-z0-9 ,.\\-!?']{5,100}$")) {
-//                throw new IllegalArgumentException("Invalid title. Must be 5–100 characters and contain only letters, numbers, punctuation, and spaces.");
-//            }
-//
-//            if (!title.equalsIgnoreCase(existing.getTitle()) &&
-//                    topicsRepo.findByTitle(title).isPresent()) {
-//                throw new IllegalArgumentException("Another topic with this title already exists.");
-//            }
-//
-//            existing.setTitle(title);
-//            existing.setSlug(generateSlug(title));
-//        }
-//        if (dto.getContent() != null) {
-//            String content = dto.getContent().trim();
-//            if (content.length() < 10) {
-//                throw new IllegalArgumentException("Content must be at least 10 characters long.");
-//            }
-//            existing.setContent(content);
-//        }
-////        if (dto.getTags() != null) existing.setTags(dto.getTags());
-////
-////        if (dto.getTags() != null) {
-////            String tags = dto.getTags().trim();
-////            if (!tags.matches("^[a-zA-Z0-9,\\- ]{0,100}$")) {
-////                throw new IllegalArgumentException("Tags can only contain letters, numbers, commas, hyphens, and spaces.");
-////            }
-////            existing.setTags(tags);
-////        }
-//        return topicsRepo.save(existing);
-//    }
-//
-//    @Transactional
-//    public void deleteTopic(Long id) {
-//        topicsRepo.deleteById(id);
-//    }
+    @Transactional
+    public void deleteTopic(Long id) {
+        topicsRepo.deleteById(id);
+    }
+
+    @Transactional
+    public ForumTopics updateForumTopic(Long id, ForumTopicsDTO dto) {
+        ForumTopics existingTopic = topicsRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Topic not found with id: " + id));
+
+        String title = dto.getTitle();
+        String content = dto.getContent();
+        String tags = dto.getTags();
+
+        // Validate title
+        if (title == null || title.trim().length() < 5 || !title.matches("^[A-Za-z0-9 ,.\\-!?']{5,100}$")) {
+            throw new IllegalArgumentException("Invalid title. It must be 5–100 characters long and can include letters, numbers, basic punctuation, and spaces.");
+        }
+
+        // Check if title is changed and new title is unique
+        if (!existingTopic.getTitle().equals(title) && topicsRepo.findByTitle(title).isPresent()) {
+            throw new IllegalArgumentException("Topic title must be unique");
+        }
+
+        // Validate content
+        if (content == null || content.trim().length() < 10) {
+            throw new IllegalArgumentException("Content must be at least 10 characters long.");
+        }
+
+        // Validate tags
+        if (tags != null && !tags.matches("^[a-zA-Z0-9,\\- ]{0,100}$")) {
+            throw new IllegalArgumentException("Tags can only contain letters, numbers, commas, hyphens, and spaces.");
+        }
+
+        // Update fields
+        existingTopic.setTitle(title);
+        existingTopic.setContent(content);
+        existingTopic.setTags(tags);
+        existingTopic.setSlug(generateSlug(title)); // Regenerate slug if title changed
+
+        return topicsRepo.save(existingTopic);
+    }
 }
