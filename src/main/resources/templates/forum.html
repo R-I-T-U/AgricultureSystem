@@ -95,8 +95,7 @@
                     </div>
                     </a>
                     <div class="admin-table-actions" th:if="${session.userId == topic.author.id}">
-                        <!--                            th:onclick="'editCategory(' + ${category.id} + ')'"-->
-                        <button class="admin-table-action edit">
+                        <button th:onclick="'editForum(' + ${topic.id} + ')'" class="admin-table-action edit">
                             <i class="fas fa-edit"></i>
                         </button>
                         <button th:onclick="'deleteForum(' + ${topic.id} + ')'" class="admin-table-action delete">
@@ -190,6 +189,8 @@
             <span class="close-modal">&times;</span>
             <h2>Create New Topic</h2>
             <form id="newTopicForm">
+                <input type="hidden" id="id" name="id" >
+
                 <div class="form-group">
                     <label for="topicTitle">Title*</label>
                     <input type="text" id="topicTitle" name="title" required

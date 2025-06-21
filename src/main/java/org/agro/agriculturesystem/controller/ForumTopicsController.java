@@ -14,7 +14,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
-
 @RestController
 @RequestMapping("/api/forum/topics")
 public class ForumTopicsController {
@@ -27,12 +26,11 @@ public class ForumTopicsController {
     }
 
     @PostMapping
-    public ResponseEntity<?> createTopic(@Valid @RequestBody ForumTopicsDTO dto, HttpSession session) {
-        int current = (int) session.getAttribute("userId");
-        if (current == 0) {
+    public ResponseEntity<?> createTopic(@RequestBody @Valid ForumTopicsDTO dto, HttpSession session) {
+        Integer current = (Integer) session.getAttribute("userId");
+        if (current == null || current == 0) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of(
-                    "status", "error",
-                    "message", "User not logged in"
+                    "status", "error", "message", "User not logged in"
             ));
         }
         dto.setAuthorId(current);
@@ -45,16 +43,31 @@ public class ForumTopicsController {
                     "redirectUrl", "/forum"
             ));
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of(
-                    "status", "error",
-                    "message", e.getMessage()
-            ));
+            return ResponseEntity.badRequest().body(Map.of("status", "error", "message", e.getMessage()));
+        }
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<?> updateTopic(@PathVariable Long id, @RequestBody ForumTopicsDTO dto) {
+        try {
+            forumTopicsService.updateForumTopic(id, dto);
+            return ResponseEntity.ok(Map.of("status", "success", "message", "Topic updated successfully"));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("status", "error", "message", e.getMessage()));
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body(Map.of("status", "error", "message", "Failed to update topic"));
         }
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ForumTopics> getTopicById(@PathVariable Long id) {
-        return ResponseEntity.of(forumTopicsService.getTopicById(id));
+    public ResponseEntity<ForumTopicsDTO> getTopicById(@PathVariable Long id) {
+        try {
+            ForumTopics topic = forumTopicsService.getTopicById(id);
+            ForumTopicsDTO dto = mapToDto(topic);
+            return ResponseEntity.ok(dto);
+        } catch (Exception ex) {
+            return ResponseEntity.internalServerError().build();
+        }
     }
 
     @GetMapping
@@ -62,22 +75,30 @@ public class ForumTopicsController {
         return ResponseEntity.ok(forumTopicsService.getAllTopics(pageable));
     }
 
-//    @PutMapping("/{id}")
-//    public ResponseEntity<?> updateTopic(
-//            @PathVariable Long id,
-//            @RequestBody ForumTopicsDTO dto) {
-//        try {
-//            ForumTopics updated = forumTopicsService.updateTopic(id, dto);
-//            return ResponseEntity.ok(updated);
-//        } catch (RuntimeException e) {
-//            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-//                    .body(Map.of("error", e.getMessage()));
-//        }
-//    }
-//
-//    @DeleteMapping("/{id}")
-//    public ResponseEntity<Void> deleteTopic(@PathVariable Long id) {
-//        forumTopicsService.deleteTopic(id);
-//        return ResponseEntity.noContent().build();
-//    }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTopic(@PathVariable Long id) {
+        forumTopicsService.deleteTopic(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    private ForumTopicsDTO mapToDto(ForumTopics topic) {
+        ForumTopicsDTO dto = new ForumTopicsDTO();
+        dto.setId(topic.getId());
+        dto.setTitle(topic.getTitle());
+        dto.setContent(topic.getContent());
+        dto.setTags(topic.getTags());
+        dto.setSlug(topic.getSlug());
+        dto.setStatus(topic.getStatus());
+        dto.setUpdatedAt(topic.getUpdatedAt());
+
+        if (topic.getCategory() != null) {
+            dto.setCategoryId(topic.getCategory().getId());
+        }
+
+        if (topic.getAuthor() != null) {
+            dto.setAuthorId(topic.getAuthor().getId());
+        }
+
+        return dto;
+    }
 }
