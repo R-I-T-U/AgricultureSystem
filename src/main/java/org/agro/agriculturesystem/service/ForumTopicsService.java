@@ -97,7 +97,7 @@ public class ForumTopicsService {
     }
 
     @Transactional
-    public ForumTopics updateForumTopic(Long id, ForumTopicsDTO dto) {
+    public void updateForumTopic(Long id, ForumTopicsDTO dto) {
         ForumTopics existingTopic = topicsRepo.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Topic not found with id: " + id));
 
@@ -105,32 +105,28 @@ public class ForumTopicsService {
         String content = dto.getContent();
         String tags = dto.getTags();
 
-        // Validate title
         if (title == null || title.trim().length() < 5 || !title.matches("^[A-Za-z0-9 ,.\\-!?']{5,100}$")) {
-            throw new IllegalArgumentException("Invalid title. It must be 5–100 characters long and can include letters, numbers, basic punctuation, and spaces.");
+            throw new IllegalArgumentException("Invalid title. It must be 5–100 characters long and include allowed characters.");
         }
 
-        // Check if title is changed and new title is unique
         if (!existingTopic.getTitle().equals(title) && topicsRepo.findByTitle(title).isPresent()) {
             throw new IllegalArgumentException("Topic title must be unique");
         }
 
-        // Validate content
         if (content == null || content.trim().length() < 10) {
-            throw new IllegalArgumentException("Content must be at least 10 characters long.");
+            throw new IllegalArgumentException("Content must be at least 10 characters");
         }
 
-        // Validate tags
         if (tags != null && !tags.matches("^[a-zA-Z0-9,\\- ]{0,100}$")) {
-            throw new IllegalArgumentException("Tags can only contain letters, numbers, commas, hyphens, and spaces.");
+            throw new IllegalArgumentException("Tags must use only allowed characters");
         }
 
-        // Update fields
         existingTopic.setTitle(title);
         existingTopic.setContent(content);
         existingTopic.setTags(tags);
-        existingTopic.setSlug(generateSlug(title)); // Regenerate slug if title changed
+        existingTopic.setSlug(generateSlug(title));
 
-        return topicsRepo.save(existingTopic);
+        topicsRepo.save(existingTopic);
     }
+
 }

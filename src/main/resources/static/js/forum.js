@@ -44,52 +44,43 @@ function closeModal() {
 
 async function handleSubmit(e) {
     e.preventDefault();
+
+    const idField = document.getElementById("id");
+    const isEdit = idField && idField.value;
+
+    const topicData = {
+        title: document.getElementById('topicTitle').value.trim(),
+        content: document.getElementById('topicContent').value.trim(),
+        categoryId: document.getElementById('topicCategory').value,
+        tags: document.getElementById('topicTags').value.trim()
+    };
+
+    const url = isEdit ? `/api/forum/topics/${idField.value}` : '/api/forum/topics';
+    const method = isEdit ? 'PATCH' : 'POST';
+
     try {
-        const response = await fetch('/api/forum/topics', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                title: document.getElementById('topicTitle').value,
-                content: document.getElementById('topicContent').value,
-                categoryId: parseInt(document.getElementById('topicCategory').value),
-                tags: document.getElementById('topicTags').value
-            })
+        const response = await fetch(url, {
+            method,
+            headers: {'Content-Type': 'application/json'},
+            credentials: 'include',
+            body: JSON.stringify(topicData)
         });
 
         const result = await response.json();
-        if (!response.ok) throw new Error(result.message || "Failed to create topic");
 
-        if (result.status === "success") {
-            closeModal();
-            window.location.href = result.redirectUrl;
+        if (!response.ok) {
+            throw new Error(result.message || 'Failed to save topic');
         }
+
+        if (result.redirectUrl) {
+            window.location.href = result.redirectUrl;
+        } else {
+            location.reload();
+        }
+
     } catch (err) {
-        console.error('Error:', err);
-        alert(err.message);
+        alert("Error: " + err.message);
     }
-}
-
-function timeAgo(dateString) {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffMs = now - date;
-    const diffSec = Math.floor(diffMs / 1000);
-    const diffMin = Math.floor(diffSec / 60);
-    const diffHrs = Math.floor(diffMin / 60);
-    const diffDays = Math.floor(diffHrs / 24);
-    const diffWeeks = Math.floor(diffDays / 7);
-    const diffMonths = Math.floor(diffDays / 30);
-    const diffYears = Math.floor(diffDays / 365);
-
-    if (diffSec < 60) return 'Just now';
-    if (diffMin < 60) return `${diffMin} minute${diffMin > 1 ? 's' : ''} ago`;
-    if (diffHrs < 24) return `${diffHrs} hour${diffHrs > 1 ? 's' : ''} ago`;
-    if (diffDays < 7) return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
-    if (diffWeeks < 5) return `${diffWeeks} week${diffWeeks > 1 ? 's' : ''} ago`;
-    if (diffMonths < 12) return `${diffMonths} month${diffMonths > 1 ? 's' : ''} ago`;
-    return `${diffYears} year${diffYears > 1 ? 's' : ''} ago`;
 }
 
 function handleReplySubmit(e) {
@@ -245,14 +236,11 @@ function editForum(id) {
         })
         .then(data => {
             console.log('Parsed data:', data);
+            document.getElementById('id').value = data.id;
             document.getElementById('topicTitle').value = data.title;
             document.getElementById('topicCategory').value = data.categoryId;
             document.getElementById('topicContent').value = data.content;
             document.getElementById('topicTags').value = data.tags;
-
-            const form = document.getElementById('newTopicForm');
-            form.action = `/api/forum/topics/${id}`;
-            form.method = "PATCH"
 
             document.getElementById('newTopicModal').style.display = 'block';
         })
