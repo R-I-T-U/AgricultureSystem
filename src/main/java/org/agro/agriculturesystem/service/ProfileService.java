@@ -1,5 +1,6 @@
 package org.agro.agriculturesystem.service;
 
+import jakarta.transaction.Transactional;
 import org.agro.agriculturesystem.dto.ProfileDTO;
 import org.agro.agriculturesystem.model.Profile;
 import org.agro.agriculturesystem.model.User;
@@ -25,6 +26,7 @@ public class ProfileService {
         this.userRepository = userRepository;
     }
 
+    @Transactional
     public void addProfile(ProfileDTO profileDTO) {
         try {
             User user = userRepository.findById(profileDTO.getUserId())
@@ -47,6 +49,7 @@ public class ProfileService {
         }
     }
 
+    @Transactional
     public void updateProfile(ProfileDTO profileDTO) {
         try {
             // Find existing profile by user ID
@@ -98,7 +101,8 @@ public class ProfileService {
         }
     }
 
-    private void deleteImage(String filename) {
+    @Transactional
+    public void deleteImage(String filename) {
         if (filename == null || filename.isEmpty()) {
             return;
         }

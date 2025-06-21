@@ -7,7 +7,7 @@ import java.util.Set;
 
 @Data
 public class ForumTopicsDTO {
-    private int id;
+    private Long id;
     private String title;
     private String slug;
     private String content;

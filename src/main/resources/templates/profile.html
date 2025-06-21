@@ -75,17 +75,17 @@
             <span class="info-label">Email:</span>
             <span class="info-value" th:text="${user.email}"></span>
           </div>
-          <div class="info-row">
+          <div class="info-row" th:if="${profile != null and profile.phone != null and !profile.phone.isEmpty()}">
             <span class="info-label">Phone:</span>
-            <span class="info-value" th:text="${profile != null ? profile.phone:''}"></span>
+            <span class="info-value" th:text="${profile.phone}"></span>
           </div>
-          <div class="info-row">
+          <div class="info-row" th:if="${profile != null and profile.experience != null and !profile.experience.isEmpty()}">
             <span class="info-label">Farming Experience:</span>
-            <span class="info-value" th:text="${profile != null ? profile.experience + ' years':''}"></span>
+            <span class="info-value" th:text="${profile.experience + ' years'}"></span>
           </div>
-          <div class="info-row">
+          <div class="info-row" th:if="${profile != null and profile.specialization != null and !profile.specialization.isEmpty()}">
             <span class="info-label">Farming Specification:</span>
-            <span class="info-value" th:text="${profile != null ? profile.specialization:''}"></span>
+            <span class="info-value" th:text="${profile.specialization}"></span>
           </div>
           <div class="info-row">
             <span class="info-label">Member Since:</span>
