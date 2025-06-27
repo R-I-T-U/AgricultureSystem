@@ -27,6 +27,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const cancelFarmerInfoBtn = document.getElementById('cancelFarmerInfoBtn');
     const farmerInfoForm = document.getElementById('farmerInfoForm');
     const formNotice = document.getElementById('formNotice');
+    const profileImage = document.getElementById('profileImage');
+    const profileImageForm = document.getElementById('profileImageForm');
 
     if (editFarmerInfoBtn && farmerInfoDisplay && farmerInfoEdit && cancelFarmerInfoBtn) {
         editFarmerInfoBtn.addEventListener('click', async function() {
@@ -50,10 +52,6 @@ document.addEventListener('DOMContentLoaded', function() {
             formData.append('experience', document.getElementById("experience").value);
             formData.append('specialization', document.getElementById("specialization").value);
 
-            // const fileInput = document.getElementById('profileImage');
-            // if (fileInput.files[0]) {
-            //     formData.append('profileImage', fileInput.files[0]);
-            // }
             const id = document.getElementById("id");
 
             try {
@@ -79,6 +77,40 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    if (profileImageForm) {
+        profileImage.addEventListener('change', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append('profileImage', document.getElementById("profileImage").value);
+
+            const fileInput = document.getElementById('profileImage');
+            if (fileInput.files[0]) {
+                formData.append('profileImage', fileInput.files[0]);
+            }
+            const id = document.getElementById("id");
+
+            try {
+                const method = id && id.value? 'PATCH' : 'POST';
+
+                const response = await fetch('/api/profile', {
+                    method,
+                    credentials: 'include',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to save profile image');
+                }
+
+                location.reload();
+            } catch (error) {
+                formNotice.textContent = 'Error: ' + error.message;
+                formNotice.style.color = 'red';
+            }
+        });
+    }
 
     const closeModalBtns = document.querySelectorAll('.close-modal, .cancel-modal');
 

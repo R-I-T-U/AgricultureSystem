@@ -192,13 +192,13 @@
                 <input type="hidden" id="id" name="id" >
 
                 <div class="form-group">
-                    <label for="topicTitle">Title*</label>
+                    <label for="topicTitle">Title</label>
                     <input type="text" id="topicTitle" name="title" required
                            placeholder="Enter a descriptive title">
                 </div>
 
                 <div class="form-group">
-                    <label for="topicCategory">Category*</label>
+                    <label for="topicCategory">Category</label>
                     <select id="topicCategory" name="categoryId" required>
                         <option value="">Select a category</option>
                         <option th:each="category : ${fcategories}"
@@ -208,7 +208,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="topicContent">Content*</label>
+                    <label for="topicContent">Content</label>
                     <textarea id="topicContent" name="content" rows="8" required
                               placeholder="Share your detailed question or experience..."></textarea>
                 </div>

@@ -43,23 +43,27 @@
   <div class="profile-hero-content">
     <div class="profile-avatar">
       <div class="profile-avatar-placeholder">
-        <i class="fas fa-user"></i>
+        <img th:if="${profile != null and profile.profileImage != null}" th:src="'/uploads/profile/' + ${profile.profileImage}" alt="Profile Image"/>
+        <i class="fas fa-user" th:if="${profile == null or profile.profileImage == null}"></i>
       </div>
+
+
       <div class="profile-avatar-edit">
-        <label for="profileImageUpload">
+        <form id="profileImageForm" enctype="multipart/form-data">
+        <label for="profileImage">
           <i class="fas fa-camera"></i>
         </label>
-        <input type="file" id="profileImageUpload" accept="image/*" style="display: none;">
+        <input type="file" id="profileImage" name="profileImage" accept="image/*" style="display: none;">
+        </form>
       </div>
     </div>
-    <h1>Farmer Name</h1>
-<!--    <p class="profile-location"><i class="fas fa-map-marker-alt"></i> <span>Kathmandu, Nepal</span></p>-->
+    <h1 th:text="${profile != null && !#strings.isEmpty(profile.fullName) ? profile.fullName : user.name}"></h1>
+
   </div>
 </section>
 
 <section class="profile-content">
   <div class="container">
-    <!-- Profile Tab -->
     <div class="profile-tab-content active" id="profile-content">
       <div class="profile-card">
         <div class="profile-card-header">
