@@ -52,14 +52,24 @@ public class ProfileService {
     @Transactional
     public void updateProfile(ProfileDTO profileDTO) {
         try {
-            // Find existing profile by user ID
             Profile existingProfile = profileRepo.findByUserId(profileDTO.getUserId());
 
-            // Update fields
-            existingProfile.setPhone(profileDTO.getPhone());
-            existingProfile.setFullName(profileDTO.getFullName());
-            existingProfile.setExperience(profileDTO.getExperience());
-            existingProfile.setSpecialization(profileDTO.getSpecialization());
+            if (profileDTO.getPhone() != null) {
+                existingProfile.setPhone(profileDTO.getPhone());
+            }
+
+            if (profileDTO.getFullName() != null) {
+                existingProfile.setFullName(profileDTO.getFullName());
+            }
+
+            if (profileDTO.getExperience() != null) {
+                existingProfile.setExperience(profileDTO.getExperience());
+            }
+
+            if (profileDTO.getSpecialization() != null) {
+                existingProfile.setSpecialization(profileDTO.getSpecialization());
+            }
+
 
             // Handle image update if new image is provided
             if (profileDTO.getProfileImage() != null && !profileDTO.getProfileImage().isEmpty()) {

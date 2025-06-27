@@ -10,11 +10,9 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        // Handle uploaded farm guides
-        registry.addResourceHandler("/uploads/farmguides/**")
-                .addResourceLocations("file:" + System.getProperty("user.dir") + "/uploads/farmguides/");
+        registry.addResourceHandler("/uploads/**")
+                .addResourceLocations("file:" + System.getProperty("user.dir") + "/uploads/");
 
-        // Handle static resources
         registry.addResourceHandler("/**")
                 .addResourceLocations("classpath:/static/");
     }
