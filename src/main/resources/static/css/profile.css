@@ -45,30 +45,6 @@
     font-size: 4rem;
 }
 
-.profile-avatar-edit {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    background-color: rgba(0, 0, 0, 0.6);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.profile-avatar-edit:hover {
-    background-color: rgba(0, 0, 0, 0.8);
-}
-
-.profile-avatar-edit i {
-    color: #fff;
-    font-size: 1.2rem;
-}
-
 .profile-hero h1 {
     margin-bottom: 0.5rem;
     font-size: 2rem;
