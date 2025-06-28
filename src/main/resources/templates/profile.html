@@ -42,23 +42,17 @@
 <section class="profile-hero">
   <div class="profile-hero-content">
     <div class="profile-avatar">
-      <div class="profile-avatar-placeholder">
+      <form id="profileImageForm" enctype="multipart/form-data">
+      <input type="file" id="profileImage" name="profileImage" accept="image/*" style="display: none;"/>
+      </form>
+
+      <label for="profileImage" class="profile-avatar-placeholder" style="cursor: pointer;">
         <img th:if="${profile != null and profile.profileImage != null}" th:src="'/uploads/profile/' + ${profile.profileImage}" alt="Profile Image"/>
         <i class="fas fa-user" th:if="${profile == null or profile.profileImage == null}"></i>
-      </div>
+      </label>
 
-
-      <div class="profile-avatar-edit">
-        <form id="profileImageForm" enctype="multipart/form-data">
-        <label for="profileImage">
-          <i class="fas fa-camera"></i>
-        </label>
-        <input type="file" id="profileImage" name="profileImage" accept="image/*" style="display: none;">
-        </form>
-      </div>
     </div>
     <h1 th:text="${profile != null && !#strings.isEmpty(profile.fullName) ? profile.fullName : user.name}"></h1>
-
   </div>
 </section>
 
