@@ -9,7 +9,6 @@ public class ForumCatDTO {
     private String name;
     private String description;
     private int topicsCount;
-    private int postsCount;
     private String status;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

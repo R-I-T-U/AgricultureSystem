@@ -104,6 +104,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     throw new Error(error.message || 'Failed to save profile image');
                 }
 
+                alert("Profile saved successfully!");
                 location.reload();
             } catch (error) {
                 formNotice.textContent = 'Error: ' + error.message;
