@@ -64,6 +64,14 @@ public class AuthController {
             return "admin/login";
         }
 
+        long totalUsers = userService.getTotalRegularUsers();
+
+        long totalAdmins = userService.getTotalAdmin();
+
+        model.addAttribute("totalUsers", totalUsers);
+        model.addAttribute("totalAdmins", totalAdmins);
+
+
         Page<User> usr = userService.getPaginatedUsersList(page, size);
         model.addAttribute("userList", usr.getContent());
         model.addAttribute("currentPage", page);

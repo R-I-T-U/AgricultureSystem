@@ -37,7 +37,6 @@ public class ForumCatService {
         forumCat.setName(forumCatDTO.getName());
         forumCat.setDescription(forumCatDTO.getDescription());
         forumCat.setTopicsCount(0);
-        forumCat.setPostsCount(0);
         forumCat.setStatus(Objects.equals(forumCatDTO.getStatus(), "on") ? "on" : "off");
         forumCat.setCreatedAt(LocalDateTime.now());
         forumCat.setUpdatedAt(LocalDateTime.now());
@@ -82,17 +81,11 @@ public class ForumCatService {
         ForumCategory category = getCategoryById(id);
 
         // Business rule: Can't delete if it has content
-        if (category.getTopicsCount() > 0 || category.getPostsCount() > 0) {
+        if (category.getTopicsCount() > 0) {
             throw new RuntimeException(
-                    "Cannot delete category with existing content. Remove topics/posts first.");
+                    "Cannot delete category with existing content. Remove topics first.");
         }
 
         forumCatRepo.delete(category);
-    }
-
-    public static class ForumOperationException extends RuntimeException {
-        public ForumOperationException(String message) {
-            super(message);
-        }
     }
 }

@@ -111,7 +111,6 @@ public class ProfileService {
         }
     }
 
-    @Transactional
     public void deleteImage(String filename) {
         if (filename == null || filename.isEmpty()) {
             return;
