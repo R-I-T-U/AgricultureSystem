@@ -28,9 +28,6 @@ public class ForumCategory {
     @Column(name = "topics_count")
     private int topicsCount;
 
-    @Column(name = "posts_count")
-    private int postsCount;
-
     @Column
     private String status;
 

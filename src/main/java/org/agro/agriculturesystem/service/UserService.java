@@ -213,6 +213,10 @@ public class UserService extends User {
         return userRepository.countByRole("user");
     }
 
+    public long getTotalAdmin() {
+        return userRepository.countByRole("admin");
+    }
+
 }
 
     

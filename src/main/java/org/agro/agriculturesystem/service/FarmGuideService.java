@@ -175,13 +175,10 @@ public class FarmGuideService {
             throw new IllegalArgumentException("Invalid status. Allowed values: draft, published");
         }
 
-        // === UPDATING FIELDS AFTER VALIDATION ===
         if (dto.getFeaturedImage() != null && !dto.getFeaturedImage().isEmpty()) {
-            String newImageFileName = saveImage(dto.getFeaturedImage());
-            guide.setFeaturedImage(newImageFileName);
-        }
-
-        if (dto.getFeaturedImage() != null && !dto.getFeaturedImage().isEmpty()) {
+            if (guide.getFeaturedImage() != null) {
+                deleteImage(guide.getFeaturedImage());
+            }
             String newImageFileName = saveImage(dto.getFeaturedImage());
             guide.setFeaturedImage(newImageFileName);
         }
@@ -223,7 +220,6 @@ public class FarmGuideService {
         return farmGuideRepo.findBySlug(slug).orElseThrow(() -> new EntityNotFoundException("Guide not found"));
     }
 
-
     public String saveImage(MultipartFile imageFile) {
         if (imageFile == null || imageFile.isEmpty()) {
             return null;
@@ -252,6 +248,18 @@ public class FarmGuideService {
         } catch (IOException e) {
             e.printStackTrace();
             return null;
+        }
+    }
+
+    public void deleteImage(String filename) {
+        if (filename == null || filename.isEmpty()) {
+            return;
+        }
+        try {
+            Path filePath = Paths.get("uploads/farmguides/", filename);
+            Files.deleteIfExists(filePath);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to delete image: " + e.getMessage());
         }
     }
 
