@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>User Management - KrishiTech Admin</title>
+  <title>Users - KrishiTech Admin</title>
   <link rel="stylesheet" th:href="@{/css/styles.css}">
   <link rel="stylesheet" th:href="@{admin.css}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -32,15 +32,9 @@
           <li>
             <a th:href="@{users}" class="active">
               <i class="fas fa-users"></i>
-              <span>User Management</span>
+              <span>Users</span>
             </a>
           </li>
-<!--          <li>-->
-<!--            <a th:href="@{content}">-->
-<!--              <i class="fas fa-file-alt"></i>-->
-<!--              <span>Content Management</span>-->
-<!--            </a>-->
-<!--          </li>-->
           <li>
             <a th:href="@{adminGuides}">
               <i class="fas fa-book"></i>
@@ -59,30 +53,8 @@
               <span>Market Data</span>
             </a>
           </li>
-<!--          <li>-->
-<!--            <a th:href="@{adminMachinery}">-->
-<!--              <i class="fas fa-tractor"></i>-->
-<!--              <span>Machinery Listings</span>-->
-<!--            </a>-->
-<!--          </li>-->
         </ul>
 
-<!--        <div class="admin-sidebar-divider"></div>-->
-
-<!--        <ul>-->
-<!--          <li>-->
-<!--            <a href="analytics.html">-->
-<!--              <i class="fas fa-chart-bar"></i>-->
-<!--              <span>Analytics</span>-->
-<!--            </a>-->
-<!--          </li>-->
-<!--          <li>-->
-<!--            <a th:href="@{settings}">-->
-<!--              <i class="fas fa-cog"></i>-->
-<!--              <span>Settings</span>-->
-<!--            </a>-->
-<!--          </li>-->
-<!--        </ul>-->
       </nav>
     </aside>
 
@@ -91,11 +63,11 @@
       <!-- Header -->
       <header class="admin-header">
         <div class="admin-header-title">
-          <h1>User Management</h1>
+          <h1>Users</h1>
           <div class="admin-header-breadcrumb">
             <a href="dashboard.html">Home</a>
             <span>/</span>
-            <span>User Management</span>
+            <span>Users</span>
           </div>
         </div>
         
@@ -145,6 +117,32 @@
         </div>
       </header>
 
+      <div class="admin-dashboard-grid">
+        <div class="admin-card">
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon primary">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="admin-stat-content">
+              <h3 class="admin-stat-value" th:text="${totalUsers}"></h3>
+              <p class="admin-stat-label">Total Users</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon primary">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="admin-stat-content">
+              <h3 class="admin-stat-value" th:text="${totalAdmins}"></h3>
+              <p class="admin-stat-label">Total Admins</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div th:if="${param.error}" class="alert alert-danger alert-dismissible fade show fixed-top mx-auto mt-3" style="max-width: 800px; z-index: 1100;" role="alert">
         <span th:text="${param.error}">Invalid credentials!</span>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -154,11 +152,6 @@
       <div class="admin-card">
         <div class="admin-card-header">
           <h3 class="admin-card-title">Users</h3>
-          <div class="admin-card-actions">
-            <button class="btn btn-primary" id="addNewUser" type="submit">
-              <i class="fas fa-plus"></i> Add New User
-            </button>
-          </div>
         </div>
 
         <div class="admin-table-container">

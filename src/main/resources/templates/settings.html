@@ -42,17 +42,17 @@
 <section class="profile-hero">
     <div class="profile-hero-content">
         <div class="profile-avatar">
-            <div class="profile-avatar-placeholder">
-                <i class="fas fa-user"></i>
-            </div>
-            <div class="profile-avatar-edit">
-                <label for="profileImageUpload">
-                    <i class="fas fa-camera"></i>
-                </label>
-                <input type="file" id="profileImageUpload" accept="image/*" style="display: none;">
-            </div>
+            <form id="profileImageForm" enctype="multipart/form-data">
+                <input type="file" id="profileImage" name="profileImage" accept="image/*" style="display: none;"/>
+            </form>
+
+            <label for="profileImage" class="profile-avatar-placeholder" style="cursor: pointer;">
+                <img th:if="${profile != null and profile.profileImage != null}" th:src="'/uploads/profile/' + ${profile.profileImage}" alt="Profile Image"/>
+                <i class="fas fa-user" th:if="${profile == null or profile.profileImage == null}"></i>
+            </label>
+
         </div>
-        <h1>Farmer Name</h1>
+        <h1 th:text="${profile != null && !#strings.isEmpty(profile.fullName) ? profile.fullName : user.name}"></h1>
     </div>
 </section>
 
