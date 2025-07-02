@@ -337,18 +337,18 @@
             <tbody>
               <tr th:each="featuredGuide :${featuredGuides}">
                 <td th:text="${featuredGuide.title}"></td>
-                <td>Pest Control</td>
-                <td>1</td>
-                <td>June 18, 2025</td>
+                <td th:text="${featuredGuide.category}">Pest Control</td>
+                <td th:text="${featuredGuide.featuredPosition}"></td>
+                <td th:text="${#temporals.format(featuredGuide.createdAt, 'MMMM d, yyyy')}"></td>
                 <td>
                   <div class="admin-table-actions">
-                    <button class="admin-table-action">
+                    <button class="admin-table-action" th:onclick="'movePositionUp('+${featuredGuide.id}+')'">
                       <i class="fas fa-arrow-up"></i>
                     </button>
-                    <button class="admin-table-action" disabled>
+                    <button class="admin-table-action" th:onclick="'movePositionDown('+${featuredGuide.id}+')'">
                       <i class="fas fa-arrow-down"></i>
                     </button>
-                    <button class="admin-table-action delete">
+                    <button class="admin-table-action delete" th:onclick="'isNotFeatured('+${featuredGuide.id}+')'">
                       <i class="fas fa-times"></i>
                     </button>
                   </div>
@@ -618,15 +618,6 @@
           }
         });
       }
-
-      // Manage Featured button functionality
-      const manageFeaturedBtn = document.getElementById("manageFeaturedBtn");
-      if (manageFeaturedBtn) {
-        manageFeaturedBtn.addEventListener("click", () => {
-          // In a real application, this would open a modal or redirect to a management page
-          alert("Manage Featured Guides functionality would be implemented here");
-        });
-      }
     });
 
     function deleteCategory(id) {
@@ -753,13 +744,49 @@
       }
     });
 
-
-    // Helper function to generate slug (matches Java backend logic)
     function generateSlug(title) {
       return title.toLowerCase()
               .replace(/[^a-z0-9\s-]/g, "")  // Remove special chars
               .replace(/\s+/g, "-")          // Replace spaces with hyphens
               .replace(/-+/g, "-");           // Collapse multiple hyphens
+    }
+
+    async function isNotFeatured(id) {
+      if (!confirm("Are you sure you want to remove this from featured?")) return;
+
+      try {
+        const res = await fetch(`/farm-guides/${id}/remove-featured`, {
+          method: "POST"
+        });
+        location.reload();
+      } catch (err) {
+        console.error("Failed to remove from featured:", err);
+        alert("Error occurred while removing");
+      }
+    }
+
+    async function movePositionUp(id) {
+      try {
+        const res = await fetch(`/farm-guides/${id}/move-up`, { method: "POST" });
+        const message = await res.text();
+        alert(message);
+        location.reload();
+      } catch (err) {
+        console.error("Error moving up:", err);
+        alert("Move up failed");
+      }
+    }
+
+    async function movePositionDown(id) {
+      try {
+        const res = await fetch(`/farm-guides/${id}/move-down`, { method: "POST" });
+        const message = await res.text();
+        alert(message);
+        location.reload();
+      } catch (err) {
+        console.error("Error moving down:", err);
+        alert("Move down failed");
+      }
     }
 
   </script>

@@ -142,7 +142,6 @@ public class FarmGuideService {
     public void updateFarmGuide(FarmGuideDTO dto, int id, Integer userId) {
         FarmGuide guide = farmGuideRepo.findById(id).orElseThrow(() -> new RuntimeException("Guide not found"));
 
-        // === VALIDATIONS ===
         String title = dto.getTitle();
         if (title == null || title.trim().length() < 5 || !title.matches("^[a-zA-Z0-9\\s]+$")) {
             throw new IllegalArgumentException("Title must be at least 5 characters and contain only letters, numbers, and spaces.");
@@ -190,7 +189,6 @@ public class FarmGuideService {
         guide.setCategory(dto.getCategory());
         guide.setSubcategory(dto.getSubcategory());
         guide.setAuthorId(userId);
-//        guide.setViewCount(dto.getViewCount());
         guide.setMetaTitle(dto.getMetaTitle());
         guide.setMetaDescription(dto.getMetaDescription());
         guide.setUpdatedAt(LocalDateTime.now());
@@ -205,7 +203,7 @@ public class FarmGuideService {
 
         guide.setFeaturedPosition(dto.getFeaturedPosition());
         guide.setKeywords(dto.getKeywords());
-        // Suggested (add validation like in add method)
+
         if (dto.getStatus() != null && !isValidStatus(dto.getStatus())) {
             throw new IllegalArgumentException("Invalid status");
         }
@@ -215,7 +213,6 @@ public class FarmGuideService {
         farmGuideRepo.save(guide);
     }
 
-    // In FarmGuideService.java
     public FarmGuide getFarmGuideBySlug(String slug) {
         return farmGuideRepo.findBySlug(slug).orElseThrow(() -> new EntityNotFoundException("Guide not found"));
     }
@@ -228,20 +225,16 @@ public class FarmGuideService {
         try {
             String uploadDir = "uploads/farmguides/";
 
-            // Create the directory if it doesn't exist
             File directory = new File(uploadDir);
             if (!directory.exists()) {
                 directory.mkdirs();
             }
 
-            // Generate a unique filename (optional but good practice)
             String originalFilename = imageFile.getOriginalFilename();
             String fileName = System.currentTimeMillis() + "_" + originalFilename;
 
-            // Full path to save the file
             Path filePath = Paths.get(uploadDir, fileName);
 
-            // Save the file
             Files.write(filePath, imageFile.getBytes());
 
             return fileName;
@@ -266,6 +259,14 @@ public class FarmGuideService {
     public Page<FarmGuide> getPaginatedFarmGuides(int page, int size) {
         Pageable pageable = PageRequest.of(page - 1, size);
         return farmGuideRepo.findAll(pageable);
+    }
+
+    public void save(FarmGuide guide) {
+        farmGuideRepo.save(guide);
+    }
+
+    public List<FarmGuide> getAllFeatured() {
+        return farmGuideRepo.findByFeaturedTrueOrderByFeaturedPositionAsc();
     }
 
 }
