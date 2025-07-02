@@ -3,6 +3,7 @@ package org.agro.agriculturesystem.controller;
 import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.dto.FarmGuideDTO;
 import org.agro.agriculturesystem.model.FarmGuide;
+import org.agro.agriculturesystem.repository.FarmGuideRepo;
 import org.agro.agriculturesystem.service.FarmGuideService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -16,6 +17,8 @@ public class FarmGuideController {
 
     @Autowired
     private FarmGuideService farmGuideService;
+    @Autowired
+    private FarmGuideRepo farmGuideRepo;
 
     @PostMapping(value = "/createFarmGuide")
     public String createFarmGuide(@ModelAttribute("farmGuide") FarmGuideDTO farmGuideDTO, HttpSession session) {
@@ -65,4 +68,57 @@ public class FarmGuideController {
         model.addAttribute("guide", guide);
         return "admin/readAGuide";
     }
+
+    @PostMapping("/farm-guides/{id}/remove-featured")
+    @ResponseBody
+    public ResponseEntity<String> removeFromFeatured(@PathVariable int id) {
+        FarmGuide guide = farmGuideService.getFarmGuideById(id);
+        if (guide == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Guide not found");
+        }
+
+        guide.setFeatured(false);
+        guide.setFeaturedPosition(0);
+        farmGuideService.save(guide);
+
+        return ResponseEntity.ok("Removed from featured");
+    }
+
+    @PostMapping("/farm-guides/{id}/move-up")
+    @ResponseBody
+    public ResponseEntity<String> moveUp(@PathVariable int id) {
+        FarmGuide guide = farmGuideService.getFarmGuideById(id);
+        if (guide == null) {
+            return ResponseEntity.badRequest().body("Guide not found");
+        }
+
+        int pos = guide.getFeaturedPosition();
+        if (pos <= 1) {
+            return ResponseEntity.ok("Already at top");
+        }
+
+        guide.setFeaturedPosition(pos - 1);
+        farmGuideService.save(guide);
+        return ResponseEntity.ok("Moved up to position " + guide.getFeaturedPosition());
+    }
+
+    @PostMapping("/farm-guides/{id}/move-down")
+    @ResponseBody
+    public ResponseEntity<String> moveDown(@PathVariable int id) {
+        FarmGuide guide = farmGuideService.getFarmGuideById(id);
+        if (guide == null) {
+            return ResponseEntity.badRequest().body("Guide not found");
+        }
+
+        int pos = guide.getFeaturedPosition();
+        int total = farmGuideService.getAllFeatured().size();
+        if (pos >= total) {
+            return ResponseEntity.ok("Already at bottom");
+        }
+
+        guide.setFeaturedPosition(pos + 1);
+        farmGuideService.save(guide);
+        return ResponseEntity.ok("Moved down to position " + guide.getFeaturedPosition());
+    }
+
 }
