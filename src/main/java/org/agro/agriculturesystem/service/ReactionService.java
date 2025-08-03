@@ -78,7 +78,7 @@ public class ReactionService {
     }
 
     @Transactional
-    public Map<String, Object> addReaction(ReactionDTO reactionDTO) {
+    public void addReaction(ReactionDTO reactionDTO) {
         User user = userRepo.findById(reactionDTO.getUserId())
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
@@ -114,11 +114,7 @@ public class ReactionService {
                 reaction.setLastToggleTime(LocalDateTime.now());
                 reactionRepo.save(reaction);
 
-                return Map.of(
-                        "status", "success",
-                        "action", reaction.getIsActive() ? "added" : "removed",
-                        "message", reaction.getIsActive() ? "Reaction added successfully" : "Reaction removed successfully"
-                );
+                return;
             } else {
                 // Different reaction type - update the existing one
                 reaction.setReactionType(reactionDTO.getReactionType());
@@ -126,11 +122,7 @@ public class ReactionService {
                 reaction.setToggleCount(0);
                 reaction.setLastToggleTime(LocalDateTime.now());
                 reactionRepo.save(reaction);
-                return Map.of(
-                        "status", "success",
-                        "action", "updated",
-                        "message", "Reaction updated successfully"
-                );
+                return;
             }
         }
 
@@ -153,11 +145,6 @@ public class ReactionService {
                     .build();
 
             reactionRepo.save(newReaction);
-            return Map.of(
-                    "status", "success",
-                    "action", "added",
-                    "message", "Reaction added successfully"
-            );
         } catch (Exception e) {
             throw new IllegalStateException("Could not add reaction: " + e.getMessage());
         }
