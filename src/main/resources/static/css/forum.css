@@ -930,3 +930,28 @@
         text-align: center;
     }
 }
+
+.reaction-button {
+    padding: 5px 10px;
+    border: 1px solid var(--forum-border);
+    border-radius: 20px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reaction-button:hover {
+    background-color: var(--forum-primary-light);
+    border-color: var(--forum-primary);
+}
+
+.reaction-button.active {
+    background-color: var(--forum-primary-light);
+    border-color: var(--forum-primary);
+    color: var(--forum-primary-dark);
+}
+
+.reaction-button .count {
+    margin-left: 5px;
+    font-weight: bold;
+}

@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Service
 public class ReactionService {
@@ -29,30 +30,6 @@ public class ReactionService {
         this.forumTopicsRepo = forumTopicsRepo;
         this.userRepo = userRepo;
         this.forumReplyRepo = forumReplyRepo;
-    }
-
-    @Transactional
-    public void addReaction(ReactionDTO reactionDTO) {
-        try {
-            User user = userRepo.findById(reactionDTO.getUserId())
-                    .orElseThrow(() -> new IllegalArgumentException("User  not found"));
-
-            ForumTopics topic = forumTopicsRepo.findById(reactionDTO.getTopicId()).orElse(null);
-            ForumReply reply = forumReplyRepo.findById(reactionDTO.getReplyId()).orElse(null);
-
-            Reaction reaction = Reaction.builder()
-                    .reactionType(reactionDTO.getReactionType())
-                    .topic(topic)
-                    .user(user)
-                    .reply(reply)
-                    .createdAt(LocalDateTime.now())
-                    .build();
-
-            Reaction savedReaction = reactionRepo.save(reaction);
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw e;
-        }
     }
 
     private ReactionDTO convertToDTO(Reaction reaction) {
@@ -100,4 +77,74 @@ public class ReactionService {
         }
     }
 
+    @Transactional
+    public void addReaction(ReactionDTO reactionDTO) {
+        User user = userRepo.findById(reactionDTO.getUserId())
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+
+        // Check for existing reaction of the same type
+        boolean reactionExists;
+        if (reactionDTO.getTopicId() != null) {
+            reactionExists = reactionRepo.existsByUserAndTopicAndReactionType(
+                    (long) user.getId(),
+                    reactionDTO.getTopicId(),
+                    reactionDTO.getReactionType()
+            );
+        } else if (reactionDTO.getReplyId() != null) {
+            reactionExists = reactionRepo.existsByUserAndReplyAndReactionType(
+                    (long) user.getId(),
+                    reactionDTO.getReplyId(),
+                    reactionDTO.getReactionType()
+            );
+        } else {
+            throw new IllegalArgumentException("Either topicId or replyId must be provided");
+        }
+
+        if (reactionExists) {
+            throw new IllegalStateException("You have already reacted with this reaction type");
+        }
+
+        // Check if user has a different reaction type
+        Optional<Reaction> existingDifferentReaction;
+        if (reactionDTO.getTopicId() != null) {
+            existingDifferentReaction = reactionRepo.findByUserAndTopic((long) user.getId(), reactionDTO.getTopicId());
+        } else {
+            existingDifferentReaction = reactionRepo.findByUserAndReply((long) user.getId(), reactionDTO.getReplyId());
+        }
+
+        // If user has a different reaction, remove it first
+        if (existingDifferentReaction.isPresent()) {
+            Reaction oldReaction = existingDifferentReaction.get();
+            if (oldReaction.getReactionType().equals(reactionDTO.getReactionType())) {
+                // Remove the reaction if it's the same type
+                reactionRepo.delete(oldReaction);
+                return;
+            } else {
+                // Update the reaction if it's a different type
+                oldReaction.setReactionType(reactionDTO.getReactionType());
+                reactionRepo.save(oldReaction);
+                return;
+            }
+        }
+
+        // Create new reaction if none exists
+        ForumTopics topic = reactionDTO.getTopicId() != null ?
+                forumTopicsRepo.findById(reactionDTO.getTopicId()).orElse(null) : null;
+        ForumReply reply = reactionDTO.getReplyId() != null ?
+                forumReplyRepo.findById(reactionDTO.getReplyId()).orElse(null) : null;
+
+        try {
+            Reaction newReaction = Reaction.builder()
+                    .reactionType(reactionDTO.getReactionType())
+                    .topic(topic)
+                    .user(user)
+                    .reply(reply)
+                    .createdAt(LocalDateTime.now())
+                    .build();
+
+            reactionRepo.save(newReaction);
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not add reaction: " + e.getMessage());
+        }
+    }
 }
