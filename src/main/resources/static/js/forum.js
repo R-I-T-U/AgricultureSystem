@@ -246,3 +246,68 @@ function editForum(id) {
         })
         .catch(err => alert("Failed to load topic: " + err));
 }
+
+async function handleReaction(button) {
+    const reactionType = button.getAttribute('data-reaction-type');
+    const topicId = button.getAttribute('data-topic-id');
+    const replyId = button.getAttribute('data-reply-id');
+    const countSpan = button.querySelector(".count");
+    const currentCount = parseInt(countSpan.innerText, 10);
+
+    try {
+        const response = await fetch('/api/reactions', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                reactionType: reactionType,
+                topicId: topicId,
+                replyId: replyId
+            })
+        });
+
+        if (!response.ok) throw new Error(await response.text());
+
+        const result = await response.json();
+
+        // Update reaction count based on action
+        switch (result.action) {
+            case "added":
+                countSpan.innerText = currentCount + 1;
+                button.classList.add('active');
+                // Remove active class from other reaction buttons in the same group
+                const siblingButtons = button.parentElement.querySelectorAll('[data-reaction-type]');
+                siblingButtons.forEach(sibling => {
+                    if (sibling !== button) {
+                        sibling.classList.remove('active');
+                        const siblingCount = sibling.querySelector(".count");
+                        const count = parseInt(siblingCount.innerText, 10);
+                        if (count > 0) siblingCount.innerText = count - 1;
+                    }
+                });
+                break;
+            case "removed":
+                countSpan.innerText = currentCount - 1;
+                button.classList.remove('active');
+                break;
+            case "updated":
+                // Remove one from previous reaction and add one to new reaction
+                button.classList.add('active');
+                const otherButtons = button.parentElement.querySelectorAll('[data-reaction-type]');
+                otherButtons.forEach(other => {
+                    if (other !== button && other.classList.contains('active')) {
+                        other.classList.remove('active');
+                        const otherCount = other.querySelector(".count");
+                        const count = parseInt(otherCount.innerText, 10);
+                        if (count > 0) otherCount.innerText = count - 1;
+                    }
+                });
+                countSpan.innerText = currentCount + 1;
+                break;
+        }
+    } catch (error) {
+        console.error("Reaction error:", error);
+        alert("Failed to process reaction: " + error.message);
+    }
+}

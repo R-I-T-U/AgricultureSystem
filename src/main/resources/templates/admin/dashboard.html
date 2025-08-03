@@ -117,24 +117,12 @@
                 <div class="admin-user-role" th:text="${session.role}"></div>
               </div>
             </button>
-            
+
             <div class="admin-user-dropdown" id="userDropdown">
               <ul>
-                <li>
-                  <a href="profile.html">
-                    <i class="fas fa-user"></i>
-                    Profile
-                  </a>
-                </li>
-                <li>
-                  <a href="settings.html">
-                    <i class="fas fa-cog"></i>
-                    Settings
-                  </a>
-                </li>
                 <div class="admin-user-dropdown-divider"></div>
                 <li>
-                  <a href="login.html">
+                  <a th:href="@{/adminLogout}">
                     <i class="fas fa-sign-out-alt"></i>
                     Logout
                   </a>
@@ -185,23 +173,6 @@
             </div>
           </div>
         </div>
-        
-        <!-- Stat Card 4 -->
-<!--        <div class="admin-card">-->
-<!--          <div class="admin-stat-card">-->
-<!--            <div class="admin-stat-icon warning">-->
-<!--              <i class="fas fa-tractor"></i>-->
-<!--            </div>-->
-<!--            <div class="admin-stat-content">-->
-<!--              <h3 class="admin-stat-value">342</h3>-->
-<!--              <p class="admin-stat-label">Machinery Listings</p>-->
-<!--              <div class="admin-stat-change positive">-->
-<!--                <i class="fas fa-arrow-up"></i>-->
-<!--                <span>5% from last month</span>-->
-<!--              </div>-->
-<!--            </div>-->
-<!--          </div>-->
-<!--        </div>-->
       </div>
       
       <!-- Charts Row -->
@@ -220,21 +191,7 @@
             <!-- Chart will be rendered here by JavaScript -->
           </div>
         </div>
-        
-        <!-- Content Growth Chart -->
-        <div class="admin-card">
-          <div class="admin-card-header">
-            <h3 class="admin-card-title">Content Growth</h3>
-            <div class="admin-card-actions">
-              <button class="admin-card-action">
-                <i class="fas fa-ellipsis-v"></i>
-              </button>
-            </div>
-          </div>
-          <div class="admin-chart-container" id="contentGrowthChart">
-            <!-- Chart will be rendered here by JavaScript -->
-          </div>
-        </div>
+
       </div>
     </main>
   </div>
