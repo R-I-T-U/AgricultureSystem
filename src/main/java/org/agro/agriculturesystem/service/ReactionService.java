@@ -82,51 +82,50 @@ public class ReactionService {
         User user = userRepo.findById(reactionDTO.getUserId())
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
-        // Check for existing reaction of the same type
-        boolean reactionExists;
+        Optional<Reaction> existingReaction;
         if (reactionDTO.getTopicId() != null) {
-            reactionExists = reactionRepo.existsByUserAndTopicAndReactionType(
-                    user.getId(),
-                    reactionDTO.getTopicId(),
-                    reactionDTO.getReactionType()
-            );
+            existingReaction = reactionRepo.findByUserAndTopic((long) user.getId(), reactionDTO.getTopicId());
         } else if (reactionDTO.getReplyId() != null) {
-            reactionExists = reactionRepo.existsByUserAndReplyAndReactionType(
-                    user.getId(),
-                    reactionDTO.getReplyId(),
-                    reactionDTO.getReactionType()
-            );
+            existingReaction = reactionRepo.findByUserAndReply((long) user.getId(), reactionDTO.getReplyId());
         } else {
             throw new IllegalArgumentException("Either topicId or replyId must be provided");
         }
 
-        if (reactionExists) {
-            throw new IllegalStateException("You have already reacted with this reaction type");
-        }
+        // Handle existing reaction
+        if (existingReaction.isPresent()) {
+            Reaction reaction = existingReaction.get();
 
-        // Check if user has a different reaction type
-        Optional<Reaction> existingDifferentReaction;
-        if (reactionDTO.getTopicId() != null) {
-            existingDifferentReaction = reactionRepo.findByUserAndTopic(user.getId(), reactionDTO.getTopicId());
-        } else {
-            existingDifferentReaction = reactionRepo.findByUserAndReply(user.getId(), reactionDTO.getReplyId());
-        }
+            // Check if this is a toggle operation (same reaction type)
+            if (reaction.getReactionType().equals(reactionDTO.getReactionType())) {
+                // Check toggle count limit
+                if (reaction.getToggleCount() >= 2) {
+                    // Check if 15 minutes have passed since last toggle
+                    if (reaction.getLastToggleTime().plusMinutes(15).isAfter(LocalDateTime.now())) {
+                        throw new IllegalStateException("You have reached the maximum number of toggles. Please wait 15 minutes before trying again.");
+                    } else {
+                        // Reset toggle count after 15 minutes
+                        reaction.setToggleCount(0);
+                    }
+                }
 
-        // If user has a different reaction, remove it first
-        if (existingDifferentReaction.isPresent()) {
-            Reaction oldReaction = existingDifferentReaction.get();
-            if (oldReaction.getReactionType().equals(reactionDTO.getReactionType())) {
-                // Remove the reaction if it's the same type
-                reactionRepo.delete(oldReaction);
+                // Toggle the reaction
+                reaction.setIsActive(!reaction.getIsActive());
+                reaction.setToggleCount(reaction.getToggleCount() + 1);
+                reaction.setLastToggleTime(LocalDateTime.now());
+                reactionRepo.save(reaction);
+
                 return Map.of(
                         "status", "success",
-                        "action", "removed",
-                        "message", "Reaction removed successfully"
+                        "action", reaction.getIsActive() ? "added" : "removed",
+                        "message", reaction.getIsActive() ? "Reaction added successfully" : "Reaction removed successfully"
                 );
             } else {
-                // Update the reaction if it's a different type
-                oldReaction.setReactionType(reactionDTO.getReactionType());
-                reactionRepo.save(oldReaction);
+                // Different reaction type - update the existing one
+                reaction.setReactionType(reactionDTO.getReactionType());
+                reaction.setIsActive(true);
+                reaction.setToggleCount(0);
+                reaction.setLastToggleTime(LocalDateTime.now());
+                reactionRepo.save(reaction);
                 return Map.of(
                         "status", "success",
                         "action", "updated",
@@ -135,7 +134,7 @@ public class ReactionService {
             }
         }
 
-        // Create new reaction if none exists
+        // Create new reaction
         ForumTopics topic = reactionDTO.getTopicId() != null ?
                 forumTopicsRepo.findById(reactionDTO.getTopicId()).orElse(null) : null;
         ForumReply reply = reactionDTO.getReplyId() != null ?
@@ -148,6 +147,9 @@ public class ReactionService {
                     .user(user)
                     .reply(reply)
                     .createdAt(LocalDateTime.now())
+                    .toggleCount(0)
+                    .lastToggleTime(LocalDateTime.now())
+                    .isActive(true)
                     .build();
 
             reactionRepo.save(newReaction);
