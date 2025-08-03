@@ -161,5 +161,9 @@ public class AuthController {
         }
     }
 
-
+    @GetMapping("/adminLogout")
+    public String logoutAdmin(HttpSession session) {
+        session.invalidate();
+        return "redirect:/adminLogin";
+    }
 }
