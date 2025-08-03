@@ -41,13 +41,4 @@ public class Reaction {
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
-
-    @Column(name = "toggle_count", nullable = false)
-    private Integer toggleCount = 0;
-
-    @Column(name = "last_toggle_time")
-    private LocalDateTime lastToggleTime;
-
-    @Column(name = "is_active", nullable = false)
-    private Boolean isActive = true;
 }
