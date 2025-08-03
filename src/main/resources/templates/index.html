@@ -150,10 +150,10 @@
       <div class="footer-column">
         <h3>Quick Links</h3>
         <ul>
-          <li><a href="guides.html">Farming Guides</a></li>
-          <li><a href="weather-forecast.html">Weather Forecast</a></li>
-          <li><a href="forum.html">Community Forum</a></li>
-          <li><a href="market-forecast.html">Market Insights</a></li>
+          <li><a th:href="@{/guides}">Farming Guides</a></li>
+          <li><a th:href="@{/weatherForecast}">Weather Forecast</a></li>
+          <li><a th:href="@{/marketForecast}">Market Price Forecast</a></li>
+          <li><a th:href="@{/forum}">Community Forums</a></li>
         </ul>
       </div>
       <div class="footer-column">
@@ -164,19 +164,8 @@
           <li><i class="fas fa-envelope"></i> KrishiTech@gmail.com</li>
         </ul>
       </div>
-      <div class="footer-column">
-        <h3>Legal</h3>
-        <ul>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms of Service</a></li>
-          <li><a href="#">Cookie Policy</a></li>
-        </ul>
-      </div>
     </div>
   </div>
-<!--  <div class="footer-bottom">-->
-<!--    <p>&copy; 2025 KrishiTech. All rights reserved.</p>-->
-<!--  </div>-->
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script th:src="@{/js/script.js}"></script>
