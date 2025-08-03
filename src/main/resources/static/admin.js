@@ -1,217 +1,121 @@
-import { Chart } from "@/components/ui/chart"
-// Wait for DOM to be fully loaded
-document.addEventListener("DOMContentLoaded", () => {
-  // Sidebar toggle functionality
-  const sidebarToggle = document.getElementById("sidebarToggle")
-  const adminSidebar = document.getElementById("adminSidebar")
-
-  if (sidebarToggle && adminSidebar) {
-    sidebarToggle.addEventListener("click", () => {
-      adminSidebar.classList.toggle("show")
-    })
-  }
-
-  // User dropdown menu
-  const userMenuButton = document.getElementById("userMenuButton")
-  const userDropdown = document.getElementById("userDropdown")
+// Wait for the DOM to be fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+  // User Menu Dropdown Functionality
+  const userMenuButton = document.getElementById('userMenuButton');
+  const userDropdown = document.getElementById('userDropdown');
 
   if (userMenuButton && userDropdown) {
-    userMenuButton.addEventListener("click", (e) => {
-      e.stopPropagation()
-      userDropdown.classList.toggle("show")
-    })
+    // Toggle dropdown when clicking the button
+    userMenuButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      userDropdown.style.display = userDropdown.style.display === 'block' ? 'none' : 'block';
+    });
 
     // Close dropdown when clicking outside
-    document.addEventListener("click", (e) => {
-      if (userDropdown.classList.contains("show") && !userMenuButton.contains(e.target)) {
-        userDropdown.classList.remove("show")
+    document.addEventListener('click', function(event) {
+      if (!userMenuButton.contains(event.target) && !userDropdown.contains(event.target)) {
+        userDropdown.style.display = 'none';
       }
-    })
+    });
   }
 
-  // Admin login form submission
-  const adminLoginForm = document.getElementById("adminLoginForm")
+  // Sidebar Toggle Functionality
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const adminSidebar = document.getElementById('adminSidebar');
 
-  if (adminLoginForm) {
-    adminLoginForm.addEventListener("submit", (e) => {
-      e.preventDefault()
+  if (sidebarToggle && adminSidebar) {
+    sidebarToggle.addEventListener('click', function() {
+      adminSidebar.classList.toggle('collapsed');
+    });
+  }
 
-      const email = document.getElementById("email").value
-      const password = document.getElementById("password").value
+  // User Modal Functionality
+  const addCategoryBtn = document.getElementById('addNewUser');
+  const modal = document.getElementById('addUserModel');
+  const closeButtons = document.querySelectorAll('.admin-modal-close');
 
-      // In a real application, this would validate credentials against a server
-      // For demo purposes, we'll just redirect to the dashboard
-      if (email && password) {
-        window.location.href = "dashboard.html"
-      } else {
-        alert("Please enter both email and password")
+  if (addCategoryBtn && modal) {
+    addCategoryBtn.addEventListener('click', () => {
+      modal.style.display = 'block';
+    });
+
+    closeButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        modal.style.display = 'none';
+      });
+    });
+
+    window.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        modal.style.display = 'none';
       }
-    })
+    });
   }
 
-  // Edit user form submission
-  const editUserForm = document.getElementById("editUserForm")
-
-  if (editUserForm) {
-    editUserForm.addEventListener("submit", (e) => {
-      e.preventDefault()
-
-      // In a real application, this would send the form data to the server
-      // For demo purposes, we'll just show a success message and redirect
-      alert("User information updated successfully!")
-      window.location.href = "users.html"
-    })
-  }
-
-  // Initialize charts if they exist on the page
-  initCharts()
-
-  // Handle delete buttons
-  const deleteButtons = document.querySelectorAll(".admin-table-action.delete")
-
-  if (deleteButtons.length > 0) {
-    deleteButtons.forEach((button) => {
-      button.addEventListener("click", function () {
-        if (confirm("Are you sure you want to delete this item? This action cannot be undone.")) {
-          // In a real application, this would send a delete request to the server
-          // For demo purposes, we'll just remove the row from the table
-          const row = this.closest("tr")
-          if (row) {
-            row.remove()
-          } else {
-            // For media items
-            const mediaItem = this.closest(".admin-media-item")
-            if (mediaItem) {
-              mediaItem.remove()
-            }
-          }
+  // Alert Dismissal
+  const alertCloseButtons = document.querySelectorAll('.btn-close');
+  if (alertCloseButtons) {
+    alertCloseButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const alert = this.closest('.alert');
+        if (alert) {
+          alert.remove();
         }
-      })
-    })
+      });
+    });
   }
+});
 
-  // Upload media button
-  const uploadMediaBtn = document.getElementById("uploadMediaBtn")
-
-  if (uploadMediaBtn) {
-    uploadMediaBtn.addEventListener("click", () => {
-      // In a real application, this would open a file upload dialog
-      // For demo purposes, we'll just show an alert
-      alert("File upload functionality would be implemented here")
-    })
-  }
-})
-
-// Initialize charts for the dashboard
-function initCharts() {
-  // User Activity Chart
-  const userActivityChart = document.getElementById("userActivityChart")
-
-  if (userActivityChart) {
-    new Chart(userActivityChart, {
-      type: "line",
-      data: {
-        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-        datasets: [
-          {
-            label: "Active Users",
-            data: [1500, 1700, 1850, 2100, 2400, 2845],
-            borderColor: "#4caf50",
-            backgroundColor: "rgba(76, 175, 80, 0.1)",
-            tension: 0.3,
-            fill: true,
-          },
-          {
-            label: "New Registrations",
-            data: [300, 350, 320, 380, 450, 520],
-            borderColor: "#2196f3",
-            backgroundColor: "rgba(33, 150, 243, 0.1)",
-            tension: 0.3,
-            fill: true,
-          },
-        ],
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            position: "top",
-          },
-          tooltip: {
-            mode: "index",
-            intersect: false,
-          },
-        },
-        scales: {
-          y: {
-            beginAtZero: true,
-            grid: {
-              drawBorder: false,
-            },
-          },
-          x: {
-            grid: {
-              display: false,
-            },
-          },
-        },
-      },
-    })
-  }
-
-  // Content Growth Chart
-  const contentGrowthChart = document.getElementById("contentGrowthChart")
-
-  if (contentGrowthChart) {
-    new Chart(contentGrowthChart, {
-      type: "bar",
-      data: {
-        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-        datasets: [
-          {
-            label: "Guides",
-            data: [20, 25, 30, 35, 42, 48],
-            backgroundColor: "#4caf50",
-          },
-          {
-            label: "Forum Posts",
-            data: [150, 180, 210, 250, 280, 320],
-            backgroundColor: "#ff9800",
-          },
-          {
-            label: "Machinery Listings",
-            data: [45, 52, 60, 68, 75, 85],
-            backgroundColor: "#2196f3",
-          },
-        ],
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            position: "top",
-          },
-          tooltip: {
-            mode: "index",
-            intersect: false,
-          },
-        },
-        scales: {
-          y: {
-            beginAtZero: true,
-            grid: {
-              drawBorder: false,
-            },
-          },
-          x: {
-            grid: {
-              display: false,
-            },
-          },
-        },
-      },
-    })
+// User Management Functions
+function deleteUser(id) {
+  if (confirm("Are you sure you want to delete this user?")) {
+    fetch(`/deleteUser/${id}`, { method: 'DELETE' })
+        .then(() => {
+          location.reload();
+        })
+        .catch(err => alert("Delete failed: " + err));
   }
 }
+
+function editUser(id) {
+  document.querySelector('#addUserModel h3').textContent = 'Update User';
+  fetch(`/getUser/${id}`)
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('name').value = data.name;
+        document.getElementById('email').value = data.email;
+        document.getElementById('password').value = data.password;
+        document.getElementById('role').value = data.role?.toLowerCase();
+        document.getElementById('editId').value = data.id;
+
+        const form = document.getElementById('addUserForm');
+        form.action = `/editUser/${id}`;
+
+        document.getElementById('addUserModel').style.display = 'block';
+      })
+      .catch(err => alert("Failed to load user: " + err));
+}
+
+// Search Functionality
+const searchInput = document.querySelector('.admin-search input');
+if (searchInput) {
+  searchInput.addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    const tableRows = document.querySelectorAll('.admin-table tbody tr');
+
+    tableRows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      row.style.display = text.includes(searchTerm) ? '' : 'none';
+    });
+  });
+}
+
+// Prevent form submission on enter in search
+document.querySelectorAll('.admin-search input').forEach(input => {
+  input.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+    }
+  });
+});
