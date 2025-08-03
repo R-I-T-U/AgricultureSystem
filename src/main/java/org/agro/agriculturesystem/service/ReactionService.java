@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Service
 public class ReactionService {
@@ -29,30 +30,6 @@ public class ReactionService {
         this.forumTopicsRepo = forumTopicsRepo;
         this.userRepo = userRepo;
         this.forumReplyRepo = forumReplyRepo;
-    }
-
-    @Transactional
-    public void addReaction(ReactionDTO reactionDTO) {
-        try {
-            User user = userRepo.findById(reactionDTO.getUserId())
-                    .orElseThrow(() -> new IllegalArgumentException("User  not found"));
-
-            ForumTopics topic = forumTopicsRepo.findById(reactionDTO.getTopicId()).orElse(null);
-            ForumReply reply = forumReplyRepo.findById(reactionDTO.getReplyId()).orElse(null);
-
-            Reaction reaction = Reaction.builder()
-                    .reactionType(reactionDTO.getReactionType())
-                    .topic(topic)
-                    .user(user)
-                    .reply(reply)
-                    .createdAt(LocalDateTime.now())
-                    .build();
-
-            Reaction savedReaction = reactionRepo.save(reaction);
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw e;
-        }
     }
 
     private ReactionDTO convertToDTO(Reaction reaction) {
@@ -98,6 +75,67 @@ public class ReactionService {
         } else {
             throw new EntityNotFoundException("Reaction not found with id: " + reactionId);
         }
+    }
+
+
+    @Transactional
+    public Map<String, Object> addReaction(ReactionDTO reactionDTO) {
+        User user = userRepo.findById(reactionDTO.getUserId())
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+
+        Optional<Reaction> existingReaction;
+        if (reactionDTO.getTopicId() != null) {
+            existingReaction = reactionRepo.findByUserAndTopic((long) user.getId(), reactionDTO.getTopicId());
+        } else if (reactionDTO.getReplyId() != null) {
+            existingReaction = reactionRepo.findByUserAndReply((long) user.getId(), reactionDTO.getReplyId());
+        } else {
+            throw new IllegalArgumentException("Either topicId or replyId must be provided");
+        }
+
+
+        // Handle existing reaction
+        if (existingReaction.isPresent()) {
+            Reaction reaction = existingReaction.get();
+            if (reaction.getReactionType().equals(reactionDTO.getReactionType())) {
+                // If same reaction type, remove it (toggle off)
+                reactionRepo.delete(reaction);
+                return Map.of(
+                        "status", "success",
+                        "action", "removed",
+                        "message", "Reaction removed successfully"
+                );
+            } else {
+                // If different reaction type, update it
+                reaction.setReactionType(reactionDTO.getReactionType());
+                reactionRepo.save(reaction);
+                return Map.of(
+                        "status", "success",
+                        "action", "updated",
+                        "message", "Reaction updated successfully"
+                );
+            }
+        }
+
+        // Create new reaction if none exists
+        ForumTopics topic = reactionDTO.getTopicId() != null ?
+                forumTopicsRepo.findById(reactionDTO.getTopicId()).orElse(null) : null;
+        ForumReply reply = reactionDTO.getReplyId() != null ?
+                forumReplyRepo.findById(reactionDTO.getReplyId()).orElse(null) : null;
+
+        Reaction newReaction = Reaction.builder()
+                .reactionType(reactionDTO.getReactionType())
+                .topic(topic)
+                .user(user)
+                .reply(reply)
+                .createdAt(LocalDateTime.now())
+                .build();
+
+        reactionRepo.save(newReaction);
+        return Map.of(
+                "status", "success",
+                "action", "added",
+                "message", "Reaction added successfully"
+        );
     }
 
 }
