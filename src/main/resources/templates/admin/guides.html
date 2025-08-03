@@ -97,21 +97,9 @@
             
             <div class="admin-user-dropdown" id="userDropdown">
               <ul>
-                <li>
-                  <a href="profile.html">
-                    <i class="fas fa-user"></i>
-                    Profile
-                  </a>
-                </li>
-                <li>
-                  <a href="settings.html">
-                    <i class="fas fa-cog"></i>
-                    Settings
-                  </a>
-                </li>
                 <div class="admin-user-dropdown-divider"></div>
                 <li>
-                  <a href="login.html">
+                  <a th:href="@{/adminLogout}">
                     <i class="fas fa-sign-out-alt"></i>
                     Logout
                   </a>
