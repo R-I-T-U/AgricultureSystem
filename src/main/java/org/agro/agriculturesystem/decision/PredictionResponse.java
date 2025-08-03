@@ -4,10 +4,8 @@ public class PredictionResponse {
     private double predictedPrice;
     private String message;
 
-    // Default constructor
     public PredictionResponse() {}
 
-    // Constructor with parameters
     public PredictionResponse(double predictedPrice, String message) {
         this.predictedPrice = predictedPrice;
         this.message = message;
