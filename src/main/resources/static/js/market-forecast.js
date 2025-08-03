@@ -1,13 +1,10 @@
-document.addEventListener('DOMContentLoaded', function() {
-    // Set default date
-    document.getElementById('predictionDate').valueAsDate = new Date();
-
+document.addEventListener('DOMContentLoaded', function () {
     const predictionForm = document.getElementById('predictionForm');
     const predictionResult = document.getElementById('predictionResult');
     const loadingSpinner = document.getElementById('loadingSpinner');
     const predictBtn = document.getElementById('predictBtn');
 
-    predictionForm.addEventListener('submit', function(e) {
+    predictionForm.addEventListener('submit', function (e) {
         e.preventDefault();
 
         const isLoggedIn = document.getElementById('isLoggedIn').value === "true";
@@ -23,72 +20,37 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-
         loadingSpinner.style.display = 'flex';
 
         // Get all form values
         const formValues = {
-            crop: document.getElementById('cropType').value,
-            season: document.getElementById('season').value,
-            region: document.getElementById('region').value,
-            rainfall: document.getElementById('rainfall').value,
-            temperature: document.getElementById('temperature').value,
-            soilType: document.getElementById('soilType').value,
-            date: document.getElementById('predictionDate').value,
-            transportCost: document.getElementById('transportCost').value,
-            demandIndicator: document.getElementById('demandIndicator').value
+            Commodity: document.getElementById('cropType').value,
+            Year: document.getElementById('predictionYear').value,
+            Month: document.getElementById('month').value,
+
         };
-
-        // Validate required fields
-        const missingFields = Object.entries(formValues)
-            .filter(([key, value]) => !value && key !== 'holiday')
-            .map(([key]) => key);
-
-        if (missingFields.length > 0) {
-            showError(`Missing required fields: ${missingFields.join(', ')}`);
-            loadingSpinner.style.display = 'none';
-            return;
-        }
 
         // Prepare data with type conversion
         const predictionData = {
-            crop: formatName(formValues.crop),
-            season: formatName(formValues.season),
-            region: formatName(formValues.region),
-            rainfall: safeParseFloat(formValues.rainfall, 0),
-            temperature: safeParseFloat(formValues.temperature, 0),
-            soilType: formatName(formValues.soilType),
-            date: new Date(formValues.date).toISOString().split('T')[0],
-            holiday: 0,
-            transportCost: safeParseFloat(formValues.transportCost, 5.0),
-            demandIndicator: safeParseFloat(formValues.demandIndicator, 5)
+            Commodity: formatName(formValues.Commodity),
+            Year: parseInt(formValues.Year),
+            Month: formatName(formValues.Month),
         };
 
         console.log("Sending prediction request:", predictionData);
 
-        // API call with timeout
+        // API call
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
 
         fetch('/api/predict', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                Crop: predictionData.crop,
-                Season: predictionData.season,
-                Region: predictionData.region,
-                Rainfall: predictionData.rainfall,
-                Temperature: predictionData.temperature,
-                "Soil Type": predictionData.soilType,
-                Date: predictionData.date,
-                Holiday: predictionData.holiday,
-                "Transport Cost": predictionData.transportCost,
-                "Demand Indicator": predictionData.demandIndicator
-            }),
+            body: JSON.stringify(predictionData),
             signal: controller.signal
         })
             .then(handleResponse)
-            .then(data => displayPredictionResult(data.predictedPrice, predictionData.crop))
+            .then(data => displayPredictionResult(data.predictedPrice, predictionData.Commodity))
             .catch(handleError)
             .finally(() => {
                 clearTimeout(timeoutId);
@@ -96,19 +58,9 @@ document.addEventListener('DOMContentLoaded', function() {
             });
     });
 
-    // Helper functions
+    // === Helper functions remain unchanged ===
     function formatName(str) {
         return str ? str.charAt(0).toUpperCase() + str.slice(1).toLowerCase() : '';
-    }
-
-    function safeParseFloat(value, defaultValue) {
-        const parsed = parseFloat(value);
-        return !isNaN(parsed) ? parsed : defaultValue;
-    }
-
-    function safeParseInt(value, defaultValue) {
-        const parsed = parseInt(value);
-        return !isNaN(parsed) ? parsed : defaultValue;
     }
 
     function handleResponse(response) {
@@ -167,23 +119,3 @@ document.addEventListener('DOMContentLoaded', function() {
         `;
     }
 });
-
-//for date
-const today = new Date();
-const yyyy = today.getFullYear();
-const mm = String(today.getMonth() + 1).padStart(2, '0');
-const dd = String(today.getDate()).padStart(2, '0');
-
-// Format today's date as YYYY-MM-DD
-const minDate = `${yyyy}-${mm}-${dd}`;
-
-// Calculate the max date (1 year from today)
-const maxDate = new Date(today);
-maxDate.setFullYear(maxDate.getFullYear() + 1);
-const maxFormatted = maxDate.toISOString().split('T')[0];
-
-// Set min and max attributes on the date input
-const input = document.getElementById('predictionDate');
-input.setAttribute('min', minDate);
-input.setAttribute('max', maxFormatted);
-

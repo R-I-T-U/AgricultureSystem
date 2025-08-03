@@ -8,55 +8,21 @@ public class Node {
     private Node left;
     private Node right;
 
-    public Node() {
-        this.isLeaf = false;
-    }
+    public String getFeature() { return feature; }
+    public void setFeature(String feature) { this.feature = feature; }
 
-    public String getFeature() {
-        return feature;
-    }
+    public Object getSplitValue() { return splitValue; }
+    public void setSplitValue(Object splitValue) { this.splitValue = splitValue; }
 
-    public void setFeature(String feature) {
-        this.feature = feature;
-    }
+    public boolean isLeaf() { return isLeaf; }
+    public void setLeaf(boolean leaf) { isLeaf = leaf; }
 
-    public Object getSplitValue() {
-        return splitValue;
-    }
+    public double getPredictedValue() { return predictedValue; }
+    public void setPredictedValue(double predictedValue) { this.predictedValue = predictedValue; }
 
-    public void setSplitValue(Object splitValue) {
-        this.splitValue = splitValue;
-    }
+    public Node getLeft() { return left; }
+    public void setLeft(Node left) { this.left = left; }
 
-    public boolean isLeaf() {
-        return isLeaf;
-    }
-
-    public void setLeaf(boolean leaf) {
-        isLeaf = leaf;
-    }
-
-    public double getPredictedValue() {
-        return predictedValue;
-    }
-
-    public void setPredictedValue(double predictedValue) {
-        this.predictedValue = predictedValue;
-    }
-
-    public Node getLeft() {
-        return left;
-    }
-
-    public void setLeft(Node left) {
-        this.left = left;
-    }
-
-    public Node getRight() {
-        return right;
-    }
-
-    public void setRight(Node right) {
-        this.right = right;
-    }
+    public Node getRight() { return right; }
+    public void setRight(Node right) { this.right = right; }
 }

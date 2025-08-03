@@ -99,72 +99,46 @@
                     <label for="cropType">Crop Type:</label>
                     <select id="cropType" required>
                         <option value="">Select a crop</option>
-                        <option value="onion">Onion</option>
-                        <option value="wheat">Wheat</option>
-                        <option value="maize">Maize</option>
-                        <option value="potato">Potato</option>
-                        <option value="tomato">Tomato</option>
+                        <option value="Carrot(Local)">Carrot</option>
+                        <option value="Chilli Dry">Chilli Dry</option>
+                        <option value="Ginger">Ginger</option>
+                        <option value="Cauli Local">Cauli Local</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="season">Season:</label>
-                    <select id="season" required>
-                        <option value="">Select a season</option>
-                        <option value="summer">Summer</option>
-                        <option value="winter">Winter</option>
-                        <option value="autumn">Autumn</option>
-                        <option value="spring">Spring</option>
-                        <option value="monsoon">Monsoon</option>
+                    <label for="month">Month</label>
+                    <select id="month" name="month" required>
+                        <option value="">Select a month</option>
+                        <option value="January">January</option>
+                        <option value="February">February</option>
+                        <option value="March">March</option>
+                        <option value="April">April</option>
+                        <option value="May">May</option>
+                        <option value="June">June</option>
+                        <option value="July">July</option>
+                        <option value="August">August</option>
+                        <option value="September">September</option>
+                        <option value="October">October</option>
+                        <option value="November">November</option>
+                        <option value="December">December</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="predictionDate">Prediction Date:</label>
-                    <input type="date" id="predictionDate" name="predictionDate" required>
-                </div>
+                    <label for="predictionYear">Prediction Year</label>
+                    <select id="predictionYear" name="year" required>
+                        <option value="">Select Year</option>
+                        <option value="2023">2023</option>
+<!--                        <option value="November">November</option>-->
+<!--                        <option value="December">December</option>-->
+<!--                        <script>-->
+<!--                            const currentYear = new Date().getFullYear();-->
 
-                <div class="form-group">
-                    <label for="region">Region:</label>
-                    <select id="region" required>
-                        <option value="">Select a region</option>
-                        <option value="kathmandu">Kathmandu</option>
-                        <option value="bhaktapur">Bhaktapur</option>
-                        <option value="lalitpur">Lalitpur</option>
-                        <option value="pokhara">Pokhara</option>
-                        <option value="butwal">Butwal</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="rainfall">Average Rainfall (mm):</label>
-                    <input type="number" id="rainfall" min="0" max="300" step="0.1" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="temperature">Average Temperature (°C):</label>
-                    <input type="number" id="temperature" min="-2" max="40" step="0.1" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="transportCost">Transport Cost</label>
-                    <input type="number" id="transportCost" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="demandIndicator">Demand Indicator</label>
-                    <input type="number" id="demandIndicator" min="1" max="10br" step="1"  required>
-                </div>
-
-                <div class="form-group">
-                    <label for="soilType">Soil Type:</label>
-                    <select id="soilType" required>
-                        <option value="">Select soil type</option>
-                        <option value="clay">Clay</option>
-                        <option value="loamy">Loamy</option>
-                        <option value="sandy">Sandy</option>
-                        <option value="silt">Silt</option>
-                        <option value="alluvial">Alluvial</option>
+<!--                            for (let year = currentYear; year <= currentYear + 2; year++) {-->
+<!--                                document.write(`<option value="${year}">${year}</option>`);-->
+<!--                            }-->
+<!--                        </script>-->
                     </select>
                 </div>
 
@@ -187,7 +161,6 @@
     </div>
 </div>
 
-
 <footer>
     <div class="footer-content">
         <div class="footer-logo">
@@ -204,10 +177,10 @@
             <div class="footer-column">
                 <h3>Quick Links</h3>
                 <ul>
-                    <li><a href="guides.html">Farming Guides</a></li>
-                    <li><a href="weather-forecast.html">Weather Forecast</a></li>
-                    <li><a href="forum.html">Community Forum</a></li>
-                    <li><a href="market-forecast.html">Market Insights</a></li>
+                    <li><a th:href="@{/guides}">Farming Guides</a></li>
+                    <li><a th:href="@{/weatherForecast}">Weather Forecast</a></li>
+                    <li><a th:href="@{/marketForecast}">Market Price Forecast</a></li>
+                    <li><a th:href="@{/forum}">Community Forums</a></li>
                 </ul>
             </div>
             <div class="footer-column">
@@ -216,14 +189,6 @@
                     <li><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</li>
                     <li><i class="fas fa-phone"></i> 9800000000</li>
                     <li><i class="fas fa-envelope"></i> KrishiTech@gmail.com</li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h3>Legal</h3>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Service</a></li>
-                    <li><a href="#">Cookie Policy</a></li>
                 </ul>
             </div>
         </div>
