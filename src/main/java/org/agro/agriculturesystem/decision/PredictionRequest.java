@@ -10,7 +10,19 @@ public class PredictionRequest {
     private int year;
 
     @JsonProperty("Month")
-    private String month;
+    private int month;
+
+    @JsonProperty("Temperature")
+    private Double temperature;
+
+    @JsonProperty("Humidity")
+    private Double humidity;
+
+    @JsonProperty("Precipitation")
+    private Double precipitation;
+
+    @JsonProperty("Location")
+    private String location;
 
     public String getCommodity() {
         return commodity;
@@ -28,11 +40,43 @@ public class PredictionRequest {
         this.year = year;
     }
 
-    public String getMonth() {
+    public int getMonth() {
         return month;
     }
 
-    public void setMonth(String month) {
+    public void setMonth(int month) {
         this.month = month;
+    }
+
+    public Double getTemperature() {
+        return temperature;
+    }
+
+    public void setTemperature(Double temperature) {
+        this.temperature = temperature;
+    }
+
+    public Double getHumidity() {
+        return humidity;
+    }
+
+    public void setHumidity(Double humidity) {
+        this.humidity = humidity;
+    }
+
+    public Double getPrecipitation() {
+        return precipitation;
+    }
+
+    public void setPrecipitation(Double precipitation) {
+        this.precipitation = precipitation;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
     }
 }
