@@ -3,19 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const predictionResult = document.getElementById("predictionResult")
     const loadingSpinner = document.getElementById("loadingSpinner")
     const predictBtn = document.getElementById("predictBtn")
-    const weatherInfo = document.getElementById("weatherInfo")
-    const Swal = window.Swal // Declare the Swal variable
-
-    // Add weather display element to your HTML
-    if (!weatherInfo) {
-        const weatherDiv = document.createElement("div")
-        weatherDiv.id = "weatherInfo"
-        weatherDiv.className = "weather-info"
-        predictionForm.insertBefore(weatherDiv, predictionForm.firstChild)
-    }
-
-    // Load current weather on page load
-    loadCurrentWeather()
+    const Swal = window.Swal
 
     predictionForm.addEventListener("submit", (e) => {
         e.preventDefault()
@@ -35,15 +23,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         loadingSpinner.style.display = "flex"
 
-        // Get form values
         const formValues = {
             Commodity: document.getElementById("cropType").value,
             Year: document.getElementById("predictionYear").value,
             Month: document.getElementById("month").value,
-            Location: document.getElementById("location") ? document.getElementById("location").value : "Kathmandu,NP",
+            Location: "Kathmandu,NP"
         }
 
-        // Prepare prediction data
         const predictionData = {
             Commodity: formatName(formValues.Commodity),
             Year: Number.parseInt(formValues.Year),
@@ -53,9 +39,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         console.log("Sending prediction request with current weather:", predictionData)
 
-        // API call with weather data
         const controller = new AbortController()
-        const timeoutId = setTimeout(() => controller.abort(), 15000) // Increased timeout for weather API
+        const timeoutId = setTimeout(() => controller.abort(), 15000)
 
         fetch("/api/predict", {
             method: "POST",
@@ -72,65 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
             })
     })
 
-    function loadCurrentWeather() {
-        const location = document.getElementById("location") ? document.getElementById("location").value : "Kathmandu,NP"
-
-        fetch(`/api/weather?location=${encodeURIComponent(location)}`)
-            .then((response) => response.json())
-            .then((weather) => {
-                displayWeatherInfo(weather)
-            })
-            .catch((error) => {
-                console.error("Failed to load weather:", error)
-                document.getElementById("weatherInfo").innerHTML = `
-                    <div class="weather-error">
-                        <p>Unable to load current weather data</p>
-                    </div>
-                `
-            })
-    }
-
-    function displayWeatherInfo(weather) {
-        const weatherDiv = document.getElementById("weatherInfo")
-        weatherDiv.innerHTML = `
-            <div class="current-weather">
-                <h4>Current Weather Conditions</h4>
-                <div class="weather-details">
-                    <div class="weather-item">
-                        <span class="weather-label">Location:</span>
-                        <span class="weather-value">${weather.City}</span>
-                    </div>
-                    <div class="weather-item">
-                        <span class="weather-label">Temperature:</span>
-                        <span class="weather-value">${weather.Temperature}°C</span>
-                    </div>
-                    <div class="weather-item">
-                        <span class="weather-label">Humidity:</span>
-                        <span class="weather-value">${weather.Humidity}%</span>
-                    </div>
-                    <div class="weather-item">
-                        <span class="weather-label">Precipitation:</span>
-                        <span class="weather-value">${weather.Precipitation}mm</span>
-                    </div>
-                    <div class="weather-item">
-                        <span class="weather-label">Conditions:</span>
-                        <span class="weather-value">${weather.Description}</span>
-                    </div>
-                </div>
-                <p class="weather-note">
-                    <small>Current weather conditions will be used for price prediction</small>
-                </p>
-            </div>
-        `
-    }
-
-    // Add location change handler if location field exists
-    const locationField = document.getElementById("location")
-    if (locationField) {
-        locationField.addEventListener("change", loadCurrentWeather)
-    }
-
-    // === Helper functions ===
     function formatName(str) {
         return str ? str.charAt(0).toUpperCase() + str.slice(1).toLowerCase() : ""
     }
@@ -187,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <small>Actual prices may vary based on market conditions.</small>
             </p>
             <div class="prediction-meta">
-                <small>Prediction generated on ${new Date().toLocaleDateString()} using real-time weather data</small>
+                <small>Prediction generated on ${new Date().toLocaleDateString()}</small>
             </div>
         `
     }

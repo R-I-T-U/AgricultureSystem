@@ -24,10 +24,10 @@ public class PricePrediction {
     private String commodity;
 
     @Column(name = "year", nullable = false)
-    private int year;
+    private double year;
 
     @Column(name = "month", nullable = false)
-    private int month;
+    private double month;
 
     @Column(name = "temperature")
     private Double temperature;
