@@ -38,9 +38,6 @@ public class PricePrediction {
     @Column(name = "precipitation")
     private Double precipitation;
 
-    @Column(name = "location", length = 100)
-    private String location;
-
     @Column(name = "created_at", updatable = false)
     private java.time.LocalDateTime createdAt;
 
