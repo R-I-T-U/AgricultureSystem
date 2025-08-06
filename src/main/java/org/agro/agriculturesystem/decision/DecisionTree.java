@@ -1,10 +1,11 @@
 package org.agro.agriculturesystem.decision;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class DecisionTree {
     private Node root;
-    private final int MAX_DEPTH = 8;
+    private final int MAX_DEPTH = 5;
     private final int MIN_SAMPLES_SPLIT = 2;
 
     public void buildTree(List<Map<String, Object>> data) {
@@ -13,11 +14,7 @@ public class DecisionTree {
         }
 
         List<String> features = new ArrayList<>(data.get(0).keySet());
-        features.remove("Price"); // Remove target variable
-        features.remove("Average"); // Remove duplicate price field
-        features.remove("Date"); // Remove date string
-        features.remove("datetime"); // Remove datetime string
-        features.remove("Unit"); // Remove unit field
+        features.remove("Average");
 
         System.out.println("Building tree with features: " + features);
         root = buildTreeRecursive(data, features, 0);
@@ -26,11 +23,6 @@ public class DecisionTree {
     private Node buildTreeRecursive(List<Map<String, Object>> data, List<String> features, int depth) {
         // Base cases
         if (depth >= MAX_DEPTH || data.size() < MIN_SAMPLES_SPLIT || features.isEmpty()) {
-            return createLeafNode(data);
-        }
-
-        // Check if all target values are the same
-        if (isHomogeneous(data)) {
             return createLeafNode(data);
         }
 
@@ -46,6 +38,8 @@ public class DecisionTree {
         // Create decision node
         Node node = new Node();
         node.setFeature(bestFeature);
+        // CHANGE: Store normalized split value for categorical features
+        node.setSplitValue(isNumeric(splitValue) ? splitValue : normalizeString(splitValue));
         node.setSplitValue(splitValue);
 
         // Split the data
@@ -56,55 +50,70 @@ public class DecisionTree {
             return createLeafNode(data);
         }
 
-        // Create child nodes recursively
         List<String> remainingFeatures = new ArrayList<>(features);
-        node.setLeft(buildTreeRecursive(splitData.get("left"), remainingFeatures, depth + 1));
-        node.setRight(buildTreeRecursive(splitData.get("right"), remainingFeatures, depth + 1));
+            node.setLeft(buildTreeRecursive(splitData.get("left"), remainingFeatures, depth + 1));
+            node.setRight(buildTreeRecursive(splitData.get("right"), remainingFeatures, depth + 1));
 
         return node;
     }
 
-    private boolean isHomogeneous(List<Map<String, Object>> data) {
-        if (data.size() <= 1) return true;
-
-        double firstPrice = ((Number) data.get(0).get("Price")).doubleValue();
-        return data.stream()
-                .allMatch(d -> Math.abs(((Number) d.get("Price")).doubleValue() - firstPrice) < 0.01);
+// helper method for case normalization
+    private String normalizeString(Object value) {
+        return value.toString().toLowerCase().trim();
     }
 
     private Map.Entry<String, Object> findBestSplit(List<Map<String, Object>> data, List<String> features) {
         double bestGain = -1;
         Map.Entry<String, Object> bestSplit = null;
 
-        // Prioritize Commodity feature for better differentiation
-        List<String> prioritizedFeatures = new ArrayList<>();
+        // Process Commodity first if present
         if (features.contains("Commodity")) {
-            prioritizedFeatures.add("Commodity");
-        }
-        prioritizedFeatures.addAll(features.stream().filter(f -> !f.equals("Commodity")).toList());
+            Set<String> commodities = data.stream()
+                    .map(d -> d.get("Commodity"))
+                    .filter(Objects::nonNull)
+                    .map(Object::toString)
+                    .map(this::normalizeString)
+                    .collect(Collectors.toSet());
 
-        for (String feature : prioritizedFeatures) {
-            Set<Object> uniqueValues = new HashSet<>();
-            for (Map<String, Object> dataPoint : data) {
-                Object value = dataPoint.get(feature);
-                if (value != null) {
-                    uniqueValues.add(value);
+            for (String commodity : commodities) {
+                double gain = calculateInformationGain(data, "Commodity", commodity);
+                if (gain > bestGain) {
+                    bestGain = gain;
+                    bestSplit = new AbstractMap.SimpleEntry<>("Commodity", commodity);
                 }
             }
 
-            if (uniqueValues.size() < 2) continue; // Skip features with only one value
+            // Early exit if we found a strong commodity split
+            if (bestGain > 0.1) {
+                System.out.println("Best split: Commodity = " + bestSplit.getValue() + " (gain: " + bestGain + ")");
+                return bestSplit;
+            }
+        }
 
-            // Handle numeric features
-            if (isNumeric(data.get(0).get(feature))) {
-                List<Double> numericValues = new ArrayList<>();
-                for (Object value : uniqueValues) {
-                    if (value instanceof Number) {
-                        numericValues.add(((Number) value).doubleValue());
-                    }
+        // Process other features
+        for (String feature : features.stream()
+                .filter(f -> !f.equals("Commodity"))
+                .toList()) {
+
+            boolean isNumeric = isNumeric(data.get(0).get(feature));
+            Set<Object> uniqueValues = new HashSet<>();
+
+            for (Map<String, Object> dataPoint : data) {
+                Object value = dataPoint.get(feature);
+                if (value != null) {
+                    uniqueValues.add(isNumeric ? value : normalizeString(value.toString()));
                 }
-                Collections.sort(numericValues);
+            }
 
-                // Try different split points
+            if (uniqueValues.size() < 2) continue;
+
+            if (isNumeric) {
+                List<Double> numericValues = uniqueValues.stream()
+                        .filter(Number.class::isInstance)
+                        .map(v -> ((Number)v).doubleValue())
+                        .sorted()
+                        .toList();
+
                 for (int i = 0; i < numericValues.size() - 1; i++) {
                     double splitValue = (numericValues.get(i) + numericValues.get(i + 1)) / 2;
                     double gain = calculateInformationGain(data, feature, splitValue);
@@ -114,7 +123,6 @@ public class DecisionTree {
                     }
                 }
             } else {
-                // Handle categorical features - try each unique value as a split
                 for (Object value : uniqueValues) {
                     double gain = calculateInformationGain(data, feature, value);
                     if (gain > bestGain) {
@@ -123,24 +131,23 @@ public class DecisionTree {
                     }
                 }
             }
-
-            // If we found a good split with Commodity, prefer it
-            if (feature.equals("Commodity") && bestGain > 0.1) {
-                break;
-            }
         }
 
         if (bestSplit != null) {
-            System.out.println("Best split: " + bestSplit.getKey() + " = " + bestSplit.getValue() + " (gain: " + bestGain + ")");
+            System.out.println("Best split: " + bestSplit.getKey() + " = " + bestSplit.getValue() +
+                    " (gain: " + bestGain + ")");
         }
-
         return bestSplit;
     }
 
     private double calculateInformationGain(List<Map<String, Object>> data, String feature, Object splitValue) {
+        // Calculate variance before split
         double varianceBefore = calculateVariance(data);
+
+        // Split the data
         Map<String, List<Map<String, Object>>> splitData = splitData(data, feature, splitValue);
 
+        // Calculate weighted variance after split
         double varianceAfter = 0;
         for (List<Map<String, Object>> subset : splitData.values()) {
             if (!subset.isEmpty()) {
@@ -149,16 +156,18 @@ public class DecisionTree {
             }
         }
 
+        // Information gain is the reduction in variance
         return varianceBefore - varianceAfter;
     }
 
     private double calculateVariance(List<Map<String, Object>> data) {
         if (data.isEmpty()) return 0;
 
+        // Calculate mean
         double sum = 0;
         int validCount = 0;
         for (Map<String, Object> dataPoint : data) {
-            Object priceObj = dataPoint.get("Price");
+            Object priceObj = dataPoint.get("Average");
             if (priceObj instanceof Number) {
                 sum += ((Number) priceObj).doubleValue();
                 validCount++;
@@ -168,16 +177,17 @@ public class DecisionTree {
         if (validCount == 0) return 0;
         double mean = sum / validCount;
 
+        // Calculate variance
         double variance = 0;
         for (Map<String, Object> dataPoint : data) {
-            Object priceObj = dataPoint.get("Price");
+            Object priceObj = dataPoint.get("Average");
             if (priceObj instanceof Number) {
                 double diff = ((Number) priceObj).doubleValue() - mean;
                 variance += diff * diff;
             }
         }
 
-        return validCount > 1 ? variance / validCount : 0;
+        return variance / validCount;
     }
 
     private Map<String, List<Map<String, Object>>> splitData(List<Map<String, Object>> data,
@@ -199,10 +209,20 @@ public class DecisionTree {
                     result.get("right").add(dataPoint);
                 }
             } else {
-                if (featureValue.equals(splitValue)) {
-                    result.get("left").add(dataPoint);
+//                 Special handling for Commodity feature
+                if (feature.equals("Commodity")) {
+                    // Only match if the commodity EXACTLY matches the split value
+                    if (normalizeString(featureValue).equals(normalizeString(splitValue))) {
+                        result.get("left").add(dataPoint);
+                    } else {
+                        result.get("right").add(dataPoint);
+                    }
                 } else {
-                    result.get("right").add(dataPoint);
+                    if (featureValue.equals(splitValue)) {
+                        result.get("left").add(dataPoint);
+                    } else {
+                        result.get("right").add(dataPoint);
+                    }
                 }
             }
         }
@@ -214,10 +234,11 @@ public class DecisionTree {
         Node leaf = new Node();
         leaf.setLeaf(true);
 
+        // Calculate the average price for the leaf node
         double sum = 0;
         int count = 0;
         for (Map<String, Object> dataPoint : data) {
-            Object priceObj = dataPoint.get("Price");
+            Object priceObj = dataPoint.get("Average");
             if (priceObj instanceof Number) {
                 sum += ((Number) priceObj).doubleValue();
                 count++;
@@ -272,29 +293,58 @@ public class DecisionTree {
 
         if (isNumeric(splitValue)) {
             try {
-                double value = ((Number) featureValue).doubleValue();
-                double threshold = ((Number) splitValue).doubleValue();
-                if (value <= threshold) {
-                    System.out.println("Going left: " + value + " <= " + threshold);
+                double inputValue = convertToDouble(featureValue);
+                double splitValueNum = convertToDouble(splitValue);
+
+                // Special handling for Year (exact match)
+                if (node.getFeature().equals("Year")) {
+                    if (Math.abs(inputValue - splitValueNum) < 0.0001) { // Floating point comparison
+                        System.out.println("Going left: Year matches " + splitValue);
+                        return predictRecursive(input, node.getLeft());
+                    } else {
+                        System.out.println("Going right: Year doesn't match " + splitValue);
+                        return predictRecursive(input, node.getRight());
+                    }
+                }
+                // Normal numeric comparison for other features
+                else if (inputValue <= splitValueNum) {
+                    System.out.println("Going left: " + inputValue + " <= " + splitValueNum);
                     return predictRecursive(input, node.getLeft());
                 } else {
-                    System.out.println("Going right: " + value + " > " + threshold);
+                    System.out.println("Going right: " + inputValue + " > " + splitValueNum);
                     return predictRecursive(input, node.getRight());
                 }
-            } catch (ClassCastException e) {
-                System.out.println("Type mismatch for numeric feature, returning 0");
-                return 0.0;
-            }
-        } else {
-            // For categorical features, exact match goes left, others go right
-            if (featureValue.equals(splitValue)) {
-                System.out.println("Going left: " + featureValue + " equals " + splitValue);
-                return predictRecursive(input, node.getLeft());
-            } else {
-                System.out.println("Going right: " + featureValue + " does not equal " + splitValue);
+            } catch (NumberFormatException e) {
+                System.err.println("Numeric conversion failed for " + feature);
                 return predictRecursive(input, node.getRight());
             }
+        } else {
+            // CHANGE: Special handling for Commodity
+            if (node.getFeature().equals("Commodity")) {
+                if (normalizeString(featureValue).equals(normalizeString(splitValue))) {
+                    System.out.println("Going left: Commodity matches " + splitValue);
+                    return predictRecursive(input, node.getLeft());
+                } else {
+                    System.out.println("Going right: Commodity doesn't match " + splitValue);
+                    return predictRecursive(input, node.getRight());
+                }
+            } else {
+                if (featureValue.equals(splitValue)) {
+                    System.out.println("Going left: " + featureValue + " equals " + splitValue);
+                    return predictRecursive(input, node.getLeft());
+                } else {
+                    System.out.println("Going right: " + featureValue + " does not equal " + splitValue);
+                    return predictRecursive(input, node.getRight());
+                }
+            }
         }
+    }
+
+    private double convertToDouble(Object value) throws NumberFormatException {
+        if (value instanceof Number) {
+            return ((Number) value).doubleValue();
+        }
+        return Double.parseDouble(value.toString());
     }
 
     private boolean isNumeric(Object obj) {
