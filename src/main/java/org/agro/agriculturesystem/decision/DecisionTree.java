@@ -1,33 +1,45 @@
 package org.agro.agriculturesystem.decision;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class DecisionTree {
     private Node root;
-    private final int MAX_DEPTH = 5;
+    private final int MAX_DEPTH = 6;
     private final int MIN_SAMPLES_SPLIT = 2;
+
+    // Define feature priority order with usage limits
+    private final List<String> FEATURE_PRIORITY = Arrays.asList("Commodity", "Month", "Year");
+    private final Map<String, Integer> FEATURE_USAGE_LIMITS = Map.of(
+            "Month", 3,
+            "Year", 3
+    );
 
     public void buildTree(List<Map<String, Object>> data) {
         if (data == null || data.isEmpty()) {
             throw new IllegalArgumentException("Cannot build tree with empty data");
         }
-
         List<String> features = new ArrayList<>(data.get(0).keySet());
         features.remove("Average");
-
         System.out.println("Building tree with features: " + features);
-        root = buildTreeRecursive(data, features, 0);
+
+        // Initialize feature usage tracking
+        Map<String, Integer> featureUsageCount = new HashMap<>();
+        for (String feature : features) {
+            featureUsageCount.put(feature, 0);
+        }
+
+        root = buildTreeRecursive(data, features, 0, featureUsageCount);
     }
 
-    private Node buildTreeRecursive(List<Map<String, Object>> data, List<String> features, int depth) {
+    private Node buildTreeRecursive(List<Map<String, Object>> data, List<String> features,
+                                    int depth, Map<String, Integer> featureUsageCount) {
         // Base cases
         if (depth >= MAX_DEPTH || data.size() < MIN_SAMPLES_SPLIT || features.isEmpty()) {
             return createLeafNode(data);
         }
 
-        // Find the best feature and split point
-        Map.Entry<String, Object> bestSplit = findBestSplit(data, features);
+        // Find the best feature and split point with usage tracking
+        Map.Entry<String, Object> bestSplit = findBestSplit(data, features, featureUsageCount);
         if (bestSplit == null) {
             return createLeafNode(data);
         }
@@ -38,9 +50,7 @@ public class DecisionTree {
         // Create decision node
         Node node = new Node();
         node.setFeature(bestFeature);
-        // CHANGE: Store normalized split value for categorical features
         node.setSplitValue(isNumeric(splitValue) ? splitValue : normalizeString(splitValue));
-        node.setSplitValue(splitValue);
 
         // Split the data
         Map<String, List<Map<String, Object>>> splitData = splitData(data, bestFeature, splitValue);
@@ -50,84 +60,77 @@ public class DecisionTree {
             return createLeafNode(data);
         }
 
-        List<String> remainingFeatures = new ArrayList<>(features);
-            node.setLeft(buildTreeRecursive(splitData.get("left"), remainingFeatures, depth + 1));
-            node.setRight(buildTreeRecursive(splitData.get("right"), remainingFeatures, depth + 1));
+        // Update feature usage count
+        Map<String, Integer> updatedUsageCount = new HashMap<>(featureUsageCount);
+        updatedUsageCount.put(bestFeature, updatedUsageCount.get(bestFeature) + 1);
+
+        // Get available features for next level (considering usage limits)
+        List<String> remainingFeatures = getAvailableFeatures(features, updatedUsageCount);
+
+        node.setLeft(buildTreeRecursive(splitData.get("left"), remainingFeatures, depth + 1, updatedUsageCount));
+        node.setRight(buildTreeRecursive(splitData.get("right"), remainingFeatures, depth + 1, updatedUsageCount));
 
         return node;
     }
 
-// helper method for case normalization
+    private List<String> getAvailableFeatures(List<String> allFeatures, Map<String, Integer> usageCount) {
+        List<String> availableFeatures = new ArrayList<>();
+
+        for (String feature : allFeatures) {
+            int currentUsage = usageCount.getOrDefault(feature, 0);
+            Integer usageLimit = FEATURE_USAGE_LIMITS.get(feature);
+
+            // If no usage limit is defined, feature can be used unlimited times
+            if (usageLimit == null || currentUsage < usageLimit) {
+                availableFeatures.add(feature);
+            }
+        }
+
+        return availableFeatures;
+    }
+
+    // Helper method for case normalization
     private String normalizeString(Object value) {
         return value.toString().toLowerCase().trim();
     }
 
-    private Map.Entry<String, Object> findBestSplit(List<Map<String, Object>> data, List<String> features) {
+    private Map.Entry<String, Object> findBestSplit(List<Map<String, Object>> data,
+                                                    List<String> features,
+                                                    Map<String, Integer> featureUsageCount) {
         double bestGain = -1;
         Map.Entry<String, Object> bestSplit = null;
 
-        // Process Commodity first if present
-        if (features.contains("Commodity")) {
-            Set<String> commodities = data.stream()
-                    .map(d -> d.get("Commodity"))
-                    .filter(Objects::nonNull)
-                    .map(Object::toString)
-                    .map(this::normalizeString)
-                    .collect(Collectors.toSet());
+        // Create ordered list of features based on priority and availability
+        List<String> orderedFeatures = getOrderedAvailableFeatures(features, featureUsageCount);
 
-            for (String commodity : commodities) {
-                double gain = calculateInformationGain(data, "Commodity", commodity);
-                if (gain > bestGain) {
-                    bestGain = gain;
-                    bestSplit = new AbstractMap.SimpleEntry<>("Commodity", commodity);
-                }
-            }
+//        System.out.println("Available features for this split: " + orderedFeatures);
+//        System.out.println("Current feature usage: " + featureUsageCount);
 
-            // Early exit if we found a strong commodity split
-            if (bestGain > 0.1) {
-                System.out.println("Best split: Commodity = " + bestSplit.getValue() + " (gain: " + bestGain + ")");
-                return bestSplit;
-            }
-        }
+        // Process features in priority order
+        for (String feature : orderedFeatures) {
+            Map.Entry<String, Object> featureBestSplit = findBestSplitForFeature(data, feature);
 
-        // Process other features
-        for (String feature : features.stream()
-                .filter(f -> !f.equals("Commodity"))
-                .toList()) {
+            if (featureBestSplit != null) {
+                double gain = calculateInformationGain(data, feature, featureBestSplit.getValue());
 
-            boolean isNumeric = isNumeric(data.get(0).get(feature));
-            Set<Object> uniqueValues = new HashSet<>();
+                // Get threshold and priority bonus for this feature
+                double threshold = getThresholdForFeature(feature, featureUsageCount.getOrDefault(feature, 0));
+                double priorityBonus = getPriorityBonus(feature, featureUsageCount.getOrDefault(feature, 0));
 
-            for (Map<String, Object> dataPoint : data) {
-                Object value = dataPoint.get(feature);
-                if (value != null) {
-                    uniqueValues.add(isNumeric ? value : normalizeString(value.toString()));
-                }
-            }
+                // Apply priority bonus to gain
+                double adjustedGain = gain + priorityBonus;
 
-            if (uniqueValues.size() < 2) continue;
+                if (adjustedGain > bestGain && gain > threshold) {
+                    bestGain = adjustedGain;
+                    bestSplit = featureBestSplit;
 
-            if (isNumeric) {
-                List<Double> numericValues = uniqueValues.stream()
-                        .filter(Number.class::isInstance)
-                        .map(v -> ((Number)v).doubleValue())
-                        .sorted()
-                        .toList();
-
-                for (int i = 0; i < numericValues.size() - 1; i++) {
-                    double splitValue = (numericValues.get(i) + numericValues.get(i + 1)) / 2;
-                    double gain = calculateInformationGain(data, feature, splitValue);
-                    if (gain > bestGain) {
-                        bestGain = gain;
-                        bestSplit = new AbstractMap.SimpleEntry<>(feature, splitValue);
-                    }
-                }
-            } else {
-                for (Object value : uniqueValues) {
-                    double gain = calculateInformationGain(data, feature, value);
-                    if (gain > bestGain) {
-                        bestGain = gain;
-                        bestSplit = new AbstractMap.SimpleEntry<>(feature, value);
+                    // For high-priority features, accept good splits early
+                    if (isPriorityFeature(feature) && gain > threshold) {
+                        System.out.println("Priority feature split: " + feature + " = " +
+                                bestSplit.getValue() + " (gain: " + gain +
+                                ", adjusted: " + adjustedGain +
+                                ", usage: " + featureUsageCount.getOrDefault(feature, 0) + ")");
+                        return bestSplit;
                     }
                 }
             }
@@ -135,9 +138,129 @@ public class DecisionTree {
 
         if (bestSplit != null) {
             System.out.println("Best split: " + bestSplit.getKey() + " = " + bestSplit.getValue() +
-                    " (gain: " + bestGain + ")");
+                    " (gain: " + (bestGain - getPriorityBonus(bestSplit.getKey(),
+                    featureUsageCount.getOrDefault(bestSplit.getKey(), 0))) +
+                    ", usage: " + featureUsageCount.getOrDefault(bestSplit.getKey(), 0) + ")");
         }
         return bestSplit;
+    }
+
+    private List<String> getOrderedAvailableFeatures(List<String> availableFeatures,
+                                                     Map<String, Integer> featureUsageCount) {
+        List<String> orderedFeatures = new ArrayList<>();
+
+        // Add priority features first (in order) if they haven't exceeded usage limits
+        for (String priorityFeature : FEATURE_PRIORITY) {
+            if (availableFeatures.contains(priorityFeature)) {
+                int currentUsage = featureUsageCount.getOrDefault(priorityFeature, 0);
+                Integer usageLimit = FEATURE_USAGE_LIMITS.get(priorityFeature);
+
+                if (usageLimit == null || currentUsage < usageLimit) {
+                    orderedFeatures.add(priorityFeature);
+                }
+            }
+        }
+
+        // Add remaining features that haven't exceeded limits
+        for (String feature : availableFeatures) {
+            if (!orderedFeatures.contains(feature)) {
+                int currentUsage = featureUsageCount.getOrDefault(feature, 0);
+                Integer usageLimit = FEATURE_USAGE_LIMITS.get(feature);
+
+                if (usageLimit == null || currentUsage < usageLimit) {
+                    orderedFeatures.add(feature);
+                }
+            }
+        }
+
+        return orderedFeatures;
+    }
+
+    private boolean isPriorityFeature(String feature) {
+        return FEATURE_PRIORITY.contains(feature);
+    }
+
+    private double getThresholdForFeature(String feature, int currentUsage) {
+        // Lower thresholds for priority features, but increase with usage
+        switch (feature) {
+            case "Commodity":
+                return 0.05;  // Always very low threshold
+            case "Month":
+                // Decrease threshold for first few uses (encourage 3-month intervals)
+                return Math.max(0.06 - (currentUsage * 0.01), 0.04);
+            case "Year":
+                // Low threshold for first 2 uses
+                return currentUsage < 2 ? 0.08 : 0.20;
+            case "Weather":
+                return currentUsage < 1 ? 0.10 : 0.25;
+            default:
+                return 0.15;  // Higher threshold for other features
+        }
+    }
+
+    private double getPriorityBonus(String feature, int currentUsage) {
+        // Give bonus to priority features to encourage their selection
+        switch (feature) {
+            case "Commodity":
+                return 0.10;  // Always high bonus
+            case "Month":
+                // Higher bonus for first 3 uses
+                return currentUsage < 3 ? 0.08 - (currentUsage * 0.02) : 0.0;
+            case "Year":
+                // Bonus for first 2 uses
+                return currentUsage < 2 ? 0.06 - (currentUsage * 0.02) : 0.0;
+            case "Weather":
+                // Bonus for first use
+                return currentUsage < 1 ? 0.04 : 0.0;
+            default:
+                return 0.0;  // No bonus for other features
+        }
+    }
+
+    private Map.Entry<String, Object> findBestSplitForFeature(List<Map<String, Object>> data, String feature) {
+        double bestGain = -1;
+        Object bestSplitValue = null;
+
+        boolean isNumeric = data.stream()
+                .anyMatch(d -> d.get(feature) != null && isNumeric(d.get(feature)));
+
+        Set<Object> uniqueValues = new HashSet<>();
+
+        for (Map<String, Object> dataPoint : data) {
+            Object value = dataPoint.get(feature);
+            if (value != null) {
+                uniqueValues.add(isNumeric ? value : normalizeString(value.toString()));
+            }
+        }
+
+        if (uniqueValues.size() < 2) return null;
+
+        if (isNumeric) {
+            List<Double> numericValues = uniqueValues.stream()
+                    .filter(Number.class::isInstance)
+                    .map(v -> ((Number)v).doubleValue())
+                    .sorted()
+                    .toList();
+
+            for (int i = 0; i < numericValues.size() - 1; i++) {
+                double splitValue = (numericValues.get(i) + numericValues.get(i + 1)) / 2;
+                double gain = calculateInformationGain(data, feature, splitValue);
+                if (gain > bestGain) {
+                    bestGain = gain;
+                    bestSplitValue = splitValue;
+                }
+            }
+        } else {
+            for (Object value : uniqueValues) {
+                double gain = calculateInformationGain(data, feature, value);
+                if (gain > bestGain) {
+                    bestGain = gain;
+                    bestSplitValue = value;
+                }
+            }
+        }
+
+        return bestSplitValue != null ? new AbstractMap.SimpleEntry<>(feature, bestSplitValue) : null;
     }
 
     private double calculateInformationGain(List<Map<String, Object>> data, String feature, Object splitValue) {
@@ -209,9 +332,8 @@ public class DecisionTree {
                     result.get("right").add(dataPoint);
                 }
             } else {
-//                 Special handling for Commodity feature
+                // Special handling for Commodity feature
                 if (feature.equals("Commodity")) {
-                    // Only match if the commodity EXACTLY matches the split value
                     if (normalizeString(featureValue).equals(normalizeString(splitValue))) {
                         result.get("left").add(dataPoint);
                     } else {
@@ -262,7 +384,7 @@ public class DecisionTree {
             return Double.isNaN(prediction) ? 0.0 : prediction;
         } catch (Exception e) {
             System.err.println("Prediction failed: " + e.getMessage());
-            return 0.0; // Return default value instead of throwing
+            return 0.0;
         }
     }
 
@@ -274,7 +396,6 @@ public class DecisionTree {
 
         String feature = node.getFeature();
         Object splitValue = node.getSplitValue();
-
         System.out.println("Evaluating feature: " + feature + " with split value: " + splitValue);
 
         if (!input.containsKey(feature)) {
@@ -296,18 +417,7 @@ public class DecisionTree {
                 double inputValue = convertToDouble(featureValue);
                 double splitValueNum = convertToDouble(splitValue);
 
-                // Special handling for Year (exact match)
-                if (node.getFeature().equals("Year")) {
-                    if (Math.abs(inputValue - splitValueNum) < 0.0001) { // Floating point comparison
-                        System.out.println("Going left: Year matches " + splitValue);
-                        return predictRecursive(input, node.getLeft());
-                    } else {
-                        System.out.println("Going right: Year doesn't match " + splitValue);
-                        return predictRecursive(input, node.getRight());
-                    }
-                }
-                // Normal numeric comparison for other features
-                else if (inputValue <= splitValueNum) {
+                if (inputValue <= splitValueNum) {
                     System.out.println("Going left: " + inputValue + " <= " + splitValueNum);
                     return predictRecursive(input, node.getLeft());
                 } else {
@@ -319,8 +429,7 @@ public class DecisionTree {
                 return predictRecursive(input, node.getRight());
             }
         } else {
-            // CHANGE: Special handling for Commodity
-            if (node.getFeature().equals("Commodity")) {
+            if (feature.equals("Commodity")) {
                 if (normalizeString(featureValue).equals(normalizeString(splitValue))) {
                     System.out.println("Going left: Commodity matches " + splitValue);
                     return predictRecursive(input, node.getLeft());
