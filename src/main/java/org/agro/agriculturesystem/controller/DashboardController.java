@@ -298,4 +298,13 @@ public class DashboardController {
     public String readAGuide() {
         return "admin/readAGuide";
     }
+
+    @GetMapping("/weatherImpact")
+    public String weatherImpact(HttpSession session) {
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+            return "admin/login";
+        }
+        return "admin/weatherImpact";
+    }
+
 }
