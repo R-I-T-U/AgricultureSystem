@@ -51,6 +51,9 @@ public class DashboardController {
     @Autowired
     private  MarketDataService marketDataService;
 
+    @Autowired
+    private MarketDataAverageService marketDataAverageService;
+
     @GetMapping("/")
     public String index() {
         return "index";
@@ -269,6 +272,9 @@ public class DashboardController {
         model.addAttribute("totalItems", marketDataPage.getTotalElements());
         model.addAttribute("totalPages", marketDataPage.getTotalPages());
         model.addAttribute("pageSize", size);
+
+        List<MarketDataAverage> marketDataAverages= marketDataAverageService.getAllData();
+        model.addAttribute("monthlyAverages", marketDataAverages);
 
         return "admin/market-data";
     }

@@ -1,5 +1,6 @@
 package org.agro.agriculturesystem.service;
 
+import org.agro.agriculturesystem.model.GuideCategory;
 import org.agro.agriculturesystem.model.MarketData;
 import org.agro.agriculturesystem.model.MarketDataAverage;
 import org.agro.agriculturesystem.repository.MarketDataRepository;
@@ -59,6 +60,12 @@ public class MarketDataAverageService {
         marketDataAverageRepository.saveAll(averages);
 
         // 4. Delete the original data (truncate)
-//        marketDataRepository.deleteAll();
+        marketDataRepository.deleteAll();
     }
+
+    public List<MarketDataAverage> getAllData() {
+        return marketDataAverageRepository.findAll();
+    }
+
+
 }
