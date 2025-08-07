@@ -20,7 +20,7 @@
           <i class="fas fa-bars"></i>
         </button>
       </div>
-      
+
       <nav class="admin-sidebar-menu">
         <ul>
           <li>
@@ -66,7 +66,7 @@
 <!--            </a>-->
 <!--          </li>-->
         </ul>
-        
+
 <!--        <div class="admin-sidebar-divider"></div>-->
 <!--        -->
 <!--        <ul>-->
@@ -85,7 +85,7 @@
 <!--        </ul>-->
       </nav>
     </aside>
-    
+
     <!-- Main Content -->
     <main class="admin-content">
       <!-- Header -->
@@ -98,13 +98,13 @@
             <span>Dashboard</span>
           </div>
         </div>
-        
+
         <div class="admin-header-actions">
-          <div class="admin-search">
-            <i class="fas fa-search"></i>
-            <input type="text" placeholder="Search...">
-          </div>
-          
+<!--          <div class="admin-search">-->
+<!--            <i class="fas fa-search"></i>-->
+<!--            <input type="text" placeholder="Search...">-->
+<!--          </div>-->
+
           <div class="admin-user-menu" id="userMenu">
             <button class="admin-user-button" id="userMenuButton">
               <div class="admin-user-avatar">
@@ -132,7 +132,7 @@
           </div>
         </div>
       </header>
-      
+
       <!-- Dashboard Content -->
       <div class="admin-dashboard-grid">
         <!-- Stat Card 1 -->
@@ -160,7 +160,7 @@
             </div>
           </div>
         </div>
-        
+
         <!-- Stat Card 3 -->
         <div class="admin-card">
           <div class="admin-stat-card">
@@ -174,25 +174,43 @@
           </div>
         </div>
       </div>
-      
-      <!-- Charts Row -->
+
+      <!-- Replace your existing chart section with this: -->
       <div class="admin-dashboard-grid">
+        <!-- Statistics Cards (keep your existing ones) -->
+
         <!-- User Activity Chart -->
         <div class="admin-card">
           <div class="admin-card-header">
-            <h3 class="admin-card-title">User Activity</h3>
-            <div class="admin-card-actions">
-              <button class="admin-card-action">
-                <i class="fas fa-ellipsis-v"></i>
-              </button>
-            </div>
+            <h3 class="admin-card-title">Monthly User Activity</h3>
           </div>
-          <div class="admin-chart-container" id="userActivityChart">
-            <!-- Chart will be rendered here by JavaScript -->
+          <div class="chart-container">
+            <canvas id="userActivityChart"></canvas>
           </div>
         </div>
 
+        <!-- Forum Activity Chart -->
+<!--        <div class="admin-card">-->
+<!--          <div class="admin-card-header">-->
+<!--            <h3 class="admin-card-title">Forum Activity</h3>-->
+<!--            <div class="admin-card-actions">-->
+<!--              <div class="time-range-selector">-->
+<!--                <button class="time-range-btn active" data-range="daily">Daily</button>-->
+<!--                <button class="time-range-btn" data-range="weekly">Weekly</button>-->
+<!--                <button class="time-range-btn" data-range="monthly">Monthly</button>-->
+<!--              </div>-->
+<!--              <button class="admin-card-action" id="refreshForumChart">-->
+<!--                <i class="fas fa-sync-alt"></i>-->
+<!--              </button>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="chart-container">-->
+<!--            <canvas id="forumActivityChart"></canvas>-->
+<!--          </div>-->
+<!--          -->
+        </div>
       </div>
+
     </main>
   </div>
 

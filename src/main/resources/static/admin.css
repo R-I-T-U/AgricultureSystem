@@ -1167,3 +1167,10 @@ input:focus + .admin-slider {
 #readGuideModal .admin-modal-body::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+  padding: 15px;
+}
