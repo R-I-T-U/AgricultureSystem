@@ -157,12 +157,7 @@
         <div class="admin-card-actions">
           <select class="admin-select" id="categoryFilter">
             <option value="all">All Categories</option>
-            <option value="crop-farming">Crop Farming</option>
-            <option value="livestock">Livestock</option>
-            <option value="equipment">Equipment & Machinery</option>
-            <option value="sustainable">Sustainable Practices</option>
-            <option value="market">Market & Economics</option>
-            <option value="general">General Discussion</option>
+            <option th:value="${category.name}" th:each="category : ${fcategories}" th:if="${category.status == 'on'}" th:text="${category.name}"></option>
           </select>
         </div>
       </div>
@@ -181,7 +176,7 @@
           </tr>
           </thead>
           <tbody>
-          <tr th:each="topic : ${topicsPage}">
+          <tr th:each="topic : ${topicsPage}" id="forumRow">
             <td th:text="${topic.title}">Title</td>
             <td th:text="${topic.category.name}"></td>
             <td th:text="${topic.author.name}"></td>
@@ -275,6 +270,12 @@
         <div class="admin-modal-body">
           <div class="topic-view-content">
             <div class="topic-view-header">
+              <b><span id="readTitle"></span></b><br>
+              <span id="readContent"></span>
+            </div>
+          </div>
+          <div class="reply-view-content">
+            <div class="topic-view-header">
               <b><span id="readGuideTitle"></span></b><br>
               <span id="readGuideContent"></span>
             </div>
@@ -293,8 +294,8 @@
     fetch(`/api/forum/topics/${id}`)
             .then(res => res.json())
             .then(data => {
-              document.getElementById('readGuideTitle').textContent = data.title;
-              document.getElementById('readGuideContent').textContent = data.content;
+              document.getElementById('readTitle').textContent = data.title;
+              document.getElementById('readContent').textContent = data.content;
 
               document.getElementById('viewTopicModal').style.display = 'block';
             })
@@ -375,26 +376,44 @@
             .catch(err => alert("Failed to load category: " + err));
   }
 
-  // Category filter functionality
   const categoryFilter = document.getElementById("categoryFilter");
   if (categoryFilter) {
     categoryFilter.addEventListener("change", () => {
-      // In a real application, this would filter the topics table
       const selectedCategory = categoryFilter.value;
-      alert(`Filtering by category: ${selectedCategory}`);
-    });
-  }
 
-  // Forum settings form submission
-  const forumSettingsForm = document.querySelector(".admin-form");
-  if (forumSettingsForm) {
-    forumSettingsForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      // In a real application, this would save the settings to the server
-      alert("Forum settings saved successfully!");
-    });
-  }
+      // Get all topic rows from the Recent Topics table
+      const topicRows = document.querySelectorAll("#forumRow");
 
+      // Show/hide rows based on selected category
+      topicRows.forEach(row => {
+        const rowCategory = row.querySelector("td:nth-child(2)").textContent.trim();
+
+        if (selectedCategory === "all" || rowCategory === selectedCategory) {
+          row.style.display = "";
+        } else {
+          row.style.display = "none";
+        }
+      });
+
+      // Update pagination info (optional - you might want to reload from server instead)
+      updateVisibleCount();
+    });
+
+    // Function to update the visible count in pagination info
+    function updateVisibleCount() {
+      const visibleRows = document.querySelectorAll("#forumRow:not([style*='display: none'])");
+      const totalRows = document.querySelectorAll("#forumRow").length;
+
+      const paginationInfo = document.querySelector(".admin-pagination-info");
+      if (paginationInfo) {
+        paginationInfo.innerHTML = `
+          Showing <span>1</span>
+          to <span>${visibleRows.length}</span>
+          of <span>${visibleRows.length}</span> entries
+        `;
+      }
+    }
+  }
 </script>
 </body>
 </html>

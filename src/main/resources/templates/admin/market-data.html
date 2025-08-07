@@ -175,8 +175,6 @@
 
     </div>
 
-
-
     <!-- Add Market Data Modal -->
     <div id="addMarketDataModal" class="admin-modal">
       <div class="admin-modal-content">
@@ -253,6 +251,7 @@
     const addMarketDataBtn = document.getElementById("addMarketDataBtn");
     const addMarketDataModal = document.getElementById("addMarketDataModal");
     const closeButtons = document.querySelectorAll('.admin-modal-close');
+    const editMarketDataModal = document.getElementById("editMarketDataModal");
 
     if (addMarketDataBtn && addMarketDataModal) {
       addMarketDataBtn.addEventListener('click', () => {
@@ -262,6 +261,7 @@
       closeButtons.forEach(button => {
         button.addEventListener('click', () => {
           addMarketDataModal.style.display = 'none';
+          editMarketDataModal.style.display ='none';
         });
       });
 
