@@ -75,24 +75,25 @@
             </div>
 
             <div class="forum-topics">
-                <div class="topic-card" th:each="topic : ${topicsPage}">
+                <div class="topic-card" th:each="topic : ${topicsPage}"
+                     th:attr="data-category=${#strings.replace(topic.category.name.toLowerCase(), ' ', '-')}">
                     <a th:href="@{'/forum/' + ${topic.slug}}">
-                    <div class="topic-info">
-                        <h3 th:text="${topic.title}"></h3>
-                        <div class="topic-meta">
-                            <span class="author"><i class="fas fa-user"></i><span th:text="${topic.author.name}"></span></span>
-                            <span class="date"><i class="fas fa-calendar"></i>
-                                <span th:text="${#temporals.format(topic.updatedAt, 'MMMM dd, yyyy')}">Date</span></span>
-                            <span class="replies">
-                                <i class="fas fa-comments"></i>
-                                <span th:text="${topic.replyCount}"></span> &nbsp; Replies
-                            </span>
+                        <div class="topic-info">
+                            <h3 th:text="${topic.title}"></h3>
+                            <div class="topic-meta">
+                                <span class="author"><i class="fas fa-user"></i><span th:text="${topic.author.name}"></span></span>
+                                <span class="date"><i class="fas fa-calendar"></i>
+                        <span th:text="${#temporals.format(topic.updatedAt, 'MMMM dd, yyyy')}">Date</span></span>
+                                <span class="replies">
+                        <i class="fas fa-comments"></i>
+                        <span th:text="${topic.replyCount}"></span> &nbsp; Replies
+                    </span>
+                            </div>
+                            <p class="topic-preview" th:text="${topic.content}"></p>
                         </div>
-                        <p class="topic-preview" th:text="${topic.content}"></p>
-                    </div>
-                    <div class="topic-tags" th:if="${!#lists.isEmpty(topic.tags)}">
-                        <span th:each="tag : ${topic.tags.split(',')}" class="tag" th:text="${tag}"></span>
-                    </div>
+                        <div class="topic-tags" th:if="${!#lists.isEmpty(topic.tags)}">
+                            <span th:each="tag : ${topic.tags.split(',')}" class="tag" th:text="${tag}"></span>
+                        </div>
                     </a>
                     <div class="admin-table-actions" th:if="${session.userId == topic.author.id}">
                         <button th:onclick="'editForum(' + ${topic.id} + ')'" class="admin-table-action edit">
@@ -105,13 +106,30 @@
                 </div>
             </div>
 
-            <div class="pagination">
-                <a href="#" class="page-link active">1</a>
-                <a href="#" class="page-link">2</a>
-                <a href="#" class="page-link">3</a>
-                <a href="#" class="page-link">4</a>
-                <a href="#" class="page-link">5</a>
-                <a href="#" class="page-link"><i class="fas fa-chevron-right"></i></a>
+
+            <!-- Pagination -->
+            <div class="pagination" th:if="${topicsPage.totalPages > 1}">
+                <!-- Previous Page -->
+                <a th:href="@{/forum(size=${topicsPage.size}, page=${topicsPage.number - 1})}"
+                   class="page-link"
+                   th:classappend="${topicsPage.first} ? 'disabled' : ''">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+
+                <!-- Page Numbers -->
+                <a th:each="pageNum : ${#numbers.sequence(1, topicsPage.totalPages)}"
+                   th:href="@{/forum(size=${topicsPage.size}, page=${pageNum - 1})}"
+                   class="page-link"
+                   th:classappend="${(pageNum - 1) == topicsPage.number} ? 'active' : ''"
+                   th:text="${pageNum}">
+                </a>
+
+                <!-- Next Page -->
+                <a th:href="@{/forum(size=${topicsPage.size}, page=${topicsPage.number + 1})}"
+                   class="page-link"
+                   th:classappend="${topicsPage.last} ? 'disabled' : ''">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
             </div>
 
             <div class="forum-stats">
