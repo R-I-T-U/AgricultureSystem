@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Data Management - KrishiTech Admin</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" th:href="@{admin.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-header">
+      <div class="admin-sidebar-logo">
+        <h1>KrishiTech</h1>
+      </div>
+      <button class="admin-sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="admin-sidebar-menu">
+      <ul>
+        <li>
+          <a th:href="@{adminDashboard}">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a th:href="@{users}">
+            <i class="fas fa-users"></i>
+            <span>User Management</span>
+          </a>
+        </li>
+        <li>
+          <a th:href="@{adminGuides}">
+            <i class="fas fa-book"></i>
+            <span>Farming Guides</span>
+          </a>
+        </li>
+        <li>
+          <a th:href="@{forums}">
+            <i class="fas fa-comments"></i>
+            <span>Forums</span>
+          </a>
+        </li>
+        <li>
+          <a th:href="@{weatherImpact}" class="active">
+            <i class="fas fa-cloud-sun"></i>
+            <span>Weather Impact</span>
+          </a>
+        </li>
+        <li>
+          <a th:href="@{marketData}" >
+            <i class="fas fa-chart-line"></i>
+            <span>Market Data</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-content">
+    <header class="admin-header">
+      <div class="admin-header-title">
+        <h1>Weather Impact Analysis</h1>
+        <div class="admin-header-breadcrumb">
+          <a href="dashboard.html">Home</a>
+          <span>/</span>
+          <span>Impact Data</span>
+        </div>
+      </div>
+
+      <div class="admin-header-actions">
+        <div class="admin-user-menu" id="userMenu">
+          <button class="admin-user-button" id="userMenuButton">
+            <div class="admin-user-avatar">
+                <span th:text="${(session.userName.contains(' ') ?
+                (#strings.substring(session.userName, 0, 1) + #strings.substring(session.userName, session.userName.indexOf(' ') + 1, session.userName.indexOf(' ') + 2)):
+                (#strings.substring(session.userName, 0, 1))).toUpperCase()}"></span>
+            </div>
+            <div class="admin-user-info">
+              <div class="admin-user-name" th:text="${session.userName}"></div>
+              <div class="admin-user-role" th:text="${session.role}"></div>
+            </div>
+          </button>
+
+          <div class="admin-user-dropdown" id="userDropdown">
+            <ul>
+              <div class="admin-user-dropdown-divider"></div>
+              <li>
+                <a th:href="@{/adminLogout}">
+                  <i class="fas fa-sign-out-alt"></i>
+                  Logout
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div th:if="${param.error}" class="alert alert-danger alert-dismissible fade show fixed-top mx-auto mt-3" style="max-width: 800px; z-index: 1100;" role="alert">
+      <span th:text="${param.error}">Invalid credentials!</span>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h3 class="admin-card-title">Weather Impact Data</h3>
+        <div class="admin-card-actions">
+          <button class="btn btn-primary" id="addWeatherImpactBtn">
+            <i class="fas fa-plus"></i> Add Impact Data
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+          <tr>
+            <th>ID</th>
+            <th>Crop Name</th>
+            <th>Temperature Range (°C)</th>
+            <th>Optimal Temp (°C)</th>
+            <th>Humidity Range (%)</th>
+            <th>Optimal Humidity (%)</th>
+            <th>Rainfall (mm)</th>
+            <th>Last Updated</th>
+            <th>Actions</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="impact : ${weatherImpacts}">
+            <td th:text="${impact.id}"></td>
+            <td th:text="${impact.cropName}"></td>
+            <td th:text="${impact.minTemp} + ' - ' + ${impact.maxTemp}"></td>
+            <td th:text="${impact.optimalMinTemp} + ' - ' + ${impact.optimalMaxTemp}"></td>
+            <td th:text="${impact.minHumidity} + ' - ' + ${impact.maxHumidity}"></td>
+            <td th:text="${impact.optimalMinHumidity} + ' - ' + ${impact.optimalMaxHumidity}"></td>
+            <td th:text="${impact.minRainfall} + ' - ' + ${impact.maxRainfall} + ' (Opt: ' + ${impact.optimalRainfall} + ')'"></td>
+            <td th:text="${#temporals.format(impact.lastUpdated, 'yyyy-MM-dd HH:mm')}"></td>
+            <td>
+              <button class="btn btn-sm btn-warning edit-impact" th:data-id="${impact.id}">
+                <i class="fas fa-edit"></i> Edit
+              </button>
+              <button class="btn btn-sm btn-danger delete-impact" th:data-id="${impact.id}">
+                <i class="fas fa-trash"></i> Delete
+              </button>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Add/Edit Weather Impact Modal -->
+    <div id="weatherImpactModal" class="admin-modal">
+      <div class="admin-modal-content" style="max-width: 800px;">
+        <div class="admin-modal-header">
+          <h3 id="modalTitle">Add Weather Impact Data</h3>
+          <button class="admin-modal-close">&times;</button>
+        </div>
+        <div class="admin-modal-body">
+          <form id="impactForm" th:action="@{/saveWeatherImpact}" method="post">
+            <input type="hidden" id="impactId" name="id">
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="admin-form-group">
+                  <label for="cropName">Crop Name</label>
+                  <input type="text" id="cropName" name="cropName" class="form-control" required>
+                </div>
+              </div>
+            </div>
+
+            <h5 class="mt-4">Temperature Parameters (°C)</h5>
+            <div class="row">
+              <div class="col-md-3">
+                <div class="admin-form-group">
+                  <label for="minTemp">Minimum Temp</label>
+                  <input type="number" step="0.1" id="minTemp" name="minTemp" class="form-control" required>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="admin-form-group">
+                  <label for="maxTemp">Maximum Temp</label>
+                  <input type="number" step="0.1" id="maxTemp" name="maxTemp" class="form-control" required>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="admin-form-group">
+                  <label for="optimalMinTemp">Optimal Min Temp</label>
+                  <input type="number" step="0.1" id="optimalMinTemp" name="optimalMinTemp" class="form-control" required>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="admin-form-group">
+                  <label for="optimalMaxTemp">Optimal Max Temp</label>
+                  <input type="number" step="0.1" id="optimalMaxTemp" name="optimalMaxTemp" class="form-control" required>
+                </div>
+              </div>
+            </div>
+
+            <h5 class="mt-4">Humidity Parameters (%)</h5>
+            <div class="row">
+              <div class="col-md-3">
+                <div class="admin-form-group">
+                  <label for="minHumidity">Minimum Humidity</label>
+                  <input type="number" id="minHumidity" name="minHumidity" class="form-control" required>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="admin-form-group">
+                  <label for="maxHumidity">Maximum Humidity</label>
+                  <input type="number" id="maxHumidity" name="maxHumidity" class="form-control" required>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="admin-form-group">
+                  <label for="optimalMinHumidity">Optimal Min Humidity</label>
+                  <input type="number" id="optimalMinHumidity" name="optimalMinHumidity" class="form-control" required>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="admin-form-group">
+                  <label for="optimalMaxHumidity">Optimal Max Humidity</label>
+                  <input type="number" id="optimalMaxHumidity" name="optimalMaxHumidity" class="form-control" required>
+                </div>
+              </div>
+            </div>
+
+            <h5 class="mt-4">Rainfall Parameters (mm)</h5>
+            <div class="row">
+              <div class="col-md-4">
+                <div class="admin-form-group">
+                  <label for="minRainfall">Minimum Rainfall</label>
+                  <input type="number" step="0.1" id="minRainfall" name="minRainfall" class="form-control" required>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="admin-form-group">
+                  <label for="maxRainfall">Maximum Rainfall</label>
+                  <input type="number" step="0.1" id="maxRainfall" name="maxRainfall" class="form-control" required>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="admin-form-group">
+                  <label for="optimalRainfall">Optimal Rainfall</label>
+                  <input type="number" step="0.1" id="optimalRainfall" name="optimalRainfall" class="form-control" required>
+                </div>
+              </div>
+            </div>
+
+            <h5 class="mt-4">Impact Messages</h5>
+            <div class="admin-form-group">
+              <label for="coldStressMsg">Cold Stress Message</label>
+              <textarea id="coldStressMsg" name="coldStressMsg" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="admin-form-group">
+              <label for="heatStressMsg">Heat Stress Message</label>
+              <textarea id="heatStressMsg" name="heatStressMsg" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="admin-form-group">
+              <label for="lowHumidityMsg">Low Humidity Message</label>
+              <textarea id="lowHumidityMsg" name="lowHumidityMsg" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="admin-form-group">
+              <label for="highHumidityMsg">High Humidity Message</label>
+              <textarea id="highHumidityMsg" name="highHumidityMsg" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="admin-form-group">
+              <label for="droughtMsg">Drought Message</label>
+              <textarea id="droughtMsg" name="droughtMsg" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="admin-form-group">
+              <label for="floodMsg">Flood Message</label>
+              <textarea id="floodMsg" name="floodMsg" class="form-control" rows="2" required></textarea>
+            </div>
+
+            <div class="admin-form-actions mt-4">
+              <button type="button" class="btn btn-secondary" id="cancelImpact">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteConfirmationModal" class="admin-modal">
+      <div class="admin-modal-content" style="max-width: 500px;">
+        <div class="admin-modal-header">
+          <h3>Confirm Deletion</h3>
+          <button class="admin-modal-close">&times;</button>
+        </div>
+        <div class="admin-modal-body">
+          <p>Are you sure you want to delete this weather impact data? This action cannot be undone.</p>
+          <form id="deleteForm" th:action="@{/deleteWeatherImpact}" method="post">
+            <input type="hidden" id="deleteImpactId" name="id">
+            <div class="admin-form-actions">
+              <button type="button" class="btn btn-secondary" id="cancelDelete">Cancel</button>
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/admin.js}"></script>
+
+<script>
+  $(document).ready(function() {
+    // Modal handling
+    const modal = $('#weatherImpactModal');
+    const deleteModal = $('#deleteConfirmationModal');
+
+    // Show add modal
+    $('#addWeatherImpactBtn').click(function() {
+      $('#modalTitle').text('Add Weather Impact Data');
+      $('#impactForm')[0].reset();
+      $('#impactId').val('');
+      modal.show();
+    });
+
+    // Show edit modal
+    $('.edit-impact').click(function() {
+      const id = $(this).data('id');
+      const row = $(this).closest('tr');
+
+      $('#modalTitle').text('Edit Weather Impact Data');
+      $('#impactId').val(id);
+
+      // Set basic info
+      $('#cropName').val(row.find('td:eq(1)').text());
+
+      // Set temperature values
+      const tempRange = row.find('td:eq(2)').text().split(' - ');
+      $('#minTemp').val(tempRange[0]);
+      $('#maxTemp').val(tempRange[1]);
+
+      const optimalTempRange = row.find('td:eq(3)').text().split(' - ');
+      $('#optimalMinTemp').val(optimalTempRange[0]);
+      $('#optimalMaxTemp').val(optimalTempRange[1]);
+
+      // Set humidity values
+      const humidityRange = row.find('td:eq(4)').text().split(' - ');
+      $('#minHumidity').val(humidityRange[0]);
+      $('#maxHumidity').val(humidityRange[1]);
+
+      const optimalHumidityRange = row.find('td:eq(5)').text().split(' - ');
+      $('#optimalMinHumidity').val(optimalHumidityRange[0]);
+      $('#optimalMaxHumidity').val(optimalHumidityRange[1]);
+
+      // Set rainfall values (this would need server-side data binding)
+      // For demo purposes, we'll just clear these
+      $('#minRainfall').val('');
+      $('#maxRainfall').val('');
+      $('#optimalRainfall').val('');
+
+      // Message fields would also need server-side data binding
+      $('#coldStressMsg').val('Sample cold stress message');
+      $('#heatStressMsg').val('Sample heat stress message');
+      $('#lowHumidityMsg').val('Sample low humidity message');
+      $('#highHumidityMsg').val('Sample high humidity message');
+      $('#droughtMsg').val('Sample drought message');
+      $('#floodMsg').val('Sample flood message');
+
+      modal.show();
+    });
+
+    // Show delete confirmation
+    $('.delete-impact').click(function() {
+      const id = $(this).data('id');
+      $('#deleteImpactId').val(id);
+      deleteModal.show();
+    });
+
+    // Close modals
+    $('.admin-modal-close, #cancelImpact, #cancelDelete').click(function() {
+      modal.hide();
+      deleteModal.hide();
+    });
+
+    // Close modal when clicking outside
+    $(window).click(function(event) {
+      if (event.target === modal[0]) {
+        modal.hide();
+      }
+      if (event.target === deleteModal[0]) {
+        deleteModal.hide();
+      }
+    });
+
+    // Form validation
+    $('#impactForm').submit(function(e) {
+      // Validate temperature ranges
+      const minTemp = parseFloat($('#minTemp').val());
+      const maxTemp = parseFloat($('#maxTemp').val());
+      const optMinTemp = parseFloat($('#optimalMinTemp').val());
+      const optMaxTemp = parseFloat($('#optimalMaxTemp').val());
+
+      if (minTemp >= maxTemp) {
+        alert('Minimum temperature must be less than maximum temperature');
+        return false;
+      }
+      if (optMinTemp >= optMaxTemp) {
+        alert('Optimal minimum temperature must be less than optimal maximum temperature');
+        return false;
+      }
+      if (optMinTemp < minTemp || optMaxTemp > maxTemp) {
+        alert('Optimal temperature range must be within the overall temperature range');
+        return false;
+      }
+
+      // Similar validation for humidity and rainfall
+      // ...
+
+      return true;
+    });
+  });
+</script>
+
+</body>
+</html>

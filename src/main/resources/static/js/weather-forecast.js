@@ -62,12 +62,12 @@ function getCurrentLocationWeather() {
         (error) => {
           console.error("Error getting location:", error);
           // Fallback to default location if geolocation fails
-          loadWeatherData("bhaktapur");
+          loadWeatherData("Kathmandu, NP");
         }
     );
   } else {
     // Geolocation not supported, fallback to default location
-    loadWeatherData("bhaktapur");
+    loadWeatherData("Kathmandu, NP");
   }
 }  // <-- Remove the "});" that was here and just keep this closing brace
 
@@ -319,7 +319,7 @@ function updateForecastUI(forecastData) {
   }));
 
   // Call the impact analysis function
-  renderImpactAnalysis(impactForecastData);
+  // renderImpactAnalysis(impactForecastData);
 
 }
 
@@ -387,54 +387,147 @@ tabs.forEach(tab => {
   });
 });
 
-function renderImpactAnalysis(forecastData) {
-  const impactContainer = document.getElementById("impactContainer");
-  impactContainer.innerHTML = "";
+// function renderImpactAnalysis(forecastData) {
+//   const impactContainer = document.getElementById("impactContainer");
+//   impactContainer.innerHTML = "";
+//
+//   // Define thresholds for each crop
+//   const cropThresholds = {
+//     maize: { highTemp: 15, lowTemp: 10, highHumidity: 80 },
+//     wheat: { highTemp: 30, lowTemp: 5, highHumidity: 85 },
+//     potato: { highTemp: 28, lowTemp: 7, highHumidity: 90 },
+//     tomato: { highTemp: 32, lowTemp: 12, highHumidity: 75 },
+//     onion: { highTemp: 35, lowTemp: 10, highHumidity: 80 },
+//     all: { highTemp: 35, lowTemp: 5, highHumidity: 85 }
+//   };
+//
+//   // Get selected crop from active tab
+//   const activeTab = document.querySelector(".impact-tab.active");
+//   const selectedCrop = activeTab?.getAttribute("data-crop") || "all";
+//   const { highTemp, lowTemp, highHumidity } = cropThresholds[selectedCrop] || cropThresholds["all"];
+//
+//   let showImpact = false;
+//
+//   for (const day of forecastData) {
+//     const temp = day.temp?.day || 0;
+//     const humidity = day.humidity || 0;
+//
+//     if (temp > highTemp || temp < lowTemp || humidity > highHumidity) {
+//       showImpact = true;
+//       break;
+//     }
+//   }
+//
+//   if (showImpact) {
+//     // Show only cards related to selected crop
+//     document.querySelectorAll(".impact-card").forEach(card => {
+//       const crops = card.getAttribute("data-crops").split(",");
+//       if (selectedCrop === "all" || crops.includes(selectedCrop)) {
+//         card.style.display = "flex";
+//         impactContainer.appendChild(card);
+//       }
+//     });
+//   } else {
+//     const safeMessage = document.createElement("div");
+//     safeMessage.className = "impact-safe-message";
+//     safeMessage.innerHTML = `
+//       <div class="safe-icon"><i class="fas fa-check-circle"></i></div>
+//       <div class="safe-text">Weather is favorable for <strong>${selectedCrop === "all" ? "all crops" : selectedCrop}</strong>. No significant issues expected.</div>
+//     `;
+//     impactContainer.appendChild(safeMessage);
+//   }
+// }
 
-  // Define thresholds for each crop
-  const cropThresholds = {
-    maize: { highTemp: 15, lowTemp: 10, highHumidity: 80 },
-    wheat: { highTemp: 30, lowTemp: 5, highHumidity: 85 },
-    potato: { highTemp: 28, lowTemp: 7, highHumidity: 90 },
-    tomato: { highTemp: 32, lowTemp: 12, highHumidity: 75 },
-    onion: { highTemp: 35, lowTemp: 10, highHumidity: 80 },
-    all: { highTemp: 35, lowTemp: 5, highHumidity: 85 }
+document.getElementById('cropSelect').addEventListener('change', function() {
+  const crop = this.value;
+  const tempInfo = document.getElementById('temperatureInfo');
+  const tempScale = document.getElementById('temperatureScale');
+
+  // Clear previous markers
+  tempScale.innerHTML = '';
+  tempInfo.innerHTML = '';
+
+  if (!crop) {
+    tempInfo.innerHTML = '<p>Please select a crop to view its temperature sensitivity information.</p>';
+    return;
+  }
+
+  // Crop temperature data
+  const cropData = {
+    "Carrot(Local)": {
+      optimal: { min: 15, max: 20 },
+      danger: { cold: 5, heat: 30 },
+      info: "Carrots grow best in cool to moderate temperatures."
+    },
+    "Chilli Dry": {
+      optimal: { min: 20, max: 30 },
+      danger: { cold: 10, heat: 35 },
+      info: "Chilli plants thrive in warm conditions but are sensitive to frost."
+    },
+    "Ginger": {
+      optimal: { min: 22, max: 28 },
+      danger: { cold: 15, heat: 32 },
+      info: "Ginger requires warm, humid conditions and is very sensitive to cold."
+    },
+    "Cauli Local": {
+      optimal: { min: 15, max: 20 },
+      danger: { cold: 5, heat: 25 },
+      info: "Cauliflower prefers cool weather and is sensitive to extreme temperatures."
+    }
   };
 
-  // Get selected crop from active tab
-  const activeTab = document.querySelector(".impact-tab.active");
-  const selectedCrop = activeTab?.getAttribute("data-crop") || "all";
-  const { highTemp, lowTemp, highHumidity } = cropThresholds[selectedCrop] || cropThresholds["all"];
+  const data = cropData[crop];
 
-  let showImpact = false;
+  // Calculate positions for the scale (scale goes from -10°C to 50°C)
+  const scaleMin = -10;
+  const scaleMax = 50;
+  const scaleWidth = scaleMax - scaleMin;
 
-  for (const day of forecastData) {
-    const temp = day.temp?.day || 0;
-    const humidity = day.humidity || 0;
+  const optimalStart = ((data.optimal.min - scaleMin) / scaleWidth) * 100;
+  const optimalWidth = ((data.optimal.max - data.optimal.min) / scaleWidth) * 100;
 
-    if (temp > highTemp || temp < lowTemp || humidity > highHumidity) {
-      showImpact = true;
-      break;
-    }
+  const coldDangerStart = 0;
+  const coldDangerWidth = ((data.danger.cold - scaleMin) / scaleWidth) * 100;
+
+  const heatDangerStart = ((data.danger.heat - scaleMin) / scaleWidth) * 100;
+  const heatDangerWidth = ((scaleMax - data.danger.heat) / scaleWidth) * 100;
+
+  // Create safe zone marker
+  const safeZone = document.createElement('div');
+  safeZone.className = 'safe-zone';
+  safeZone.style.left = optimalStart + '%';
+  safeZone.style.width = optimalWidth + '%';
+  tempScale.appendChild(safeZone);
+
+  // Create cold danger zone if applicable
+  if (data.danger.cold > scaleMin) {
+    const coldDanger = document.createElement('div');
+    coldDanger.className = 'danger-zone';
+    coldDanger.style.left = coldDangerStart + '%';
+    coldDanger.style.width = coldDangerWidth + '%';
+    tempScale.appendChild(coldDanger);
   }
 
-  if (showImpact) {
-    // Show only cards related to selected crop
-    document.querySelectorAll(".impact-card").forEach(card => {
-      const crops = card.getAttribute("data-crops").split(",");
-      if (selectedCrop === "all" || crops.includes(selectedCrop)) {
-        card.style.display = "flex";
-        impactContainer.appendChild(card);
-      }
-    });
-  } else {
-    const safeMessage = document.createElement("div");
-    safeMessage.className = "impact-safe-message";
-    safeMessage.innerHTML = `
-      <div class="safe-icon"><i class="fas fa-check-circle"></i></div>
-      <div class="safe-text">Weather is favorable for <strong>${selectedCrop === "all" ? "all crops" : selectedCrop}</strong>. No significant issues expected.</div>
-    `;
-    impactContainer.appendChild(safeMessage);
+  // Create heat danger zone if applicable
+  if (data.danger.heat < scaleMax) {
+    const heatDanger = document.createElement('div');
+    heatDanger.className = 'danger-zone';
+    heatDanger.style.left = heatDangerStart + '%';
+    heatDanger.style.width = heatDangerWidth + '%';
+    tempScale.appendChild(heatDanger);
   }
-}
 
+  // Create info display
+  const infoHTML = `
+                <h3>${crop}</h3>
+                <div class="crop-info">
+                    <p>${data.info}</p>
+                    <p class="optimal-info">Optimal Temperature Range: ${data.optimal.min}°C to ${data.optimal.max}°C</p>
+                    <p class="danger-info">Danger Zone: Below ${data.danger.cold}°C or Above ${data.danger.heat}°C</p>
+                </div>
+                <p>The colored bar above shows the temperature range from -10°C to 50°C. 
+                The green dashed area indicates optimal temperatures, while red areas show dangerous temperatures.</p>
+            `;
+
+  tempInfo.innerHTML = infoHTML;
+});
