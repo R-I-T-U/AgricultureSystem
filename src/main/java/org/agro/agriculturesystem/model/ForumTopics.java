@@ -64,4 +64,10 @@ public class ForumTopics {
         updatedAt = LocalDateTime.now();
     }
 
+    @OneToMany(mappedBy = "topic", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Reaction> reactions = new HashSet<>();
+
+    @OneToMany(mappedBy = "topic", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<ForumReply> forumReply = new HashSet<>();
+
 }

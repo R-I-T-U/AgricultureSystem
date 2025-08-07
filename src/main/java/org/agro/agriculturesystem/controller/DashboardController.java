@@ -1,6 +1,7 @@
 package org.agro.agriculturesystem.controller;
 
 import jakarta.servlet.http.HttpSession;
+import org.agro.agriculturesystem.dto.MarketDataDTO;
 import org.agro.agriculturesystem.model.*;
 import org.agro.agriculturesystem.repository.FarmGuideRepo;
 import org.agro.agriculturesystem.repository.ForumTopicsRepo;
@@ -46,6 +47,9 @@ public class DashboardController {
 
     @Autowired
     private ReactionService reactionService;
+
+    @Autowired
+    private  MarketDataService marketDataService;
 
     @GetMapping("/")
     public String index() {
@@ -243,20 +247,29 @@ public class DashboardController {
         return "admin/dashboard";
     }
 
-
-    @GetMapping("/content")
-    public String content(HttpSession session) {
-        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
-            return "admin/login";
-        }
-        return "admin/content";
-    }
-
     @GetMapping("marketData")
-    public String marketData(HttpSession session) {
+    public String marketData(HttpSession session,
+                             @RequestParam(defaultValue = "0") int page,
+                             @RequestParam(defaultValue = "4") int size,
+                             Model model) {
         if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
             return "admin/login";
         }
+
+        // Fixed: Now correctly using the paginated method
+        Page<MarketData> marketDataPage = marketDataService.getAllMarketData(PageRequest.of(page, size));
+
+        // Convert to DTOs for the view
+        List<MarketDataDTO> marketDataDTOs = marketDataPage.getContent().stream()
+                .map(marketDataService::convertEntityToDto)
+                .collect(Collectors.toList());
+
+        model.addAttribute("marketDataList", marketDataDTOs);
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalItems", marketDataPage.getTotalElements());
+        model.addAttribute("totalPages", marketDataPage.getTotalPages());
+        model.addAttribute("pageSize", size);
+
         return "admin/market-data";
     }
 

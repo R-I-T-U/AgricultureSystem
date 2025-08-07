@@ -77,10 +77,10 @@
         </div>
         
         <div class="admin-header-actions">
-          <div class="admin-search">
-            <i class="fas fa-search"></i>
-            <input type="text" placeholder="Search guides...">
-          </div>
+<!--          <div class="admin-search">-->
+<!--            <i class="fas fa-search"></i>-->
+<!--            <input type="text" placeholder="Search guides...">-->
+<!--          </div>-->
           
           <div class="admin-user-menu" id="userMenu">
             <button class="admin-user-button" id="userMenuButton">
@@ -179,18 +179,6 @@
             <div class="admin-stat-content">
               <h3 class="admin-stat-value" th:text="${guides.size()}"></h3>
               <p class="admin-stat-label">Total Guides</p>
-<!--              <div th:if="${percentChange > 0}" class="admin-stat-change positive">-->
-<!--                <i class="fas fa-arrow-up"></i>-->
-<!--                <span th:text="${percentChange} + '% from last month'"></span>-->
-<!--              </div>-->
-<!--              <div th:if="${percentChange < 0}" class="admin-stat-change positive">-->
-<!--                <i class="fas fa-arrow-down"></i>-->
-<!--                <span th:text="${T(java.lang.Math).abs(percentChange)} + '% from last month'"></span>-->
-<!--              </div>-->
-<!--              <div th:if="${percentChange == 0}" class="admin-stat-change positive">-->
-<!--                <span>No change from last month</span>-->
-<!--              </div>-->
-
             </div>
           </div>
           

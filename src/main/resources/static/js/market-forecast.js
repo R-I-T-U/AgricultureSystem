@@ -1,98 +1,97 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const predictionForm = document.getElementById('predictionForm');
-    const predictionResult = document.getElementById('predictionResult');
-    const loadingSpinner = document.getElementById('loadingSpinner');
-    const predictBtn = document.getElementById('predictBtn');
+document.addEventListener("DOMContentLoaded", () => {
+    const predictionForm = document.getElementById("predictionForm")
+    const predictionResult = document.getElementById("predictionResult")
+    const loadingSpinner = document.getElementById("loadingSpinner")
+    const predictBtn = document.getElementById("predictBtn")
+    const Swal = window.Swal
 
-    predictionForm.addEventListener('submit', function (e) {
-        e.preventDefault();
+    predictionForm.addEventListener("submit", (e) => {
+        e.preventDefault()
 
-        const isLoggedIn = document.getElementById('isLoggedIn').value === "true";
+        const isLoggedIn = document.getElementById("isLoggedIn").value === "true"
         if (!isLoggedIn) {
             Swal.fire({
-                icon: 'warning',
-                title: 'Hold on!',
-                text: 'Please login to predict prices.',
-                confirmButtonText: 'Login Now',
-                confirmButtonColor: '#3085d6',
-                footer: '<a href="/login">Click here to login</a>'
-            });
-            return;
+                icon: "warning",
+                title: "Hold on!",
+                text: "Please login to predict prices.",
+                confirmButtonText: "Login Now",
+                confirmButtonColor: "#3085d6",
+                footer: '<a href="/login">Click here to login</a>',
+            })
+            return
         }
 
-        loadingSpinner.style.display = 'flex';
+        loadingSpinner.style.display = "flex"
 
-        // Get all form values
         const formValues = {
-            Commodity: document.getElementById('cropType').value,
-            Year: document.getElementById('predictionYear').value,
-            Month: document.getElementById('month').value,
+            Commodity: document.getElementById("cropType").value,
+            Year: document.getElementById("predictionYear").value,
+            Month: document.getElementById("month").value,
+            Location: "Kathmandu,NP"
+        }
 
-        };
-
-        // Prepare data with type conversion
         const predictionData = {
             Commodity: formatName(formValues.Commodity),
-            Year: parseInt(formValues.Year),
-            Month: formatName(formValues.Month),
-        };
+            Year: Number.parseInt(formValues.Year),
+            Month: Number.parseInt(formValues.Month),
+            Location: formValues.Location,
+        }
 
-        console.log("Sending prediction request:", predictionData);
+        console.log("Sending prediction request with current weather:", predictionData)
 
-        // API call
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 10000);
+        const controller = new AbortController()
+        const timeoutId = setTimeout(() => controller.abort(), 15000)
 
-        fetch('/api/predict', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+        fetch("/api/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify(predictionData),
-            signal: controller.signal
+            signal: controller.signal,
         })
             .then(handleResponse)
-            .then(data => displayPredictionResult(data.predictedPrice, predictionData.Commodity))
+            .then((data) => displayPredictionResult(data.predictedPrice, predictionData.Commodity, data.message))
             .catch(handleError)
             .finally(() => {
-                clearTimeout(timeoutId);
-                loadingSpinner.style.display = 'none';
-            });
-    });
+                clearTimeout(timeoutId)
+                loadingSpinner.style.display = "none"
+            })
+    })
 
-    // === Helper functions remain unchanged ===
     function formatName(str) {
-        return str ? str.charAt(0).toUpperCase() + str.slice(1).toLowerCase() : '';
+        return str ? str.charAt(0).toUpperCase() + str.slice(1).toLowerCase() : ""
     }
 
     function handleResponse(response) {
         if (!response.ok) {
-            return response.text().then(text => {
-                throw new Error(text || `Request failed with status ${response.status}`);
-            });
+            return response.text().then((text) => {
+                throw new Error(text || `Request failed with status ${response.status}`)
+            })
         }
-        return response.json();
+        return response.json()
     }
 
     function handleError(error) {
-        const message = error.name === 'AbortError'
-            ? "Request timed out. Please try again."
-            : error.message || "Failed to get prediction. Please try again.";
+        const message =
+            error.name === "AbortError"
+                ? "Request timed out. Please try again."
+                : error.message || "Failed to get prediction. Please try again."
 
-        showError(message);
-        console.error('Prediction error:', error);
+        showError(message)
+        console.error("Prediction error:", error)
     }
 
     function showError(message) {
-        predictionResult.querySelector('.result-container').innerHTML = `
+        predictionResult.querySelector(".result-container").innerHTML = `
             <div class="error-message">
                 <p>${message}</p>
                 <p>Please check your inputs and try again.</p>
             </div>
-        `;
+        `
     }
 
-    function displayPredictionResult(price, crop) {
-        const resultContainer = predictionResult.querySelector('.result-container');
-        const numericPrice = typeof price === 'string' ? parseFloat(price) : price;
+    function displayPredictionResult(price, crop, message) {
+        const resultContainer = predictionResult.querySelector(".result-container")
+        const numericPrice = typeof price === "string" ? Number.parseFloat(price) : price
 
         if (isNaN(numericPrice)) {
             resultContainer.innerHTML = `
@@ -101,8 +100,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     <p>We couldn't generate a prediction for these inputs.</p>
                     <p>Please try different parameters.</p>
                 </div>
-            `;
-            return;
+            `
+            return
         }
 
         resultContainer.innerHTML = `
@@ -110,12 +109,12 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="predicted-price">Rs ${numericPrice.toFixed(2)}/kg</div>
             <div class="price-range">(± Rs ${(numericPrice * 0.05).toFixed(2)})</div>
             <p class="prediction-note">
-                Based on current market trends and historical data.<br>
-                <small>Actual prices may vary.</small>
+                ${message || "Based on current weather conditions and historical data."}<br>
+                <small>Actual prices may vary based on market conditions.</small>
             </p>
             <div class="prediction-meta">
                 <small>Prediction generated on ${new Date().toLocaleDateString()}</small>
             </div>
-        `;
+        `
     }
-});
+})
