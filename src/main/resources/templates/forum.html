@@ -75,7 +75,7 @@
             </div>
 
             <div class="forum-topics">
-                <div class="topic-card" th:each="topic : ${topicsPage.content}">
+                <div class="topic-card" th:each="topic : ${topicsPage}">
                     <a th:href="@{'/forum/' + ${topic.slug}}">
                     <div class="topic-info">
                         <h3 th:text="${topic.title}"></h3>
