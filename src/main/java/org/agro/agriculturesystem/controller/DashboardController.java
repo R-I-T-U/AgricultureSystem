@@ -4,7 +4,6 @@ import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.dto.MarketDataDTO;
 import org.agro.agriculturesystem.model.*;
 import org.agro.agriculturesystem.repository.FarmGuideRepo;
-import org.agro.agriculturesystem.repository.ForumTopicsRepo;
 import org.agro.agriculturesystem.repository.UserRepository;
 import org.agro.agriculturesystem.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
