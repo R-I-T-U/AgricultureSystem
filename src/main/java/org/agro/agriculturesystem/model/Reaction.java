@@ -31,11 +31,13 @@ public class Reaction {
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "topic_id")
+    @JoinColumn(name = "topic_id", foreignKey = @ForeignKey(name = "fk_reaction_topic",
+            foreignKeyDefinition = "FOREIGN KEY (topic_id) REFERENCES forum_topics(id) ON DELETE CASCADE"))
     private ForumTopics topic;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "reply_id")
+    @JoinColumn(name = "reply_id", foreignKey = @ForeignKey(name = "fk_reaction_reply",
+            foreignKeyDefinition = "FOREIGN KEY (reply_id) REFERENCES forum_replies(id) ON DELETE CASCADE"))
     private ForumReply reply;
 
     @Column(name = "created_at", nullable = false)

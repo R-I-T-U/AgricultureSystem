@@ -124,46 +124,6 @@ function handleReplySubmit(e) {
         });
 }
 
-async function handleReaction(button) {
-    const reactionType = button.getAttribute('data-reaction-type');
-    const topicId = button.getAttribute('data-topic-id');
-    const replyId = button.getAttribute('data-reply-id');
-    const countSpan = button.querySelector(".count");
-    const currentCount = parseInt(countSpan.innerText, 10);
-
-
-    try {
-        const response = await fetch('/api/reactions', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                reactionType: reactionType,
-                topicId: topicId,
-                replyId: replyId
-            })
-        });
-
-        if (!response.ok) throw new Error(await response.text());
-
-        const result = await response.json();
-
-        if (result.action === "added") {
-            countSpan.innerText = currentCount + 1;
-        } else if (result.action === "removed") {
-            countSpan.innerText = currentCount - 1;
-        }
-
-    } catch (error) {
-        console.error("Reaction error:", error);
-    }
-}
-
-
-
-
-
 let currentPage = /*[[${currentPage}]]*/ 0;
 const currentTopicSlug = window.location.pathname.split('/').pop();
 const totalPages = /*[[${repliesPage.totalPages}]]*/ 0;
@@ -245,6 +205,19 @@ function editForum(id) {
             document.getElementById('newTopicModal').style.display = 'block';
         })
         .catch(err => alert("Failed to load topic: " + err));
+}
+
+function deleteReply(id) {
+    if (confirm("Are you sure you want to delete this reply?")) {
+        fetch(`/api/forum/replies/${id}`, { method: 'DELETE' })
+            .then(res => {
+                if (!res.ok) {
+                    return res.text().then(text => { throw new Error(text); });
+                }
+                location.reload();
+            })
+            .catch(err => alert(err.message));
+    }
 }
 
 async function handleReaction(button) {

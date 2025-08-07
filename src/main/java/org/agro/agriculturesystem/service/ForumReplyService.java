@@ -70,4 +70,12 @@ public class ForumReplyService {
         return forumReplyRepository.findByTopicIdOrderByCreatedAtAsc(topicId, pageable);
     }
 
+    @Transactional
+    public void deleteReply(Long replyId) {
+        ForumReply reply = forumReplyRepository.findById(replyId)
+                .orElseThrow(() -> new IllegalArgumentException("Reply not found"));
+
+        forumReplyRepository.delete(reply);
+    }
+
 }

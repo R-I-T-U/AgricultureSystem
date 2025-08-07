@@ -45,4 +45,27 @@ public class ForumReplyController {
         }
     }
 
+    @DeleteMapping("/{replyId}")
+    public ResponseEntity<?> deleteReply(@PathVariable Long replyId, HttpSession session) {
+        Integer userId = (Integer) session.getAttribute("userId");
+        if (userId == null || userId == 0) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of(
+                    "status", "error",
+                    "message", "User not logged in"
+            ));
+        }
+        try {
+            forumReplyService.deleteReply(replyId);
+            return ResponseEntity.ok(Map.of(
+                    "status", "success",
+                    "message", "Reply deleted successfully"
+            ));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "status", "error",
+                    "message", e.getMessage()
+            ));
+        }
+    }
+
 }
