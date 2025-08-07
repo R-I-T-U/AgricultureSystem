@@ -1,8 +1,5 @@
 // forum.js
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize category filtering
-    initializeCategoryFiltering();
-
     // Modal handling (if you have modals)
     const newTopicBtn = document.getElementById('new-topic-btn');
     if (newTopicBtn) {
@@ -33,196 +30,136 @@ document.addEventListener('DOMContentLoaded', function() {
             el.querySelector("span").innerText = timeAgo(rawDate);
         }
     });
-});
 
-// Category filtering functionality
-function initializeCategoryFiltering() {
-    const categoryTabs = document.querySelectorAll('.category-tab');
-    const topicCards = document.querySelectorAll('.topic-card');
+    // Search functionality
+    const searchInput = document.getElementById('forumSearch');
+    const searchButton = document.getElementById('searchButton');
+    const searchResults = document.getElementById('searchResults');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const noResults = document.getElementById('noResults');
+    const originalTopics = document.querySelector('.forum-topics');
 
-    // Add click event listeners to category tabs
-    categoryTabs.forEach(tab => {
-        tab.addEventListener('click', function() {
-            const selectedCategory = this.getAttribute('data-category');
+// Get all topics data from the page
+    function getAllTopics() {
+        const topics = [];
+        const topicCards = document.querySelectorAll('.topic-card');
 
-            // Update active tab
-            categoryTabs.forEach(t => t.classList.remove('active'));
-            this.classList.add('active');
+        topicCards.forEach(card => {
+            topics.push({
+                title: card.querySelector('h3').textContent,
+                author: card.querySelector('.author span').textContent,
+                date: card.querySelector('.date span').textContent,
+                replies: card.querySelector('.replies span').textContent,
+                content: card.querySelector('.topic-preview').textContent,
+                url: card.querySelector('a').getAttribute('href'),
+                category: card.getAttribute('data-category'),
+                tags: card.querySelector('.topic-tags') ?
+                    Array.from(card.querySelectorAll('.topic-tags .tag')).map(tag => tag.textContent) : []
+            });
+        });
 
-            // Filter topics
-            filterTopics(selectedCategory, topicCards);
+        return topics;
+    }
 
-            // Update URL without page reload (optional)
-            updateURL(selectedCategory);
+// Perform search
+    function performSearch(query) {
+        const topics = getAllTopics();
+        query = query.toLowerCase().trim();
+
+        if (!query) {
+            searchResults.style.display = 'none';
+            if (originalTopics) originalTopics.style.display = 'block';
+            return;
+        }
+
+        const results = topics.filter(topic =>
+            topic.title.toLowerCase().includes(query) ||
+            topic.content.toLowerCase().includes(query)
+        );
+
+        displayResults(results, query);
+    }
+
+// Display search results
+    function displayResults(results, query) {
+        // Ensure elements exist
+        if (!resultsContainer || !noResults || !searchResults) return;
+
+        resultsContainer.innerHTML = '';
+        if (originalTopics) originalTopics.style.display = 'none';
+
+        if (results.length === 0) {
+            noResults.style.display = 'block';
+            resultsContainer.style.display = 'none'; // Hide results container if no results
+        } else {
+            noResults.style.display = 'none';
+            resultsContainer.style.display = 'block'; // Show results container if results are found
+
+            results.forEach(topic => {
+                // Highlight matching text in title and content
+                const title = highlightMatches(topic.title, query);
+                const previewContent = topic.content.substring(0, 200) + (topic.content.length > 200 ? '...' : '');
+                const content = highlightMatches(previewContent, query); // Pass query here
+
+                const resultCard = document.createElement('div');
+                resultCard.className = 'topic-card';
+                resultCard.setAttribute('data-category', topic.category);
+                resultCard.innerHTML = `
+              <a href="${topic.url}">
+                  <div class="topic-info">
+                      <h3>${title}</h3>
+                      <div class="topic-meta">
+                          <span class="author"><i class="fas fa-user"></i><span>${topic.author}</span></span>
+                          <span class="date"><i class="fas fa-calendar"></i><span>${topic.date}</span></span>
+                          <span class="replies"><i class="fas fa-comments"></i><span>${topic.replies}</span> Replies</span>
+                      </div>
+                      <p class="topic-preview">${content}</p>
+                  </div>
+                  ${topic.tags.length > 0 ?
+                    `<div class="topic-tags">${
+                        topic.tags.map(tag => `<span class="tag">${tag}</span>`).join('')
+                    }</div>` : ''}
+              </a>
+          `;
+                resultsContainer.appendChild(resultCard);
+            });
+        }
+        searchResults.style.display = 'block'; // Always show the searchResults section if a search was performed
+    }
+
+// Highlight matching text
+    function highlightMatches(text, query) {
+        if (!query) return text; // Return original text if no query
+        const regex = new RegExp(query, 'gi');
+        return text.replace(regex, match =>
+            `<span class="highlight">${match}</span>`
+        );
+    }
+
+// Event listeners
+    if (searchButton) {
+        searchButton.addEventListener('click', () => {
+            performSearch(searchInput.value);
+        });
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                performSearch(searchInput.value);
+            }
+        });
+    }
+
+// Clear search when clicking on category tabs
+    document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            if (searchInput) searchInput.value = '';
+            if (searchResults) searchResults.style.display = 'none';
+            if (originalTopics) originalTopics.style.display = 'block';
         });
     });
-}
-
-function filterTopics(selectedCategory, topicCards) {
-    let visibleCount = 0;
-
-    topicCards.forEach(card => {
-        const shouldShow = shouldShowTopic(card, selectedCategory);
-
-        if (shouldShow) {
-            card.style.display = 'block';
-            card.style.animation = 'fadeIn 0.3s ease-in';
-            visibleCount++;
-        } else {
-            card.style.display = 'none';
-        }
-    });
-
-    // Show/hide no results message
-    handleNoResultsMessage(visibleCount);
-}
-
-function shouldShowTopic(topicCard, selectedCategory) {
-    // If "all" is selected, show all topics
-    if (selectedCategory === 'all') {
-        return true;
-    }
-
-    // Get the topic's category from the card
-    // Since we're working with Thymeleaf-rendered content, we need to extract
-    // the category information from the topic card
-    const topicCategory = getTopicCategory(topicCard);
-
-    if (!topicCategory) {
-        return false;
-    }
-
-    // Convert topic category to match the data-category format
-    const normalizedTopicCategory = topicCategory.toLowerCase().replace(/\s+/g, '-');
-
-    return normalizedTopicCategory === selectedCategory;
-}
-
-function getTopicCategory(topicCard) {
-    // Method 1: If category is stored in a data attribute
-    const categoryFromData = topicCard.getAttribute('data-category');
-    if (categoryFromData) {
-        return categoryFromData;
-    }
-
-    // Method 2: If category is displayed in the topic meta or content
-    // Look for category information in the topic card
-    const categoryElement = topicCard.querySelector('.topic-category');
-    if (categoryElement) {
-        return categoryElement.textContent.trim();
-    }
-
-    // Method 3: Extract from topic URL or other elements
-    // This is a fallback method - you might need to adjust based on your HTML structure
-    const topicLink = topicCard.querySelector('a[href*="/forum/"]');
-    if (topicLink) {
-        // If category info is embedded in the URL or link structure
-        const href = topicLink.getAttribute('href');
-        // Extract category from URL if it follows a pattern like /forum/category/topic-slug
-        const urlParts = href.split('/');
-        if (urlParts.length > 3) {
-            return urlParts[2]; // Assuming category is the second part after /forum/
-        }
-    }
-
-    // If no category found, return null
-    return null;
-}
-
-function handleNoResultsMessage(visibleCount) {
-    let noResultsMsg = document.querySelector('.no-results-message');
-
-    if (visibleCount === 0) {
-        if (!noResultsMsg) {
-            noResultsMsg = document.createElement('div');
-            noResultsMsg.className = 'no-results-message';
-            noResultsMsg.innerHTML = `
-                <div style="text-align: center; padding: 40px; color: #666;">
-                    <i class="fas fa-search" style="font-size: 48px; margin-bottom: 16px; opacity: 0.5;"></i>
-                    <h3>No discussions found</h3>
-                    <p>No topics match the selected category. Try selecting a different category or start a new discussion.</p>
-                </div>
-            `;
-            document.querySelector('.forum-topics').appendChild(noResultsMsg);
-        }
-        noResultsMsg.style.display = 'block';
-    } else {
-        if (noResultsMsg) {
-            noResultsMsg.style.display = 'none';
-        }
-    }
-}
-
-function updateURL(category) {
-    // Update URL without page reload for better UX
-    const url = new URL(window.location);
-    if (category === 'all') {
-        url.searchParams.delete('category');
-    } else {
-        url.searchParams.set('category', category);
-    }
-    window.history.replaceState({}, '', url);
-}
-
-// Initialize filtering based on URL parameter on page load
-function initializeFromURL() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const categoryFromURL = urlParams.get('category');
-
-    if (categoryFromURL) {
-        const targetTab = document.querySelector(`[data-category="${categoryFromURL}"]`);
-        if (targetTab) {
-            // Remove active from all tabs
-            document.querySelectorAll('.category-tab').forEach(tab => {
-                tab.classList.remove('active');
-            });
-
-            // Activate the target tab
-            targetTab.classList.add('active');
-
-            // Filter topics
-            const topicCards = document.querySelectorAll('.topic-card');
-            filterTopics(categoryFromURL, topicCards);
-        }
-    }
-}
-
-// Call this after DOM is loaded
-document.addEventListener('DOMContentLoaded', function() {
-    // Add a small delay to ensure all content is rendered
-    setTimeout(initializeFromURL, 100);
 });
-
-// Add CSS for smooth animations
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    
-    .topic-card {
-        transition: all 0.3s ease;
-    }
-    
-    .category-tab {
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-    
-    .category-tab:hover {
-        opacity: 0.8;
-    }
-    
-    .no-results-message {
-        margin: 20px 0;
-        padding: 20px;
-        background: #f8f9fa;
-        border-radius: 8px;
-        border: 1px solid #e9ecef;
-    }
-`;
-document.head.appendChild(style);
 
 function openModal() {
     const modal = document.getElementById('newTopicModal');
@@ -316,15 +253,15 @@ function handleReplySubmit(e) {
         });
 }
 
-let currentPage = 0;
+let currentPage = 0; // This value should ideally be passed from the server or initialized based on the page.
 const currentTopicSlug = window.location.pathname.split('/').pop();
-const totalPages = 0;
+const totalPages = 0; // This value should ideally be passed from the server.
 
 function loadMoreReplies() {
     currentPage++;
     fetch('/forum/' + currentTopicSlug + '?page=' + currentPage, {
         headers: {
-            'X-Requested-With': 'XMLHttpRequest'
+            'X-Requested-With': 'XMLHttpRequest' // Important for server-side detection
         }
     })
         .then(response => {
@@ -345,18 +282,20 @@ function loadMoreReplies() {
                 repliesContainer.appendChild(reply.cloneNode(true));
             });
 
+            // Update showing text
             const newShowingText = doc.querySelector('.load-more span');
             if (newShowingText) {
                 document.querySelector('.load-more span').textContent = newShowingText.textContent;
             }
 
+            // Hide button if no more pages
             if (currentPage >= totalPages - 1) {
                 document.querySelector('.load-more button').style.display = 'none';
             }
         })
         .catch(error => {
             console.error('Error loading more replies:', error);
-            currentPage--;
+            currentPage--; // Revert page increment on error
         });
 }
 
@@ -378,6 +317,7 @@ function editForum(id) {
 
     fetch(`/api/forum/topics/${id}`)
         .then(response => {
+            console.log(`Fetching from: /api/forum/topics/${id}`);
             if (!response.ok) {
                 throw new Error('Failed to fetch topic');
             }
@@ -433,10 +373,12 @@ async function handleReaction(button) {
 
         const result = await response.json();
 
+        // Update reaction count based on action
         switch (result.action) {
             case "added":
                 countSpan.innerText = currentCount + 1;
                 button.classList.add('active');
+                // Remove active class from other reaction buttons in the same group
                 const siblingButtons = button.parentElement.querySelectorAll('[data-reaction-type]');
                 siblingButtons.forEach(sibling => {
                     if (sibling !== button) {
@@ -452,6 +394,7 @@ async function handleReaction(button) {
                 button.classList.remove('active');
                 break;
             case "updated":
+                // Remove one from previous reaction and add one to new reaction
                 button.classList.add('active');
                 const otherButtons = button.parentElement.querySelectorAll('[data-reaction-type]');
                 otherButtons.forEach(other => {
@@ -469,18 +412,4 @@ async function handleReaction(button) {
         console.error("Reaction error:", error);
         alert("Failed to process reaction: " + error.message);
     }
-}
-
-// Utility function for time formatting (if needed)
-function timeAgo(dateString) {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffInSeconds = Math.floor((now - date) / 1000);
-
-    if (diffInSeconds < 60) return 'Just now';
-    if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} minutes ago`;
-    if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`;
-    if (diffInSeconds < 2592000) return `${Math.floor(diffInSeconds / 86400)} days ago`;
-
-    return date.toLocaleDateString();
 }
