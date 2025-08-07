@@ -108,9 +108,16 @@
                 </div>
             </div>
             <div class="post-content">
+                <div style="display: flex;justify-content: space-between;">
                 <div class="post-header">
                     <span class="post-date">Posted on  <span th:text="${#temporals.format(reply.createdAt, 'MMM dd, yyyy')}"></span> at
                     <span th:text="${#temporals.format(reply.createdAt, 'hh:mm a')}"></span></span>
+                </div>
+                <div class="admin-table-actions" th:if="${session.userId == reply.user.id}">
+                    <button th:onclick="'deleteReply(' + ${reply.id} + ')'" class="admin-table-action delete">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
                 </div>
                 <div class="post-body">
                     <p th:text="${reply.content}"></p>
@@ -156,8 +163,8 @@
             <input type="hidden" id="topicId" th:value="${forumTopic.id}" />
             <div class="form-group">
                 <label class="checkbox-label">
-                    <input type="checkbox" id="notifyReplies" name="notifyReplies" checked>
-                    Notify me of new replies
+                    <input type="checkbox" id="notifyReplies" name="notifyReplies" checked hidden="hidden">
+<!--                    Notify me of new replies-->
                 </label>
             </div>
             <div class="form-actions">
