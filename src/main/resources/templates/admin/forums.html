@@ -189,13 +189,13 @@
             <td th:text="${#temporals.format(topic.updatedAt, 'MMMM dd, yyyy')}"></td>
             <td><span class="admin-status active" th:text="${topic.status}"></span></td>
             <td>
-              <div class="admin-table-actions">
+              <div class="admin-table-actions" th:onclick="'readForum('+${topic.id}+')'">
                 <button class="admin-table-action">
                   <i class="fas fa-eye"></i>
                 </button>
-                <button class="admin-table-action">
-                  <i class="fas fa-lock"></i>
-                </button>
+<!--                <button class="admin-table-action">-->
+<!--                  <i class="fas fa-lock"></i>-->
+<!--                </button>-->
               </div>
             </td>
           </tr>
@@ -264,64 +264,47 @@
     </div>
   </div>
 </div>
+
+    <!-- Topic View Modal -->
+    <div id="viewTopicModal" class="admin-modal">
+      <div class="admin-modal-content" style="max-width: 800px;">
+        <div class="admin-modal-header">
+          <h3 id="topicModalTitle">Topic Details</h3>
+          <button class="admin-modal-close">&times;</button>
+        </div>
+        <div class="admin-modal-body">
+          <div class="topic-view-content">
+            <div class="topic-view-header">
+              <b><span id="readGuideTitle"></span></b><br>
+              <span id="readGuideContent"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script th:src="@{/admin.js}"></script>
 <script>
-  // Additional JavaScript for the Forums page
-  document.addEventListener("DOMContentLoaded", () => {
-    // Initialize the forum activity chart if it exists
-    const forumActivityChart = document.getElementById("forumActivityChart");
 
-    if (forumActivityChart) {
-      new Chart(forumActivityChart, {
-        type: "bar",
-        data: {
-          labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-          datasets: [
-            {
-              label: "Topics",
-              data: [45, 52, 68, 75, 92, 108],
-              backgroundColor: "#4caf50",
-            },
-            {
-              label: "Posts",
-              data: [210, 245, 320, 380, 450, 520],
-              backgroundColor: "#ff9800",
-            }
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              position: "top",
-            },
-            tooltip: {
-              mode: "index",
-              intersect: false,
-            },
-          },
-          scales: {
-            y: {
-              beginAtZero: true,
-              grid: {
-                drawBorder: false,
-              },
-            },
-            x: {
-              grid: {
-                display: false,
-              },
-            },
-          },
-        },
-      });
-    }
-  });
+  function readForum(id) {
+    fetch(`/api/forum/topics/${id}`)
+            .then(res => res.json())
+            .then(data => {
+              document.getElementById('readGuideTitle').textContent = data.title;
+              document.getElementById('readGuideContent').textContent = data.content;
+
+              document.getElementById('viewTopicModal').style.display = 'block';
+            })
+            .catch(err => {
+              alert(err);
+            });
+  }
+
+  const readModel = document.getElementById('viewTopicModal');
+
 
   const modal = document.getElementById('addCategoryModal');
   const closeButtons = document.querySelectorAll('.admin-modal-close');
@@ -334,12 +317,14 @@
     closeButtons.forEach(button => {
       button.addEventListener('click', () => {
         modal.style.display = 'none';
+        readModel.style.display = 'none';
       });
     });
 
     window.addEventListener('click', (event) => {
       if (event.target === modal) {
         modal.style.display = 'none';
+        readModel.style.display = 'none';
       }
     });
 
