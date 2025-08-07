@@ -3,6 +3,7 @@ package org.agro.agriculturesystem.service;
 import org.agro.agriculturesystem.dto.MarketDataDTO;
 import org.agro.agriculturesystem.model.MarketData;
 import org.agro.agriculturesystem.repository.MarketDataRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,9 @@ import java.util.stream.Collectors;
 @Service
 public class MarketDataService {
     private final MarketDataRepository marketDataRepository;
+
+    @Autowired
+    private MarketDataAverageService marketDataAverageService;
 
     public MarketDataService(MarketDataRepository marketDataRepository) {
         this.marketDataRepository = marketDataRepository;
@@ -67,6 +71,12 @@ public class MarketDataService {
             throw new IllegalArgumentException("MarketData not found with id: " + id);
         }
         marketDataRepository.deleteById(id);
+    }
+
+    // Add this method to delegate to MarketDataAverageService
+    @Transactional
+    public void calculateAndStoreAverages() {
+        marketDataAverageService.calculateAndStoreAverages();
     }
 
     private MarketDataDTO convertToDto(MarketData marketData) {

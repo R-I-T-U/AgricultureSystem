@@ -175,6 +175,58 @@
 
     </div>
 
+    <!-- Monthly Prices Section -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h3 class="admin-card-title">Monthly Commodity Prices</h3>
+        <div class="admin-card-actions">
+          <button class="btn btn-info" id="calculateAverageBtn">
+            <i class="fas fa-calculator"></i> Calculate Monthly Averages
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+          <tr>
+            <th>Commodity</th>
+            <th>Average Price</th>
+            <th>Year</th>
+            <th>Month</th>
+          </tr>
+          </thead>
+          <tbody>
+<!--          <tr th:each="marketData : ${marketDataList}">-->
+<!--            <td th:text="${marketData.commodity}"></td>-->
+<!--            <td th:text="${marketData.currentPrice}"></td>-->
+<!--            <td th:text="${#temporals.format(marketData.lastUpdated, 'MMMM dd, yyyy')}"></td>-->
+<!--            <td th:text="${#temporals.format(marketData.lastUpdated, 'MMMM dd, yyyy')}"></td>-->
+<!--          </tr>-->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- Calculate Averages Confirmation Modal -->
+    <div id="calculateAverageModal" class="admin-modal">
+      <div class="admin-modal-content">
+        <div class="admin-modal-header">
+          <h3>Calculate Monthly Averages</h3>
+          <button class="admin-modal-close">&times;</button>
+        </div>
+        <div class="admin-modal-body">
+          <p>This will calculate averages for each commodity grouped by month/year from their last updated dates.</p>
+          <p>The averages will be stored in the database and the original data will be deleted.</p>
+          <div class="admin-form-actions">
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('calculateAverageModal').style.display='none'">Cancel</button>
+            <button type="button" class="btn btn-primary" id="confirmCalculateAverages">Proceed</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Add Market Data Modal -->
     <div id="addMarketDataModal" class="admin-modal">
       <div class="admin-modal-content">
@@ -302,6 +354,66 @@
                 alert('Error adding market data: ' + (error.message || 'Unknown error'));
               });
     });
+
+    const calculateAverageBtn = document.getElementById("calculateAverageBtn");
+    const calculateAverageModal = document.getElementById("calculateAverageModal");
+    const confirmCalculateBtn = document.getElementById("confirmCalculateAverages");
+
+    if (calculateAverageBtn && calculateAverageModal) {
+      calculateAverageBtn.addEventListener('click', () => {
+        calculateAverageModal.style.display = 'block';
+      });
+
+      // Add to your existing close button event listeners
+      closeButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // ... existing close handlers ...
+          calculateAverageModal.style.display = 'none';
+        });
+      });
+
+      window.addEventListener('click', (event) => {
+        // ... existing window click handlers ...
+        if (event.target === calculateAverageModal) {
+          calculateAverageModal.style.display = 'none';
+        }
+      });
+
+      // Handle the confirmation button click
+      confirmCalculateBtn.addEventListener('click', function() {
+        calculateAverageModal.style.display = 'none';
+
+        // Show processing indicator
+        const originalText = calculateAverageBtn.innerHTML;
+        calculateAverageBtn.disabled = true;
+        calculateAverageBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+        fetch('/api/market-data/calculate-averages', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          }
+        })
+                .then(response => {
+                  if (!response.ok) {
+                    return response.json().then(err => { throw err; });
+                  }
+                  return response.json();
+                })
+                .then(data => {
+                  alert('Monthly averages calculated and stored successfully!');
+                  location.reload();
+                })
+                .catch(error => {
+                  console.error('Error:', error);
+                  alert('Error calculating averages: ' + (error.message || 'Unknown error'));
+                })
+                .finally(() => {
+                  calculateAverageBtn.disabled = false;
+                  calculateAverageBtn.innerHTML = originalText;
+                });
+      });
+    }
   });
 
   function deleteMarketData(id) {
