@@ -188,7 +188,6 @@ function editForum(id) {
 
     fetch(`/api/forum/topics/${id}`)
         .then(response => {
-            console.log(`Fetching from: /api/forum/topics/${id}`);
             if (!response.ok) {
                 throw new Error('Failed to fetch topic');
             }

@@ -104,6 +104,8 @@ public class ForumTopicsService {
         String title = dto.getTitle();
         String content = dto.getContent();
         String tags = dto.getTags();
+        ForumCategory category = catRepo.findById(dto.getCategoryId())
+                .orElseThrow(() -> new IllegalArgumentException("Invalid category ID"));
 
         if (title == null || title.trim().length() < 5 || !title.matches("^[A-Za-z0-9 ,.\\-!?']{5,100}$")) {
             throw new IllegalArgumentException("Invalid title. It must be 5–100 characters long and include allowed characters.");
@@ -124,6 +126,7 @@ public class ForumTopicsService {
         existingTopic.setTitle(title);
         existingTopic.setContent(content);
         existingTopic.setTags(tags);
+        existingTopic.setCategory(category);
         existingTopic.setSlug(generateSlug(title));
 
         topicsRepo.save(existingTopic);
