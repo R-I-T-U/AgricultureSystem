@@ -30,6 +30,135 @@ document.addEventListener('DOMContentLoaded', function() {
             el.querySelector("span").innerText = timeAgo(rawDate);
         }
     });
+
+    // Search functionality
+    const searchInput = document.getElementById('forumSearch');
+    const searchButton = document.getElementById('searchButton');
+    const searchResults = document.getElementById('searchResults');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const noResults = document.getElementById('noResults');
+    const originalTopics = document.querySelector('.forum-topics');
+
+// Get all topics data from the page
+    function getAllTopics() {
+        const topics = [];
+        const topicCards = document.querySelectorAll('.topic-card');
+
+        topicCards.forEach(card => {
+            topics.push({
+                title: card.querySelector('h3').textContent,
+                author: card.querySelector('.author span').textContent,
+                date: card.querySelector('.date span').textContent,
+                replies: card.querySelector('.replies span').textContent,
+                content: card.querySelector('.topic-preview').textContent,
+                url: card.querySelector('a').getAttribute('href'),
+                category: card.getAttribute('data-category'),
+                tags: card.querySelector('.topic-tags') ?
+                    Array.from(card.querySelectorAll('.topic-tags .tag')).map(tag => tag.textContent) : []
+            });
+        });
+
+        return topics;
+    }
+
+// Perform search
+    function performSearch(query) {
+        const topics = getAllTopics();
+        query = query.toLowerCase().trim();
+
+        if (!query) {
+            searchResults.style.display = 'none';
+            if (originalTopics) originalTopics.style.display = 'block';
+            return;
+        }
+
+        const results = topics.filter(topic =>
+            topic.title.toLowerCase().includes(query) ||
+            topic.content.toLowerCase().includes(query)
+        );
+
+        displayResults(results, query);
+    }
+
+// Display search results
+    function displayResults(results, query) {
+        // Ensure elements exist
+        if (!resultsContainer || !noResults || !searchResults) return;
+
+        resultsContainer.innerHTML = '';
+        if (originalTopics) originalTopics.style.display = 'none';
+
+        if (results.length === 0) {
+            noResults.style.display = 'block';
+            resultsContainer.style.display = 'none'; // Hide results container if no results
+        } else {
+            noResults.style.display = 'none';
+            resultsContainer.style.display = 'block'; // Show results container if results are found
+
+            results.forEach(topic => {
+                // Highlight matching text in title and content
+                const title = highlightMatches(topic.title, query);
+                const previewContent = topic.content.substring(0, 200) + (topic.content.length > 200 ? '...' : '');
+                const content = highlightMatches(previewContent, query); // Pass query here
+
+                const resultCard = document.createElement('div');
+                resultCard.className = 'topic-card';
+                resultCard.setAttribute('data-category', topic.category);
+                resultCard.innerHTML = `
+              <a href="${topic.url}">
+                  <div class="topic-info">
+                      <h3>${title}</h3>
+                      <div class="topic-meta">
+                          <span class="author"><i class="fas fa-user"></i><span>${topic.author}</span></span>
+                          <span class="date"><i class="fas fa-calendar"></i><span>${topic.date}</span></span>
+                          <span class="replies"><i class="fas fa-comments"></i><span>${topic.replies}</span> Replies</span>
+                      </div>
+                      <p class="topic-preview">${content}</p>
+                  </div>
+                  ${topic.tags.length > 0 ?
+                    `<div class="topic-tags">${
+                        topic.tags.map(tag => `<span class="tag">${tag}</span>`).join('')
+                    }</div>` : ''}
+              </a>
+          `;
+                resultsContainer.appendChild(resultCard);
+            });
+        }
+        searchResults.style.display = 'block'; // Always show the searchResults section if a search was performed
+    }
+
+// Highlight matching text
+    function highlightMatches(text, query) {
+        if (!query) return text; // Return original text if no query
+        const regex = new RegExp(query, 'gi');
+        return text.replace(regex, match =>
+            `<span class="highlight">${match}</span>`
+        );
+    }
+
+// Event listeners
+    if (searchButton) {
+        searchButton.addEventListener('click', () => {
+            performSearch(searchInput.value);
+        });
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                performSearch(searchInput.value);
+            }
+        });
+    }
+
+// Clear search when clicking on category tabs
+    document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            if (searchInput) searchInput.value = '';
+            if (searchResults) searchResults.style.display = 'none';
+            if (originalTopics) originalTopics.style.display = 'block';
+        });
+    });
 });
 
 function openModal() {
@@ -124,9 +253,9 @@ function handleReplySubmit(e) {
         });
 }
 
-let currentPage = /*[[${currentPage}]]*/ 0;
+let currentPage = 0; // This value should ideally be passed from the server or initialized based on the page.
 const currentTopicSlug = window.location.pathname.split('/').pop();
-const totalPages = /*[[${repliesPage.totalPages}]]*/ 0;
+const totalPages = 0; // This value should ideally be passed from the server.
 
 function loadMoreReplies() {
     currentPage++;

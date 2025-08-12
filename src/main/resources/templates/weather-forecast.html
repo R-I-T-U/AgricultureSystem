@@ -78,102 +78,135 @@
       </div>
   </section>
 
-  <section class="weather-impact-section">
-      <div class="container">
-          <h2>Weather Impact Analysis</h2>
-          <div class="impact-tabs">
-              <button class="impact-tab active" data-crop="all">All Crops</button>
-              <button class="impact-tab" data-crop="maize">Maize</button>
-              <button class="impact-tab" data-crop="wheat">Wheat</button>
-              <button class="impact-tab" data-crop="potato">Potato</button>
-              <button class="impact-tab" data-crop="tomato">Tomato</button>
-              <button class="impact-tab" data-crop="onion">Onion</button>
-          </div>
-          <div class="impact-container" id="impactContainer">
-                  <!-- Heat Stress Risk -->
-                  <div class="impact-card" data-crops="all,corn,vegetables,maize,tomato">
-                      <div class="impact-header">
-                          <div class="impact-icon">
-                              <i class="fas fa-temperature-high"></i>
-                          </div>
-                          <div class="impact-title">Heat Stress Risk</div>
-                      </div>
-                      <div class="impact-description">
-                          Current high temperatures may cause heat stress in crops. Consider increasing irrigation frequency and applying shade cloth where possible.
-                      </div>
-                      <div class="impact-severity">
-                          <div class="severity-label">Impact Level:</div>
-                          <div class="severity-indicator">
-                              <div class="severity-fill medium"></div>
-                          </div>
-                          <div class="severity-value medium">Moderate</div>
-                      </div>
-                  </div>
 
-                  <!-- Disease Pressure -->
-                  <div class="impact-card" data-crops="all,wheat,vegetables,tomato">
-                      <div class="impact-header">
-                          <div class="impact-icon">
-                              <i class="fas fa-disease"></i>
-                          </div>
-                          <div class="impact-title">Disease Pressure</div>
-                      </div>
-                      <div class="impact-description">
-                          Humid conditions increase risk of fungal diseases. Monitor crops closely and consider preventative fungicide application.
-                      </div>
-                      <div class="impact-severity">
-                          <div class="severity-label">Impact Level:</div>
-                          <div class="severity-indicator">
-                              <div class="severity-fill high"></div>
-                          </div>
-                          <div class="severity-value high">High</div>
-                      </div>
-                  </div>
 
-                  <!-- Irrigation Needs -->
-                  <div class="impact-card" data-crops="all,corn,soybeans,vegetables,maize,potato">
-                      <div class="impact-header">
-                          <div class="impact-icon">
-                              <i class="fas fa-tint"></i>
-                          </div>
-                          <div class="impact-title">Irrigation Needs</div>
-                      </div>
-                      <div class="impact-description">
-                          Soil moisture levels are adequate but expected to decline with forecasted heat. Plan irrigation accordingly.
-                      </div>
-                      <div class="impact-severity">
-                          <div class="severity-label">Impact Level:</div>
-                          <div class="severity-indicator">
-                              <div class="severity-fill low"></div>
-                          </div>
-                          <div class="severity-value low">Low</div>
-                      </div>
-                  </div>
+<!--  <section class="weather-impact-section">-->
+<!--      <div class="container">-->
+<!--          <h2>Weather Impact Analysis</h2>-->
+<!--          <div class="impact-tabs">-->
+<!--              <button class="impact-tab active" data-crop="all">All Crops</button>-->
+<!--              <button class="impact-tab" data-crop="maize">Maize</button>-->
+<!--              <button class="impact-tab" data-crop="wheat">Wheat</button>-->
+<!--              <button class="impact-tab" data-crop="potato">Potato</button>-->
+<!--              <button class="impact-tab" data-crop="tomato">Tomato</button>-->
+<!--              <button class="impact-tab" data-crop="onion">Onion</button>-->
+<!--          </div>-->
+<!--          <div class="impact-container" id="impactContainer">-->
+<!--                  &lt;!&ndash; Heat Stress Risk &ndash;&gt;-->
+<!--                  <div class="impact-card" data-crops="all,corn,vegetables,maize,tomato">-->
+<!--                      <div class="impact-header">-->
+<!--                          <div class="impact-icon">-->
+<!--                              <i class="fas fa-temperature-high"></i>-->
+<!--                          </div>-->
+<!--                          <div class="impact-title">Heat Stress Risk</div>-->
+<!--                      </div>-->
+<!--                      <div class="impact-description">-->
+<!--                          Current high temperatures may cause heat stress in crops. Consider increasing irrigation frequency and applying shade cloth where possible.-->
+<!--                      </div>-->
+<!--                      <div class="impact-severity">-->
+<!--                          <div class="severity-label">Impact Level:</div>-->
+<!--                          <div class="severity-indicator">-->
+<!--                              <div class="severity-fill medium"></div>-->
+<!--                          </div>-->
+<!--                          <div class="severity-value medium">Moderate</div>-->
+<!--                      </div>-->
+<!--                  </div>-->
 
-                  <!-- Harvest Conditions -->
-                  <div class="impact-card" data-crops="all,wheat,onion">
-                      <div class="impact-header">
-                          <div class="impact-icon">
-                              <i class="fas fa-tractor"></i>
-                          </div>
-                          <div class="impact-title">Harvest Conditions</div>
-                      </div>
-                      <div class="impact-description">
-                          Favorable conditions for harvest operations.
-                      </div>
-                      <div class="impact-severity">
-                          <div class="severity-label">Impact Level:</div>
-                          <div class="severity-indicator">
-                              <div class="severity-fill low"></div>
-                          </div>
-                          <div class="severity-value low">Low</div>
-                      </div>
-                  </div>
+<!--                  &lt;!&ndash; Disease Pressure &ndash;&gt;-->
+<!--                  <div class="impact-card" data-crops="all,wheat,vegetables,tomato">-->
+<!--                      <div class="impact-header">-->
+<!--                          <div class="impact-icon">-->
+<!--                              <i class="fas fa-disease"></i>-->
+<!--                          </div>-->
+<!--                          <div class="impact-title">Disease Pressure</div>-->
+<!--                      </div>-->
+<!--                      <div class="impact-description">-->
+<!--                          Humid conditions increase risk of fungal diseases. Monitor crops closely and consider preventative fungicide application.-->
+<!--                      </div>-->
+<!--                      <div class="impact-severity">-->
+<!--                          <div class="severity-label">Impact Level:</div>-->
+<!--                          <div class="severity-indicator">-->
+<!--                              <div class="severity-fill high"></div>-->
+<!--                          </div>-->
+<!--                          <div class="severity-value high">High</div>-->
+<!--                      </div>-->
+<!--                  </div>-->
 
-              </div>
+<!--                  &lt;!&ndash; Irrigation Needs &ndash;&gt;-->
+<!--                  <div class="impact-card" data-crops="all,corn,soybeans,vegetables,maize,potato">-->
+<!--                      <div class="impact-header">-->
+<!--                          <div class="impact-icon">-->
+<!--                              <i class="fas fa-tint"></i>-->
+<!--                          </div>-->
+<!--                          <div class="impact-title">Irrigation Needs</div>-->
+<!--                      </div>-->
+<!--                      <div class="impact-description">-->
+<!--                          Soil moisture levels are adequate but expected to decline with forecasted heat. Plan irrigation accordingly.-->
+<!--                      </div>-->
+<!--                      <div class="impact-severity">-->
+<!--                          <div class="severity-label">Impact Level:</div>-->
+<!--                          <div class="severity-indicator">-->
+<!--                              <div class="severity-fill low"></div>-->
+<!--                          </div>-->
+<!--                          <div class="severity-value low">Low</div>-->
+<!--                      </div>-->
+<!--                  </div>-->
 
+<!--                  &lt;!&ndash; Harvest Conditions &ndash;&gt;-->
+<!--                  <div class="impact-card" data-crops="all,wheat,onion">-->
+<!--                      <div class="impact-header">-->
+<!--                          <div class="impact-icon">-->
+<!--                              <i class="fas fa-tractor"></i>-->
+<!--                          </div>-->
+<!--                          <div class="impact-title">Harvest Conditions</div>-->
+<!--                      </div>-->
+<!--                      <div class="impact-description">-->
+<!--                          Favorable conditions for harvest operations.-->
+<!--                      </div>-->
+<!--                      <div class="impact-severity">-->
+<!--                          <div class="severity-label">Impact Level:</div>-->
+<!--                          <div class="severity-indicator">-->
+<!--                              <div class="severity-fill low"></div>-->
+<!--                          </div>-->
+<!--                          <div class="severity-value low">Low</div>-->
+<!--                      </div>-->
+<!--                  </div>-->
+
+<!--              </div>-->
+
+<!--      </div>-->
+<!--  </section>-->
+
+  <div class="crop-temperature-container">
+      <h2>Crop Temperature Danger Zone Indicator</h2>
+
+      <select id="cropSelect" class="crop-selector">
+          <option value="">Select a crop</option>
+          <option value="Carrot(Local)">Carrot (Local)</option>
+          <option value="Chilli Dry">Chilli Dry</option>
+          <option value="Ginger">Ginger</option>
+          <option value="Cauli Local">Cauliflower (Local)</option>
+      </select>
+
+      <div class="temperature-display" id="temperatureInfo">
+          <p>Please select a crop to view its temperature sensitivity information.</p>
       </div>
-  </section>
+
+      <div class="temperature-scale-container">
+          <div class="temperature-scale" id="temperatureScale">
+              <!-- Dynamic markers will be added here -->
+          </div>
+          <div class="temperature-markers">
+              <span>-10°C</span>
+              <span>0°C</span>
+              <span>10°C</span>
+              <span>20°C</span>
+              <span>30°C</span>
+              <span>40°C</span>
+              <span>50°C</span>
+          </div>
+      </div>
+  </div>
 
   <footer>
       <div class="footer-content">

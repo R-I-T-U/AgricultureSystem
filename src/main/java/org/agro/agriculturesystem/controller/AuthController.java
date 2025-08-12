@@ -148,7 +148,6 @@ public class AuthController {
     public String updatePassword(
             @RequestParam String currentPassword,
             @RequestParam String newPassword,
-            @RequestParam String confirmPassword,
             HttpSession session) {
 
         Integer userId = (Integer) session.getAttribute("userId");

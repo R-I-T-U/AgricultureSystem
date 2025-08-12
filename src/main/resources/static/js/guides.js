@@ -33,21 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Search functionality
-  const searchInput = document.getElementById("guidesSearch");
-  const searchButton = document.getElementById("searchButton");
-
-  if (searchButton && searchInput) {
-    searchButton.addEventListener("click", () => {
-      performSearch(searchInput.value);
-    });
-
-    searchInput.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") {
-        performSearch(searchInput.value);
-      }
-    });
-  }
 
   // Filter functionality for crop guides
   const cropFilterButtons = document.querySelectorAll(".filter-btn[data-crop]");
@@ -98,18 +83,102 @@ document.addEventListener("DOMContentLoaded", () => {
       this.reset();
     });
   }
-});
 
-function performSearch(query) {
-  if (!query.trim()) {
-    alert("Please enter a search term");
-    return;
+  const searchInput = document.getElementById('guidesSearch');
+  const searchButton = document.getElementById('searchButton');
+  const searchResults = document.getElementById('searchResults');
+  const resultsContainer = document.getElementById('resultsContainer');
+  const noResults = document.getElementById('noResults');
+
+  function getAllGuides() {
+    const guides = [];
+    const guideCards = document.querySelectorAll('.guide-card');
+
+    guideCards.forEach(card => {
+      // Extract just the image URL from background-image property
+      const bgImage = card.querySelector('.guide-image').style.backgroundImage;
+      const imageUrl = bgImage.replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
+
+      guides.push({
+        title: card.querySelector('h3').textContent,
+        category: card.querySelector('.guide-category').textContent,
+        excerpt: card.querySelector('p').textContent,
+        date: card.querySelector('.guide-meta span').textContent,
+        imageUrl: imageUrl,  // Store just the URL
+        url: card.querySelector('a.btn-primary').getAttribute('href')
+      });
+    });
+
+    return guides;
+  }
+  // Perform search
+  function performSearch(query) {
+    const guides = getAllGuides();
+    query = query.toLowerCase().trim();
+
+    if (!query) {
+      searchResults.style.display = 'none';
+      return;
+    }
+
+    const results = guides.filter(guide =>
+        guide.title.toLowerCase().includes(query)
+    );
+
+    displayResults(results, query);
   }
 
-  // In a real application, this would search the database
-  // For this demo, we'll just show an alert
-  alert(`Searching for: ${query}`);
+  function displayResults(results, query) {
+    resultsContainer.innerHTML = '';
 
-  // You could redirect to a search results page
-  // window.location.href = `search-results.html?q=${encodeURIComponent(query)}`;
-}
+    if (results.length === 0) {
+      noResults.style.display = 'block';
+      searchResults.style.display = 'block';
+      return;
+    }
+
+    noResults.style.display = 'none';
+
+    results.forEach(guide => {
+      // Highlight matching text in title
+      const title = highlightMatches(guide.title, query);
+
+      const resultCard = document.createElement('div');
+      resultCard.className = 'guide-card';
+      resultCard.innerHTML = `
+            <div class="guide-image" style="background-image: url('${guide.imageUrl}')"></div>
+            <div class="guide-content">
+                <span class="guide-category">${guide.category}</span>
+                <h3>${title}</h3>
+                <div class="guide-meta">
+                    <span>${guide.date}</span>
+                </div>
+                <p>${guide.excerpt}</p>
+                <a href="${guide.url}" class="btn btn-primary">Read Guide</a>
+            </div>
+        `;
+      resultsContainer.appendChild(resultCard);
+    });
+
+    searchResults.style.display = 'block';
+  }
+
+  // Highlight matching text
+  function highlightMatches(text, query) {
+    const regex = new RegExp(query, 'gi');
+    return text.replace(regex, match =>
+        `<span class="highlight">${match}</span>`
+    );
+  }
+
+  // Event listeners
+  searchButton.addEventListener('click', () => {
+    performSearch(searchInput.value);
+  });
+
+  searchInput.addEventListener('keyup', (e) => {
+    if (e.key === 'Enter') {
+      performSearch(searchInput.value);
+    }
+  });
+});
