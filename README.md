@@ -47,6 +47,20 @@ Make sure you have Java 17+ and Maven installed.
 
 Once started, open:http://localhost:8080
 
+### 5️ Admin Setup
+
+Since passwords are stored in BCrypt format, you cannot create an admin account by directly inserting credentials into the database.
+
+To create an admin account:
+
+    Register as a regular user via the application's registration process.
+
+    Manually update the user's role to ADMIN in the users table of the database.
+
+    Once updated, you can log in using the admin credentials through the admin login portal at:
+     http://localhost:8080/adminLogin
+
+
 Tech Stack
 
     Backend: Spring Boot (Java)
