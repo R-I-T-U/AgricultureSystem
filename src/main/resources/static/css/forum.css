@@ -955,3 +955,32 @@
     margin-left: 5px;
     font-weight: bold;
 }
+
+.search-results {
+    display: none; /* Hidden by default */
+    background: #f9f9f9;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+.search-results .topic-card {
+    margin-bottom: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.highlight {
+    background-color: #ffeb3b;
+    font-weight: bold;
+    padding: 0 2px;
+}
+
+#noResults {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: #666;
+}

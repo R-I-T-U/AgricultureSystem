@@ -4,7 +4,6 @@ import jakarta.servlet.http.HttpSession;
 import org.agro.agriculturesystem.dto.MarketDataDTO;
 import org.agro.agriculturesystem.model.*;
 import org.agro.agriculturesystem.repository.FarmGuideRepo;
-import org.agro.agriculturesystem.repository.ForumTopicsRepo;
 import org.agro.agriculturesystem.repository.UserRepository;
 import org.agro.agriculturesystem.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,6 +49,9 @@ public class DashboardController {
 
     @Autowired
     private  MarketDataService marketDataService;
+
+    @Autowired
+    private MarketDataAverageService marketDataAverageService;
 
     @GetMapping("/")
     public String index() {
@@ -270,6 +272,9 @@ public class DashboardController {
         model.addAttribute("totalPages", marketDataPage.getTotalPages());
         model.addAttribute("pageSize", size);
 
+        List<MarketDataAverage> marketDataAverages= marketDataAverageService.getAllData();
+        model.addAttribute("monthlyAverages", marketDataAverages);
+
         return "admin/market-data";
     }
 
@@ -293,4 +298,13 @@ public class DashboardController {
     public String readAGuide() {
         return "admin/readAGuide";
     }
+
+    @GetMapping("/weatherImpact")
+    public String weatherImpact(HttpSession session) {
+        if (session.getAttribute("userId") == null || session.getAttribute("role") == null) {
+            return "admin/login";
+        }
+        return "admin/weatherImpact";
+    }
+
 }
