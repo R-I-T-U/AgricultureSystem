@@ -52,13 +52,10 @@ Once started, open:http://localhost:8080
 Since passwords are stored in BCrypt format, you cannot create an admin account by directly inserting credentials into the database.
 
 To create an admin account:
-
-    Register as a regular user via the application's registration process.
-
-    Manually update the user's role to ADMIN in the users table of the database.
-
-    Once updated, you can log in using the admin credentials through the admin login portal at:
-     http://localhost:8080/adminLogin
+1. Register as a regular user via the application's registration process.
+2. Manually update the user's role to ADMIN in the users table of the database. 
+3. Once updated, you can log in using the admin credentials through the admin login portal at:
+   http://localhost:8080/adminLogin
 
 
 Tech Stack
