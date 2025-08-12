@@ -7,6 +7,7 @@ target/
 # Application properties
 src/main/resources/application.properties
 src/main/resources/static/js/weather-forecast.js
+
 ### STS ###
 .apt_generated
 .classpath
