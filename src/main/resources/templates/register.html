@@ -9,29 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body class="login-body">
-<header>
-    <nav class="navbar">
-        <div class="logo">
-            <h1><i class="fas fa-leaf"></i> KrishiTech</h1>
-            <span class="tagline">Smart Farming Solutions</span>
-        </div>
-        <div class="menu-toggle" id="mobile-menu">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </div>
-        <ul class="nav-menu">
-            <li><a th:href="@{/}">Home</a></li>
-            <li><a th:href="@{/guides}">Farming Guides</a></li>
-            <!--            <li><a th:href="@{/machinery}">Machinery</a></li>-->
-            <li><a th:href="@{/weatherForecast}">Weather</a></li>
-            <li><a th:href="@{/marketForecast}">Market</a></li>
-            <li th:if="${session.userId == null}">
-                <a th:href="@{/login}" class="active">Login</a>
-            </li>
-        </ul>
-    </nav>
-</header>
+<div th:replace="~{fragments/navbar :: navbar('login')}"></div>
 
 <div class="login-left-content">
     <div class="welcome-text">
@@ -75,6 +53,9 @@
                 <div class="input-with-icon">
                     <i class="fas fa-lock"></i>
                     <input type="password" id="password" name="password" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword('password', this)" tabindex="-1" aria-label="Toggle password visibility">
+                        <i class="fas fa-eye"></i>
+                    </button>
                 </div>
             </div>
 
@@ -83,6 +64,9 @@
                 <div class="input-with-icon">
                     <i class="fas fa-lock"></i>
                     <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword', this)" tabindex="-1" aria-label="Toggle password visibility">
+                        <i class="fas fa-eye"></i>
+                    </button>
                 </div>
             </div>
 
@@ -96,7 +80,16 @@
         </form>
     </div>
 </div>
-
+<script>
+    function togglePassword(fieldId, btn) {
+        const input = document.getElementById(fieldId);
+        const icon = btn.querySelector('i');
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        icon.classList.toggle('fa-eye', !isHidden);
+        icon.classList.toggle('fa-eye-slash', isHidden);
+    }
+</script>
 <script th:src="@{/js/script.js}"></script>
 </body>
 </html>

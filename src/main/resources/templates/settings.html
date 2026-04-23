@@ -9,35 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-<header>
-    <nav class="navbar">
-        <div class="logo">
-            <h1>KrishiTech</h1>
-            <span class="tagline">Smart Farming Solutions</span>
-        </div>
-        <div class="menu-toggle" id="mobile-menu">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </div>
-        <ul class="nav-menu">
-            <li><a href="/">Home</a></li>
-            <li><a href="/guides">Farming Guides</a></li>
-            <li><a href="/weatherForecast">Weather</a></li>
-            <li><a href="/marketForecast">Market</a></li>
-            <!-- Show Profile Dropdown If User Is Logged In -->
-            <li class="dropdown">
-                <a href="#" class="dropbtn active">Profile ▼</a>
-                <ul class="dropdown-content">
-                    <li><a href="/profile">View Profile</a></li>
-                    <li><a href="/settings" class="active">Settings</a></li>
-                    <li><a href="/forum">Community</a></li>
-                    <li><a href="/logout">Logout</a></li>
-                </ul>
-            </li>
-        </ul>
-    </nav>
-</header>
+<div th:replace="~{fragments/navbar :: navbar('settings')}"></div>
 
 <section class="profile-hero">
     <div class="profile-hero-content">
@@ -123,38 +95,6 @@
     </div>
 </section>
 
-<footer>
-    <div class="footer-content">
-        <div class="footer-logo">
-            <h2><i class="fas fa-leaf"></i> KrishiTech</h2>
-            <p>Smart Farming Solutions</p><br>
-            <div class="social-links">
-                <a href="#"><i class="fab fa-facebook"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
-            </div>
-        </div>
-        <div class="footer-links">
-            <div class="footer-column">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a th:href="@{/guides}">Farming Guides</a></li>
-                    <li><a th:href="@{/weatherForecast}">Weather Forecast</a></li>
-                    <li><a th:href="@{/marketForecast}">Market Price Forecast</a></li>
-                    <li><a th:href="@{/forum}">Community Forums</a></li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h3>Contact Us</h3>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</li>
-                    <li><i class="fas fa-phone"></i> 9800000000</li>
-                    <li><i class="fas fa-envelope"></i> KrishiTech@gmail.com</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</footer>
+<div th:replace="~{fragments/footer :: footer}"></div>
 </body>
 </html>
