@@ -576,6 +576,29 @@ footer {
 .toggle-password:hover {
   color: #555;
 }
+
+.field-error {
+  color: #e53e3e;
+  font-size: 0.78rem;
+  margin-top: 4px;
+  display: none;
+  align-items: center;
+  gap: 5px;
+}
+.field-error.visible {
+  display: flex;
+}
+.field-error i {
+  font-size: 0.75rem;
+}
+.input-with-icon input.invalid {
+  border-color: #e53e3e !important;
+  box-shadow: 0 0 0 2px rgba(229, 62, 62, 0.15);
+}
+.input-with-icon input.valid {
+  border-color: #38a169 !important;
+  box-shadow: 0 0 0 2px rgba(56, 161, 105, 0.15);
+}
 /*.testimonial {*/
 /*  background-color: #e8f5e9;*/
 /*  padding: 20px;*/

@@ -15,7 +15,6 @@
     <div class="welcome-text">
         <h2>Join KrishiTech Today</h2>
         <p>Become part of a growing community of farmers using technology to transform agriculture.</p>
-
         <ul class="benefits-list">
             <li><i class="fas fa-seedling"></i> Access farming guides</li>
             <li><i class="fas fa-cloud-sun-rain"></i> Get accurate weather forecasts for your location</li>
@@ -23,7 +22,6 @@
             <li><i class="fas fa-book-open"></i> Learn from expert farming guides</li>
             <li><i class="fas fa-users"></i> Connect with other farmers in your area</li>
         </ul>
-
     </div>
 </div>
 
@@ -31,42 +29,65 @@
     <div class="login-form-container">
         <h2>Sign Up</h2>
 
-        <form id="RegisterForm" class="login-form" th:action ="@{/register}" th:object="${user}" method="post" role="form">
+        <form id="RegisterForm" class="login-form" th:action="@{/register}" th:object="${user}" method="post" role="form" novalidate>
+
+            <!-- Name -->
             <div class="form-group">
                 <label for="name">Name</label>
                 <div class="input-with-icon">
                     <i class="fas fa-user"></i>
-                    <input type="text" id="name" name="name" required>
+                    <input type="text" id="name" name="name"
+                           th:value="${param.name}" autocomplete="name" required>
+                </div>
+                <div class="field-error" id="name-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Name must start with at least 2 letters and contain only letters and spaces.</span>
                 </div>
             </div>
 
+            <!-- Email -->
             <div class="form-group">
                 <label for="email">Email</label>
                 <div class="input-with-icon">
                     <i class="fas fa-envelope"></i>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email"
+                           th:value="${param.email}" autocomplete="email" required>
+                </div>
+                <div class="field-error" id="email-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Please enter a valid email address.</span>
                 </div>
             </div>
 
+            <!-- Password -->
             <div class="form-group">
                 <label for="password">Password</label>
                 <div class="input-with-icon">
                     <i class="fas fa-lock"></i>
-                    <input type="password" id="password" name="password" required>
+                    <input type="password" id="password" name="password" autocomplete="new-password" required>
                     <button type="button" class="toggle-password" onclick="togglePassword('password', this)" tabindex="-1" aria-label="Toggle password visibility">
                         <i class="fas fa-eye"></i>
                     </button>
                 </div>
+                <div class="field-error" id="password-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Password must be 6+ characters with at least 1 uppercase, 1 lowercase, 1 number, 1 special character, and no spaces.</span>
+                </div>
             </div>
 
+            <!-- Confirm Password -->
             <div class="form-group">
                 <label for="confirmPassword">Confirm Password</label>
                 <div class="input-with-icon">
                     <i class="fas fa-lock"></i>
-                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
                     <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword', this)" tabindex="-1" aria-label="Toggle password visibility">
                         <i class="fas fa-eye"></i>
                     </button>
+                </div>
+                <div class="field-error" id="confirmPassword-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Passwords do not match.</span>
                 </div>
             </div>
 
@@ -80,7 +101,126 @@
         </form>
     </div>
 </div>
+
 <script>
+    /* ── Validation rules (mirrors backend) ── */
+    const rules = {
+        name: {
+            test: v => /^[A-Za-z]{2}[A-Za-z ]*$/.test(v),
+            errorId: 'name-error'
+        },
+        email: {
+            test: v => /^[A-Za-z0-9+_.\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,6}$/.test(v),
+            errorId: 'email-error'
+        },
+        password: {
+            test: v => /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*()\-_=+\[\]{};':"\\|,.<>/?]).{6,}$/.test(v) && !v.includes(' '),
+            errorId: 'password-error'
+        },
+        confirmPassword: {
+            test: v => v === document.getElementById('password').value,
+            errorId: 'confirmPassword-error'
+        }
+    };
+
+    /* ── Mark field valid/invalid ── */
+    function validateField(fieldId) {
+        const input = document.getElementById(fieldId);
+        const rule = rules[fieldId];
+        if (!rule) return true;
+
+        const value = input.value;
+        const errorEl = document.getElementById(rule.errorId);
+
+        // Don't validate empty fields on input (only on submit)
+        if (value === '') {
+            input.classList.remove('valid', 'invalid');
+            errorEl.classList.remove('visible');
+            return false;
+        }
+
+        const isValid = rule.test(value);
+        input.classList.toggle('valid', isValid);
+        input.classList.toggle('invalid', !isValid);
+        errorEl.classList.toggle('visible', !isValid);
+        return isValid;
+    }
+
+    /* ── Re-validate confirm password whenever password changes ── */
+    document.getElementById('password').addEventListener('input', function () {
+        validateField('password');
+        if (document.getElementById('confirmPassword').value !== '') {
+            validateField('confirmPassword');
+        }
+    });
+
+    /* ── Attach live validation to all fields ── */
+    ['name', 'email', 'confirmPassword'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => validateField(id));
+    });
+
+    /* ── On blur: show error even if field is empty ── */
+    Object.keys(rules).forEach(id => {
+        document.getElementById(id).addEventListener('blur', function () {
+            if (this.value === '') {
+                this.classList.add('invalid');
+                document.getElementById(rules[id].errorId).classList.add('visible');
+                document.getElementById(rules[id].errorId).querySelector('span').textContent =
+                    id === 'confirmPassword' ? 'Please confirm your password.' : 'This field is required.';
+            } else {
+                // Restore original message text
+                restoreErrorMessage(id);
+                validateField(id);
+            }
+        });
+    });
+
+    const originalMessages = {
+        name: 'Name must start with at least 2 letters and contain only letters and spaces.',
+        email: 'Please enter a valid email address.',
+        password: 'Password must be 6+ characters with at least 1 uppercase, 1 lowercase, 1 number, 1 special character, and no spaces.',
+        confirmPassword: 'Passwords do not match.'
+    };
+    function restoreErrorMessage(id) {
+        const span = document.querySelector(`#${rules[id].errorId} span`);
+        if (span) span.textContent = originalMessages[id];
+    }
+
+    /* ── Form submit: validate all fields before submitting ── */
+    document.getElementById('RegisterForm').addEventListener('submit', function (e) {
+        let allValid = true;
+
+        Object.keys(rules).forEach(id => {
+            const input = document.getElementById(id);
+            const rule = rules[id];
+            const errorEl = document.getElementById(rule.errorId);
+
+            if (input.value === '') {
+                input.classList.add('invalid');
+                input.classList.remove('valid');
+                restoreErrorMessage(id);
+                // Override with "required" message
+                errorEl.querySelector('span').textContent = 'This field is required.';
+                errorEl.classList.add('visible');
+                allValid = false;
+            } else if (!rule.test(input.value)) {
+                restoreErrorMessage(id);
+                input.classList.add('invalid');
+                input.classList.remove('valid');
+                errorEl.classList.add('visible');
+                allValid = false;
+            }
+        });
+
+        if (!allValid) {
+            e.preventDefault();
+            // Scroll to the first invalid field
+            const firstInvalid = document.querySelector('input.invalid');
+            if (firstInvalid) firstInvalid.focus();
+        }
+    });
+
+    /* ── Toggle password visibility ── */
     function togglePassword(fieldId, btn) {
         const input = document.getElementById(fieldId);
         const icon = btn.querySelector('i');
