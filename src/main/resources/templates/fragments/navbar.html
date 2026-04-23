@@ -1,0 +1,38 @@
+<header th:fragment="navbar(activePage)">
+    <nav class="navbar">
+        <div class="logo">
+<!--            <i class="fas fa-leaf"></i>-->
+            <h1>KrishiTech</h1>
+            <span class="tagline">Smart Farming Solutions</span>
+        </div>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a th:href="@{/}" th:classappend="${activePage == 'home'} ? 'active' : ''">Home</a></li>
+            <li><a th:href="@{/guides}" th:classappend="${activePage == 'guides'} ? 'active' : ''">Farming Guides</a></li>
+            <li><a th:href="@{/weatherForecast}" th:classappend="${activePage == 'weather'} ? 'active' : ''">Weather</a></li>
+            <li><a th:href="@{/marketForecast}" th:classappend="${activePage == 'market'} ? 'active' : ''">Market</a></li>
+
+            <!-- Profile if logged in -->
+            <li class="dropdown" th:if="${session.userId}">
+                <a href="#" class="dropbtn">Profile ▼</a>
+                <ul class="dropdown-content">
+                    <li><a th:href="@{/profile}" th:classappend="${activePage == 'profile'} ? 'active' : ''">View Profile</a></li>
+                    <li><a th:href="@{/settings}" th:classappend="${activePage == 'settings'} ? 'active' : ''">Settings</a></li>
+                    <li><a th:href="@{/forum}" th:classappend="${activePage == 'forum'} ? 'active' : ''">Community</a></li>
+                    <li><a th:href="@{/logout}">Logout</a></li>
+                </ul>
+            </li>
+
+            <!-- Login if not logged in -->
+            <li th:if="${session.userId == null}">
+                <a th:href="@{/login}" th:classappend="${activePage == 'login'} ? 'active' : ''">Login</a>
+            </li>
+        </ul>
+    </nav>
+</header>

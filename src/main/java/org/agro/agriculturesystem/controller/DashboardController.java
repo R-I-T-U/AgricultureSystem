@@ -221,6 +221,11 @@ public class DashboardController {
         return "settings";
     }
 
+    @GetMapping("/cropRecommendation")
+    public String showCropRecommendation() {
+        return "crop-recommend";
+    }
+
     // for admin
 
     @GetMapping("/adminLogin")

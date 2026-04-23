@@ -1,4 +1,4 @@
-const apiKey = "Your_api_key";
+const apiKey = "42d49544fbe2fa1bc19ff66e8dc15812";
 const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
 const forecastUrl = "https://api.openweathermap.org/data/2.5/forecast?units=metric&q=";
 document.addEventListener("DOMContentLoaded", () => {
