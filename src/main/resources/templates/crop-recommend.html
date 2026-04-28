@@ -12,39 +12,12 @@
 </head>
 <body>
 
-<header>
-  <nav class="navbar">
-    <div class="logo">
-      <h1>KrishiTech</h1>
-      <span class="tagline">Smart Farming Solutions</span>
-    </div>
-
-    <ul class="nav-menu">
-      <li><a th:href="@{/}">Home</a></li>
-      <li><a th:href="@{/guides}">Farming Guides</a></li>
-      <li><a th:href="@{/weatherForecast}">Weather</a></li>
-      <li><a th:href="@{/marketForecast}">Market</a></li>
-      <li><a th:href="@{/cropRecommendation}" class="active">Crop Recommendation</a></li>
-
-      <li class="dropdown" th:if="${session.userId}">
-        <a href="#" class="dropbtn">Profile ▼</a>
-        <ul class="dropdown-content">
-          <li><a th:href="@{/profile}">View Profile</a></li>
-          <li><a th:href="@{/logout}">Logout</a></li>
-        </ul>
-      </li>
-
-      <li th:if="${session.userId == null}">
-        <a th:href="@{/login}">Login</a>
-      </li>
-    </ul>
-  </nav>
-</header>
+<div th:replace="~{fragments/navbar :: navbar('cropRecommendation')}"></div>
 
 <!-- Hero Section -->
 <section class="market-hero">
   <div class="market-hero-content">
-    <h1>AI Crop Recommendation</h1>
+    <h1>Crop Recommendation</h1>
     <p>Find the best crop to grow based on your soil and weather conditions</p>
   </div>
 </section>
@@ -113,12 +86,7 @@
   </div>
 </div>
 
-<footer>
-  <div class="footer-content">
-    <h2><i class="fas fa-leaf"></i> KrishiTech</h2>
-    <p>Smart Farming Solutions</p>
-  </div>
-</footer>
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script th:src="@{/js/crop-recommend.js}"></script>

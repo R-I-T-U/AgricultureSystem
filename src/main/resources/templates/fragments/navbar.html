@@ -17,6 +17,7 @@
             <li><a th:href="@{/guides}" th:classappend="${activePage == 'guides'} ? 'active' : ''">Farming Guides</a></li>
             <li><a th:href="@{/weatherForecast}" th:classappend="${activePage == 'weather'} ? 'active' : ''">Weather</a></li>
             <li><a th:href="@{/marketForecast}" th:classappend="${activePage == 'market'} ? 'active' : ''">Market</a></li>
+            <li><a th:href="@{/cropRecommendation}" th:classappend="${activePage == 'cropRecommend'} ? 'active' : ''">Crop Recommendation</a></li>
 
             <!-- Profile if logged in -->
             <li class="dropdown" th:if="${session.userId}">
