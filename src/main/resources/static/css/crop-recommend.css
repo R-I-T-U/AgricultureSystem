@@ -1,0 +1,424 @@
+/* Crop Recommendation Page Specific Styles */
+:root {
+    --crop-primary: #4caf50;
+    --crop-primary-dark: #388e3c;
+    --crop-primary-light: #a5d6a7;
+    --crop-secondary: #ff9800;
+    --crop-positive: #4caf50;
+    --crop-negative: #f44336;
+    --crop-neutral: #607d8b;
+    --crop-bg: #f9f9f9;
+    --crop-card-bg: #ffffff;
+    --crop-text: #333333;
+    --crop-text-light: #666666;
+    --crop-border: #e0e0e0;
+    --crop-highlight: #f0f7e6;
+    --crop-warning: #ffc107;
+    --crop-info: #2196f3;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Hero Section */
+.crop-hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url("../images/crops.jpg?height=800&width=1600");
+    background-size: cover;
+    background-position: center;
+    height: 40vh;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    margin-top: 70px;
+    padding: 0 20px;
+}
+
+.crop-hero-content {
+    max-width: 800px;
+}
+
+.crop-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.crop-hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Main Container Header */
+.container header {
+    text-align: center;
+    margin: 3rem 0 2rem;
+}
+
+.container header h1 {
+    font-size: 2.5rem;
+    color: var(--crop-primary-dark);
+    margin-bottom: 0.5rem;
+}
+
+.container header p {
+    color: var(--crop-text-light);
+    font-size: 1.1rem;
+}
+
+/* Main Layout */
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+@media (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Prediction Form Styles */
+.prediction-form {
+    background-color: var(--crop-card-bg);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.prediction-form h2 {
+    color: var(--crop-text);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    border-left: 4px solid var(--crop-primary);
+    padding-left: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--crop-text);
+}
+
+.form-group label i {
+    margin-right: 0.5rem;
+    color: var(--crop-primary);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--crop-border);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: var(--white);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--crop-primary);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.form-group input:hover,
+.form-group select:hover {
+    border-color: var(--crop-primary-light);
+}
+
+/* Button Styles */
+.btn-predict {
+    width: 100%;
+    background-color: var(--crop-primary);
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+}
+
+.btn-predict:hover {
+    background-color: var(--crop-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.btn-predict:active {
+    transform: translateY(0);
+}
+
+/* Prediction Result Styles */
+.prediction-result {
+    background-color: var(--crop-card-bg);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.prediction-result h2 {
+    color: var(--crop-text);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    border-left: 4px solid var(--crop-primary);
+    padding-left: 1rem;
+}
+
+.result-container {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--crop-highlight);
+    border-radius: 8px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Recommended Crop Display */
+.recommended-crop {
+    text-align: center;
+}
+
+.recommended-crop h3 {
+    font-size: 1.8rem;
+    color: var(--crop-primary-dark);
+    margin-bottom: 1rem;
+}
+
+.crop-icon {
+    font-size: 4rem;
+    color: var(--crop-primary);
+    margin: 1rem 0;
+}
+
+.crop-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--crop-primary);
+    margin: 1rem 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.confidence-score {
+    display: inline-block;
+    background-color: var(--crop-primary);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin: 1rem 0;
+}
+
+.soil-details {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.soil-details h4 {
+    color: var(--crop-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.soil-details ul {
+    list-style: none;
+    padding: 0;
+}
+
+.soil-details li {
+    padding: 0.3rem 0;
+    color: var(--crop-text-light);
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--crop-border);
+}
+
+.soil-details li:last-child {
+    border-bottom: none;
+}
+
+.soil-details li span:first-child {
+    font-weight: 500;
+}
+
+.soil-details li span:last-child {
+    color: var(--crop-primary);
+    font-weight: 600;
+}
+
+.growing-tips {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--crop-info);
+    color: white;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.growing-tips h4 {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.growing-tips ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.growing-tips li {
+    margin: 0.5rem 0;
+    line-height: 1.4;
+}
+
+/* Error Message Styles */
+.error-message {
+    text-align: center;
+    color: var(--crop-negative);
+}
+
+.error-message i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.error-message h3 {
+    margin-bottom: 0.5rem;
+}
+
+.error-message p {
+    margin: 0.5rem 0;
+    color: var(--crop-text-light);
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid var(--crop-border);
+    border-top-color: var(--crop-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-spinner p {
+    color: white;
+    margin-top: 1rem;
+    font-size: 1rem;
+}
+
+/* Success Alert Animation */
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.result-container {
+    animation: slideIn 0.5s ease;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 480px) {
+    .crop-hero h1 {
+        font-size: 2rem;
+    }
+
+    .container header h1 {
+        font-size: 1.8rem;
+    }
+
+    .prediction-form,
+    .prediction-result {
+        padding: 1.5rem;
+    }
+
+    .result-container {
+        padding: 1rem;
+    }
+
+    .crop-name {
+        font-size: 1.8rem;
+    }
+
+    .recommended-crop h3 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Tooltip Styles */
+.help-tip {
+    display: inline-block;
+    margin-left: 0.5rem;
+    color: var(--crop-text-light);
+    cursor: help;
+    font-size: 0.8rem;
+}
+
+/* Range Input Styling */
+input[type="range"] {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+/* Value Display */
+.value-display {
+    display: inline-block;
+    margin-left: 0.5rem;
+    font-weight: 600;
+    color: var(--crop-primary);
+}
