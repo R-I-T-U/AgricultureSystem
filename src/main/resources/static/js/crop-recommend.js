@@ -63,20 +63,51 @@ function autoFillWeatherForm(weather, forecast) {
     }
     document.getElementById("rainfall").value = rainfall;
 }
-
-// ================= SOIL API → FORM =================
 async function loadSoilData(lat, lon) {
     try {
         const res = await fetch(`/api/soil?lat=${lat}&lon=${lon}`);
+        if (!res.ok) {
+            console.warn(`Soil API ${res.status}`);
+            showSoilNotice("⚠️ Could not reach soil service. Please fill values manually.", "warning");
+            return;
+        }
+
         const soil = await res.json();
+        console.log("Soil response:", soil);
 
-        document.getElementById("nitrogen").value = soil.N;
-        document.getElementById("phosphorus").value = soil.P;
-        document.getElementById("potassium").value = soil.K;
-        document.getElementById("ph").value = soil.pH;
+        document.getElementById("nitrogen").value   = soil.N   ?? "";
+        document.getElementById("phosphorus").value = soil.P   ?? "";
+        document.getElementById("potassium").value  = soil.K   ?? "";
+        document.getElementById("ph").value         = soil.pH  ?? "";
 
-        console.log("Soil loaded:", soil);
+        if (soil.source === "narc") {
+            const loc = soil.district ? ` (${soil.district}, ${soil.province})` : "";
+            showSoilNotice(`✅ Soil data loaded from NARC${loc}`, "success");
+        } else {
+            showSoilNotice(
+                "⚠️ Exact location has no cropland data. Regional estimates filled in — please verify.",
+                "warning"
+            );
+        }
     } catch (err) {
         console.error("Soil API error:", err);
+        showSoilNotice("⚠️ Soil data unavailable. Please enter values manually.", "warning");
     }
+}
+
+function showSoilNotice(message, type = "warning") {
+    let notice = document.getElementById("soilNotice");
+    if (!notice) {
+        notice = document.createElement("div");
+        notice.id = "soilNotice";
+        document.getElementById("recommendForm").prepend(notice);
+    }
+    notice.textContent = message;
+    notice.style.cssText = `
+        padding: 10px 14px; margin-bottom: 16px; border-radius: 6px;
+        font-size: 0.875rem; transition: all 0.3s ease;
+        background: ${type === "success" ? "#d4edda" : "#fff3cd"};
+        color:      ${type === "success" ? "#155724" : "#856404"};
+        border: 1px solid ${type === "success" ? "#c3e6cb" : "#ffeeba"};
+    `;
 }
