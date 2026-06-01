@@ -30,71 +30,168 @@
 
   <main>
     <div class="prediction-form">
-      <h2><i class="fas fa-tachometer-alt"></i> Enter Soil Parameters</h2>
+      <h2><i class="fas fa-tachometer-alt"></i> Crop Recommendation</h2>
 
       <form id="recommendForm">
-        <div class="form-group">
-          <label for="nitrogen">
-            <i class="fas fa-flask"></i> Nitrogen (N)
-            <span class="help-tip" title="Essential for leaf growth and green color">?</span>
-          </label>
-          <input type="number" id="nitrogen" placeholder="Enter nitrogen content (ppm)" required>
+        <!-- ===== SECTION: Auto from NARC ===== -->
+        <div class="form-section-label">
+          <i class="fas fa-satellite-dish"></i> Soil Data
+          <span class="auto-badge">Auto from NARC</span>
         </div>
 
-        <div class="form-group">
-          <label for="phosphorus">
-            <i class="fas fa-flask"></i> Phosphorus (P)
-            <span class="help-tip" title="Important for root development and flowering">?</span>
-          </label>
-          <input type="number" id="phosphorus" placeholder="Enter phosphorus content (ppm)" required>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nitrogen"><i class="fas fa-flask"></i> Nitrogen (N)</label>
+            <div class="input-unit-wrapper">
+              <input type="number" id="nitrogen" placeholder="Auto-detecting..." required>
+              <span class="unit-badge">ppm</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phosphorus"><i class="fas fa-flask"></i> Phosphorus (P)</label>
+            <div class="input-unit-wrapper">
+              <input type="number" id="phosphorus" placeholder="Auto-detecting..." required>
+              <span class="unit-badge">ppm</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="potassium"><i class="fas fa-flask"></i> Potassium (K)</label>
+            <div class="input-unit-wrapper">
+              <input type="number" id="potassium" placeholder="Auto-detecting..." required>
+              <span class="unit-badge">ppm</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ph"><i class="fas fa-vial"></i> Soil pH</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="0.1" id="ph" placeholder="Auto-detecting..." required>
+              <span class="unit-badge">0–14</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="organicCarbon"><i class="fas fa-leaf"></i> Organic Carbon</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="0.01" id="organicCarbon" placeholder="Auto-detecting..." readonly>
+              <span class="unit-badge">%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="altitudeDisplay"><i class="fas fa-mountain"></i> Altitude</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="1" id="altitudeDisplay" placeholder="Auto-detecting..." readonly>
+              <span class="unit-badge">m</span>
+            </div>
+          </div>
+
         </div>
 
-        <div class="form-group">
-          <label for="potassium">
-            <i class="fas fa-flask"></i> Potassium (K)
-            <span class="help-tip" title="Helps with disease resistance and water regulation">?</span>
-          </label>
-          <input type="number" id="potassium" placeholder="Enter potassium content (ppm)" required>
+        <!-- ===== SECTION: Auto from Weather API ===== -->
+        <div class="form-section-label">
+          <i class="fas fa-cloud-sun"></i> Weather Data
+          <span class="auto-badge">Auto from Location</span>
         </div>
 
-        <div class="form-group">
-          <label for="ph">
-            <i class="fas fa-flask"></i> Soil pH
-            <span class="help-tip" title="Measures soil acidity/alkalinity (0-14)">?</span>
-          </label>
-          <input type="number" step="0.1" id="ph" placeholder="Enter soil pH (0-14)" required>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="temperature"><i class="fas fa-thermometer-half"></i> Temperature</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="0.1" id="temperature" placeholder="Detecting..." readonly>
+              <span class="unit-badge">°C</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="humidity"><i class="fas fa-tint"></i> Humidity</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="0.1" id="humidity" placeholder="Detecting..." readonly>
+              <span class="unit-badge">%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rainfall"><i class="fas fa-cloud-rain"></i> Rainfall</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="0.1" id="rainfall" placeholder="Detecting..." readonly>
+              <span class="unit-badge">mm</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="windSpeed"><i class="fas fa-wind"></i> Wind Speed</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="0.1" id="windSpeed" placeholder="Detecting..." readonly>
+              <span class="unit-badge">m/s</span>
+            </div>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="temperature">
-            <i class="fas fa-thermometer-half"></i> Temperature (°C)
-            <span class="help-tip" title="Auto-filled from your location">🌡️</span>
-          </label>
-          <input type="number" step="0.1" id="temperature" placeholder="Auto-detected from weather API" readonly>
-          <small class="form-text text-muted">Automatically fetched from your location</small>
+        <!-- ===== SECTION: Farmer Input (3 dropdowns only) ===== -->
+        <div class="form-section-label">
+          <i class="fas fa-user-farmer"></i> Farm Details
+          <span class="farmer-badge">You Select</span>
         </div>
 
-        <div class="form-group">
-          <label for="humidity">
-            <i class="fas fa-tint"></i> Humidity (%)
-            <span class="help-tip" title="Auto-filled from your location">💧</span>
-          </label>
-          <input type="number" step="0.1" id="humidity" placeholder="Auto-detected from weather API" readonly>
-          <small class="form-text text-muted">Automatically fetched from your location</small>
-        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="season"><i class="fas fa-calendar-alt"></i> Season</label>
+            <select id="season" required>
+              <option value="" disabled selected>Select season</option>
+              <option value="Kharif">Kharif (Monsoon · Jun–Oct)</option>
+              <option value="Rabi">Rabi (Winter · Nov–Mar)</option>
+              <option value="Zaid">Zaid (Summer · Mar–Jun)</option>
+            </select>
+          </div>
 
-        <div class="form-group">
-          <label for="rainfall">
-            <i class="fas fa-cloud-rain"></i> Rainfall (mm)
-            <span class="help-tip" title="Auto-filled from your location">🌧️</span>
-          </label>
-          <input type="number" step="0.1" id="rainfall" placeholder="Auto-detected from weather API" readonly>
-          <small class="form-text text-muted">Automatically fetched from your location</small>
+          <div class="form-group">
+            <label for="irrigationType"><i class="fas fa-faucet"></i> Irrigation Type</label>
+            <select id="irrigationType" required>
+              <option value="" disabled selected>Select irrigation</option>
+              <option value="Rainfed">Rainfed (No irrigation)</option>
+              <option value="Canal">Canal</option>
+              <option value="Sprinkler">Sprinkler</option>
+              <option value="Drip">Drip</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="previousCrop"><i class="fas fa-seedling"></i> Previous Crop</label>
+            <select id="previousCrop" required>
+              <option value="" disabled selected>What did you grow last?</option>
+              <option value="Rice">Rice</option>
+              <option value="Wheat">Wheat</option>
+              <option value="Maize">Maize</option>
+              <option value="Cotton">Cotton</option>
+              <option value="Pulses">Pulses</option>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Sugarcane">Sugarcane</option>
+              <option value="Millet">Millet</option>
+              <option value="Barley">Barley</option>
+              <option value="Potato">Potato</option>
+              <option value="None">None / First crop</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="soilTypeSelect"><i class="fas fa-layer-group"></i> Soil Type</label>
+            <select id="soilTypeSelect" required>
+              <option value="" disabled selected>Select soil type</option>
+              <option value="Sandy">Sandy</option>
+              <option value="Clay">Clay</option>
+              <option value="Loamy">Loamy</option>
+              <option value="Silt">Silt</option>
+            </select>
+          </div>
         </div>
 
         <button type="submit" class="btn-predict">
           <i class="fas fa-seedling"></i> Recommend Crop
         </button>
+
       </form>
     </div>
 
