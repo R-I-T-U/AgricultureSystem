@@ -36,8 +36,12 @@ public class SoilController {
             }
         }
 
-        System.out.println("All NARC offsets failed, using fallback for: " + lat + "," + lon);
-        return ResponseEntity.ok(fallbackSoil("No cropland found near coordinates"));
+        return ResponseEntity
+                .status(503)
+                .body(Map.of(
+                        "error", "NARC soil service unavailable",
+                        "message", "Unable to retrieve soil information at this time"
+                ));
     }
 
     private Map<String, Object> fetchSoilFromNARC(double lat, double lon) throws Exception {
@@ -139,20 +143,4 @@ public class SoilController {
         }
     }
 
-    private Map<String, Object> fallbackSoil(String reason) {
-        Map<String, Object> fb = new HashMap<>();
-        fb.put("N",              20L);      // ppm
-        fb.put("P",              10L);      // ppm
-        fb.put("K",              100L);     // ppm
-        fb.put("Soil_pH",        6.5);
-        fb.put("Organic_Carbon", 1.0);      // % typical Nepal
-        fb.put("Soil_Type",      "Loamy");  // most common in Nepal Terai
-        fb.put("Soil_Moisture",  null);
-        fb.put("district",       "Unknown");
-        fb.put("province",       "Unknown");
-        fb.put("elevation",      null);
-        fb.put("source",         "fallback");
-        fb.put("note",           reason);
-        return fb;
-    }
 }
