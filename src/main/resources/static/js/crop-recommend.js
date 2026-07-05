@@ -1,6 +1,7 @@
 const apiKey = "42d49544fbe2fa1bc19ff66e8dc15812";
 const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
 const forecastUrl = "https://api.openweathermap.org/data/2.5/forecast?units=metric&q=";
+
 document.addEventListener("DOMContentLoaded", () => {
     getCurrentLocationWeather();
 });
@@ -56,7 +57,7 @@ async function loadWeatherByCoords(lat, lon) {
 function autoFillWeatherForm(weather, forecast) {
     document.getElementById("temperature").value = weather.main.temp.toFixed(1);
     document.getElementById("humidity").value    = weather.main.humidity;
-    document.getElementById("windSpeed").value   = weather.wind?.speed?.toFixed(1) ?? 0; // ✅ new
+    document.getElementById("windSpeed").value   = weather.wind?.speed?.toFixed(1) ?? 0;
 
     let rainfall = weather.rain?.["1h"] || weather.rain?.["3h"] || 0;
     if (!rainfall && forecast?.list?.length) {
@@ -74,7 +75,10 @@ document.getElementById("recommendForm").addEventListener("submit", async (e) =>
         P:               parseFloat(document.getElementById("phosphorus").value),
         K:               parseFloat(document.getElementById("potassium").value),
         Soil_pH:         parseFloat(document.getElementById("ph").value),
-        Organic_Carbon:  parseFloat(document.getElementById("organicCarbonDisplay").value) || null,
+        // NOTE: fixed — was "organicCarbonDisplay", which doesn't exist in the HTML
+        // (the actual id is "organicCarbon"). That mismatch threw a TypeError here
+        // and silently killed the whole handler before the fetch ever ran.
+        Organic_Carbon:  parseFloat(document.getElementById("organicCarbon").value) || null,
         Elevation:       parseFloat(document.getElementById("altitudeDisplay").value) || null,
         Soil_Type:       document.getElementById("soilTypeSelect").value,
         Temperature:     parseFloat(document.getElementById("temperature").value),
@@ -88,16 +92,44 @@ document.getElementById("recommendForm").addEventListener("submit", async (e) =>
 
     console.log("Sending to model:", payload);
 
-    // Send to your Spring prediction endpoint
-    const res = await fetch("/api/predict", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-    });
+    const spinner = document.getElementById("loadingSpinner");
+    const resultBox = document.getElementById("recommendResult");
+    if (spinner) spinner.style.display = "flex";
 
-    const result = await res.json();
-    console.log("Prediction:", result);
-    // → handle displaying result
+    try {
+        const res = await fetch("/api/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+            throw new Error(`Server returned ${res.status}`);
+        }
+
+        const result = await res.json();
+        console.log("Prediction:", result);
+
+        // Was previously only console.logged — nothing ever appeared on screen
+        // even on success. Now actually renders into the result box.
+        resultBox.innerHTML = `
+            <h2><i class="fas fa-chart-line"></i> Recommendation Result</h2>
+            <div class="result-container">
+                <i class="fas fa-leaf" style="font-size: 3rem; color: #4caf50; margin-bottom: 1rem;"></i>
+                <p><strong>${result.recommendedCrop}</strong> is the recommended crop for these conditions.</p>
+            </div>
+        `;
+    } catch (err) {
+        console.error("Prediction request failed:", err);
+        resultBox.innerHTML = `
+            <h2><i class="fas fa-chart-line"></i> Recommendation Result</h2>
+            <div class="result-container">
+                <p>⚠️ Could not get a recommendation right now. Please try again.</p>
+            </div>
+        `;
+    } finally {
+        if (spinner) spinner.style.display = "none";
+    }
 });
 
 async function loadSoilData(lat, lon) {
@@ -117,20 +149,25 @@ async function loadSoilData(lat, lon) {
         document.getElementById("potassium").value  = soil.K        ?? "";
         document.getElementById("ph").value         = soil.Soil_pH  ?? "";
 
-        const ocDisplay = document.getElementById("organicCarbonDisplay");
+        const ocDisplay = document.getElementById("organicCarbon");
         if (ocDisplay) ocDisplay.value = soil.Organic_Carbon ?? "";
 
         const altDisplay = document.getElementById("altitudeDisplay");
         if (altDisplay) altDisplay.value = soil.elevation ?? "";
 
         // ── Extra NARC fields (hidden inputs — sent to model) ──
-        setHiddenField("organicCarbon", soil.Organic_Carbon ?? "");
-        setHiddenField("soilType",      soil.Soil_Type      ?? "");
-        setHiddenField("elevation",     soil.elevation      ?? "");
-        setHiddenField("district",      soil.district       ?? "");
-        setHiddenField("province",      soil.province       ?? "");
+        setHiddenField("soilType",  soil.Soil_Type ?? "");
+        setHiddenField("elevation", soil.elevation ?? "");
+        setHiddenField("district",  soil.district  ?? "");
+        setHiddenField("province",  soil.province  ?? "");
 
-        if (soil.source === "narc") {
+        if (soil.needsManualLocation) {
+            showSoilNotice(
+                "📍 No soil data found for this exact location (common in urban areas). " +
+                "Please fill soil values manually.",
+                "warning"
+            );
+        } else if (soil.source === "narc" || soil.source === "narc-cache") {
             const loc = soil.district ? ` (${soil.district}, ${soil.province})` : "";
             showSoilNotice(`✅ Soil data loaded from NARC${loc}`, "success");
         }
