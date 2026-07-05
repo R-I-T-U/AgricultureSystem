@@ -133,8 +133,6 @@ async function loadSoilData(lat, lon) {
         if (soil.source === "narc") {
             const loc = soil.district ? ` (${soil.district}, ${soil.province})` : "";
             showSoilNotice(`✅ Soil data loaded from NARC${loc}`, "success");
-        } else {
-            showSoilNotice("⚠️ Exact location has no cropland data. Regional estimates filled in — please verify.", "warning");
         }
 
     } catch (err) {
