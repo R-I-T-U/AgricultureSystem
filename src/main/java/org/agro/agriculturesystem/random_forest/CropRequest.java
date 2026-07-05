@@ -1,130 +1,66 @@
 package org.agro.agriculturesystem.random_forest;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+// Field names/annotations match the payload built in crop-recommend.js.
+// Categorical fields arrive as human-readable strings (e.g. "Loamy") —
+// FeatureMapper converts them to their trained integer codes in the controller.
 public class CropRequest {
-    private double n;
-    private double p;
-    private double k;
-    private double soilPH;
-    private int soilType;
-    private double organicCarbon;
-    private double temperature;
-    private double humidity;
-    private double rainfall;
-    private double windSpeed;
-    private double altitude;
-    private int season;
-    private int irrigationType;
-    private int previousCrop;
 
-    public double getWindSpeed() {
-        return windSpeed;
-    }
+    @JsonProperty("N") private double n;
+    @JsonProperty("P") private double p;
+    @JsonProperty("K") private double k;
+    @JsonProperty("Soil_pH") private double soilPH;
+    @JsonProperty("Soil_Type") private String soilType;
+    @JsonProperty("Organic_Carbon") private double organicCarbon;
+    @JsonProperty("Temperature") private double temperature;
+    @JsonProperty("Humidity") private double humidity;
+    @JsonProperty("Rainfall") private double rainfall;
+    @JsonProperty("Wind_Speed") private double windSpeed;
+    @JsonProperty("Elevation") private double altitude;
+    @JsonProperty("Season") private String season;
+    @JsonProperty("Irrigation_Type") private String irrigationType;
+    @JsonProperty("Previous_Crop") private String previousCrop;
 
-    public void setWindSpeed(double windSpeed) {
-        this.windSpeed = windSpeed;
-    }
+    public double getN() { return n; }
+    public void setN(double n) { this.n = n; }
 
-    public double getN() {
-        return n;
-    }
+    public double getP() { return p; }
+    public void setP(double p) { this.p = p; }
 
-    public void setN(double n) {
-        this.n = n;
-    }
+    public double getK() { return k; }
+    public void setK(double k) { this.k = k; }
 
-    public double getP() {
-        return p;
-    }
+    public double getSoilPH() { return soilPH; }
+    public void setSoilPH(double soilPH) { this.soilPH = soilPH; }
 
-    public void setP(double p) {
-        this.p = p;
-    }
+    public String getSoilType() { return soilType; }
+    public void setSoilType(String soilType) { this.soilType = soilType; }
 
-    public double getK() {
-        return k;
-    }
+    public double getOrganicCarbon() { return organicCarbon; }
+    public void setOrganicCarbon(double organicCarbon) { this.organicCarbon = organicCarbon; }
 
-    public void setK(double k) {
-        this.k = k;
-    }
+    public double getTemperature() { return temperature; }
+    public void setTemperature(double temperature) { this.temperature = temperature; }
 
-    public double getSoilPH() {
-        return soilPH;
-    }
+    public double getHumidity() { return humidity; }
+    public void setHumidity(double humidity) { this.humidity = humidity; }
 
-    public void setSoilPH(double soilPH) {
-        this.soilPH = soilPH;
-    }
+    public double getRainfall() { return rainfall; }
+    public void setRainfall(double rainfall) { this.rainfall = rainfall; }
 
-    public int getSoilType() {
-        return soilType;
-    }
+    public double getWindSpeed() { return windSpeed; }
+    public void setWindSpeed(double windSpeed) { this.windSpeed = windSpeed; }
 
-    public void setSoilType(int soilType) {
-        this.soilType = soilType;
-    }
+    public double getAltitude() { return altitude; }
+    public void setAltitude(double altitude) { this.altitude = altitude; }
 
-    public double getOrganicCarbon() {
-        return organicCarbon;
-    }
+    public String getSeason() { return season; }
+    public void setSeason(String season) { this.season = season; }
 
-    public void setOrganicCarbon(double organicCarbon) {
-        this.organicCarbon = organicCarbon;
-    }
+    public String getIrrigationType() { return irrigationType; }
+    public void setIrrigationType(String irrigationType) { this.irrigationType = irrigationType; }
 
-    public double getTemperature() {
-        return temperature;
-    }
-
-    public void setTemperature(double temperature) {
-        this.temperature = temperature;
-    }
-
-    public double getHumidity() {
-        return humidity;
-    }
-
-    public void setHumidity(double humidity) {
-        this.humidity = humidity;
-    }
-
-    public double getRainfall() {
-        return rainfall;
-    }
-
-    public void setRainfall(double rainfall) {
-        this.rainfall = rainfall;
-    }
-
-    public double getAltitude() {
-        return altitude;
-    }
-
-    public void setAltitude(double altitude) {
-        this.altitude = altitude;
-    }
-
-    public int getSeason() {
-        return season;
-    }
-
-    public void setSeason(int season) {
-        this.season = season;
-    }
-
-    public int getIrrigationType() {
-        return irrigationType;
-    }
-
-    public void setIrrigationType(int irrigationType) {
-        this.irrigationType = irrigationType;
-    }
-
-    public int getPreviousCrop() {
-        return previousCrop;
-    }
-
-    public void setPreviousCrop(int previousCrop) {
-        this.previousCrop = previousCrop;
-    }
+    public String getPreviousCrop() { return previousCrop; }
+    public void setPreviousCrop(String previousCrop) { this.previousCrop = previousCrop; }
 }
