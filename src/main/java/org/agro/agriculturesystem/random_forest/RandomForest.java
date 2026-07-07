@@ -47,13 +47,44 @@ public class RandomForest {
     }
 
     public int predict(double[] features) {
+        return predictWithDetails(features).getPredictedClass();
+    }
+
+    // Returns not just the winning class, but how many of the trees agreed —
+    // that agreement rate is a natural per-prediction confidence score.
+    public PredictionResult predictWithDetails(double[] features) {
         Map<Integer, Integer> votes = new HashMap<>();
         for (DecisionTree tree : trees) {
             votes.merge(tree.predict(features), 1, Integer::sum);
         }
-        return votes.entrySet().stream()
+
+        int totalVotes = trees.size();
+        int predictedClass = votes.entrySet().stream()
                 .max(Map.Entry.comparingByValue())
                 .map(Map.Entry::getKey)
                 .orElse(-1);
+        int winningVotes = votes.getOrDefault(predictedClass, 0);
+        double confidence = totalVotes > 0 ? (winningVotes / (double) totalVotes) * 100.0 : 0.0;
+
+        return new PredictionResult(predictedClass, confidence, votes, totalVotes);
+    }
+
+    public static class PredictionResult {
+        private final int predictedClass;
+        private final double confidence;
+        private final Map<Integer, Integer> votes;
+        private final int totalVotes;
+
+        public PredictionResult(int predictedClass, double confidence, Map<Integer, Integer> votes, int totalVotes) {
+            this.predictedClass = predictedClass;
+            this.confidence = confidence;
+            this.votes = votes;
+            this.totalVotes = totalVotes;
+        }
+
+        public int getPredictedClass() { return predictedClass; }
+        public double getConfidence() { return confidence; }
+        public Map<Integer, Integer> getVotes() { return votes; }
+        public int getTotalVotes() { return totalVotes; }
     }
 }
