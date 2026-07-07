@@ -9,14 +9,41 @@
   <link rel="stylesheet" th:href="@{/css/market-forecast.css}">
   <link rel="stylesheet" th:href="@{/css/crop-recommend.css}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    .btn-predict {
+      position: relative;
+    }
+    .btn-check {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      transform: translateY(-50%) scale(0.5);
+      opacity: 0;
+      color: #ffffff;
+      background: #4caf50;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .btn-check.show {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+  </style>
 </head>
 <body>
 
 <div th:replace="~{fragments/navbar :: navbar('cropRecommendation')}"></div>
 
 <!-- Hero Section -->
-<section class="market-hero">
-  <div class="market-hero-content">
+<section class="crop-hero">
+  <div class="crop-hero-content">
     <h1>Crop Recommendation</h1>
     <p>Find the best crop to grow based on your soil and weather conditions</p>
   </div>
@@ -24,58 +51,184 @@
 
 <div class="container">
   <header>
-    <h1>Crop Recommendation System</h1>
+    <h1> Crop Recommendation</h1>
     <p>Powered by Random Forest Machine Learning Model</p>
   </header>
 
   <main>
     <div class="prediction-form">
-      <h2>Enter Soil & Weather Details</h2>
+      <h2><i class="fas fa-tachometer-alt"></i> Crop Recommendation</h2>
 
       <form id="recommendForm">
-        <div class="form-group">
-          <label for="nitrogen">Nitrogen (N)</label>
-          <input type="number" id="nitrogen" required>
+        <!-- ===== SECTION: Auto from NARC ===== -->
+        <div class="form-section-label">
+          <i class="fas fa-satellite-dish"></i> Soil Data
+          <span class="auto-badge">Auto from NARC · editable</span>
         </div>
 
-        <div class="form-group">
-          <label for="phosphorus">Phosphorus (P)</label>
-          <input type="number" id="phosphorus" required>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nitrogen"><i class="fas fa-flask"></i> Nitrogen (N)</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="any" id="nitrogen" placeholder="Auto-detecting..." required>
+              <span class="unit-badge">ppm</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phosphorus"><i class="fas fa-flask"></i> Phosphorus (P)</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="any" id="phosphorus" placeholder="Auto-detecting..." required>
+              <span class="unit-badge">ppm</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="potassium"><i class="fas fa-flask"></i> Potassium (K)</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="any" id="potassium" placeholder="Auto-detecting..." required>
+              <span class="unit-badge">ppm</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ph"><i class="fas fa-vial"></i> Soil pH</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="any" id="ph" placeholder="Auto-detecting..." required>
+              <span class="unit-badge">0–14</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="organicCarbon"><i class="fas fa-leaf"></i> Organic Carbon</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="any" id="organicCarbon" placeholder="Auto-detecting...">
+              <span class="unit-badge">%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="altitudeDisplay"><i class="fas fa-mountain"></i> Altitude</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="any" id="altitudeDisplay" placeholder="Auto-detecting...">
+              <span class="unit-badge">m</span>
+            </div>
+          </div>
+
         </div>
 
-        <div class="form-group">
-          <label for="potassium">Potassium (K)</label>
-          <input type="number" id="potassium" required>
+        <!-- ===== SECTION: Auto from Weather API ===== -->
+        <div class="form-section-label">
+          <i class="fas fa-cloud-sun"></i> Weather Data
+          <span class="auto-badge">Auto from Location · editable</span>
         </div>
 
-        <div class="form-group">
-          <label for="temperature">Temperature (°C)</label>
-          <input type="number" step="0.1" id="temperature" required>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="temperature"><i class="fas fa-thermometer-half"></i> Temperature</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="any" id="temperature" placeholder="Detecting...">
+              <span class="unit-badge">°C</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="humidity"><i class="fas fa-tint"></i> Humidity</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="any" id="humidity" placeholder="Detecting...">
+              <span class="unit-badge">%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rainfall"><i class="fas fa-cloud-rain"></i> Rainfall</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="any" id="rainfall" placeholder="Detecting...">
+              <span class="unit-badge">mm</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="windSpeed"><i class="fas fa-wind"></i> Wind Speed</label>
+            <div class="input-unit-wrapper">
+              <input type="number" step="any" id="windSpeed" placeholder="Detecting...">
+              <span class="unit-badge">m/s</span>
+            </div>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="humidity">Humidity (%)</label>
-          <input type="number" step="0.1" id="humidity" required>
+        <!-- ===== SECTION: Farmer Input (3 dropdowns only) ===== -->
+        <div class="form-section-label">
+          <i class="fas fa-user-farmer"></i> Farm Details
+          <span class="farmer-badge">You Select</span>
         </div>
 
-        <div class="form-group">
-          <label for="ph">Soil pH</label>
-          <input type="number" step="0.1" id="ph" required>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="season"><i class="fas fa-calendar-alt"></i> Season</label>
+            <select id="season" required>
+              <option value="" disabled selected>Select season</option>
+              <option value="Monsoon">Monsoon · Jun–Oct</option>
+              <option value="Winter">Winter · Nov–Mar</option>
+              <option value="Summer">Summer · Mar–Jun</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="irrigationType"><i class="fas fa-faucet"></i> Irrigation Type</label>
+            <select id="irrigationType" required>
+              <option value="" disabled selected>Select irrigation</option>
+              <option value="Rainfed">Rainfed (No irrigation)</option>
+              <option value="Canal">Canal</option>
+              <option value="Sprinkler">Sprinkler</option>
+              <option value="Drip">Drip</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="previousCrop"><i class="fas fa-seedling"></i> Previous Crop</label>
+            <select id="previousCrop" required>
+              <option value="" disabled selected>What did you grow last?</option>
+              <option value="Rice">Rice</option>
+              <option value="Wheat">Wheat</option>
+              <option value="Maize">Maize</option>
+              <option value="Cotton">Cotton</option>
+              <option value="Pulses">Pulses</option>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Sugarcane">Sugarcane</option>
+              <option value="Millet">Millet</option>
+              <option value="Barley">Barley</option>
+              <option value="Potato">Potato</option>
+              <option value="None">None / First crop</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="soilTypeSelect"><i class="fas fa-layer-group"></i> Soil Type</label>
+            <select id="soilTypeSelect" required>
+              <option value="" disabled selected>Select soil type</option>
+              <option value="Sandy">Sandy</option>
+              <option value="Clay">Clay</option>
+              <option value="Loamy">Loamy</option>
+              <option value="Silt">Silt</option>
+            </select>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="rainfall">Rainfall (mm)</label>
-          <input type="number" step="0.1" id="rainfall" required>
-        </div>
+        <button type="submit" class="btn-predict" id="predictBtn">
+          <i class="fas fa-seedling"></i> Recommend Crop
+          <span class="btn-check" id="btnCheck"><i class="fas fa-check"></i></span>
+        </button>
 
-        <button type="submit" class="btn-predict">Recommend Crop</button>
       </form>
     </div>
 
     <div class="prediction-result" id="recommendResult">
-      <h2>Recommended Crop</h2>
+      <h2><i class="fas fa-chart-line"></i> Recommendation Result</h2>
       <div class="result-container">
-        <p>Enter details and click "Recommend Crop".</p>
+        <i class="fas fa-leaf" style="font-size: 3rem; color: #4caf50; margin-bottom: 1rem;"></i>
+        <p>Enter soil parameters and click "Recommend Crop" to get powered suggestions.</p>
+        <small>Weather data will be automatically fetched from your location</small>
       </div>
     </div>
   </main>
@@ -90,6 +243,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script th:src="@{/js/crop-recommend.js}"></script>
+<input type="hidden" id="isLoggedIn" th:value="${session.userId != null}" />
 
 </body>
 </html>
