@@ -1,12 +1,15 @@
 package org.agro.agriculturesystem.random_forest;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-public class RandomForest {
+public class RandomForest implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private final int numTrees;
     private final int maxDepth;
@@ -69,7 +72,9 @@ public class RandomForest {
         return new PredictionResult(predictedClass, confidence, votes, totalVotes);
     }
 
-    public static class PredictionResult {
+    public static class PredictionResult implements Serializable {
+        private static final long serialVersionUID = 1L;
+
         private final int predictedClass;
         private final double confidence;
         private final Map<Integer, Integer> votes;

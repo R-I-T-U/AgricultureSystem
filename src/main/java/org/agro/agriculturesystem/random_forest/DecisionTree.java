@@ -1,5 +1,6 @@
 package org.agro.agriculturesystem.random_forest;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -9,9 +10,13 @@ import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
 
-public class DecisionTree {
+public class DecisionTree implements Serializable {
 
-    private static class Node {
+    private static final long serialVersionUID = 1L;
+
+    private static class Node implements Serializable {
+        private static final long serialVersionUID = 1L;
+
         boolean isLeaf;
         int predictedClass;
         int featureIndex;
