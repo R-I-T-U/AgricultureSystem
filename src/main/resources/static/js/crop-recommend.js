@@ -97,7 +97,7 @@ document.getElementById("recommendForm").addEventListener("submit", async (e) =>
     if (spinner) spinner.style.display = "flex";
 
     try {
-        const res = await fetch("/api/predict", {
+        const res = await fetch("/api/recommend", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)

@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Map;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api")
@@ -13,9 +13,6 @@ public class PredictionController {
 
     @Autowired
     private PredictionService predictionService;
-
-    @Autowired
-    private WeatherService weatherService;
 
     @PostMapping("/predict")
     public ResponseEntity<?> predictPrice(@RequestBody PredictionRequest request) {
@@ -28,35 +25,20 @@ public class PredictionController {
                 return ResponseEntity.badRequest().body("Valid year and month (1-12) are required");
             }
 
-            Map<String, Object> currentWeather = weatherService.getCurrentWeather(request.getLocation());
-            request.setTemperature((Double) currentWeather.get("Temperature"));
-            request.setHumidity((Double) currentWeather.get("Humidity"));
-            request.setPrecipitation((Double) currentWeather.get("Precipitation"));
+            CropPriceModel.PriceRange range = predictionService.predictCropPrice(request);
 
-            System.out.println("Using current weather data from " + currentWeather.get("City"));
-
-            System.out.println("Prediction request received: Commodity=" + request.getCommodity() +
-                    ", Year=" + request.getYear() + ", Month=" + request.getMonth() +
-                    ", Temp=" + request.getTemperature() + "°C" +
-                    ", Humidity=" + request.getHumidity() + "%" +
-                    ", Precipitation=" + request.getPrecipitation() + "mm");
-
-            double predictedPrice = predictionService.predictCropPrice(request);
-
-            // Check for NaN
-            if (Double.isNaN(predictedPrice)) {
+            if (Double.isNaN(range.avg)) {
                 System.err.println("Prediction returned NaN for input: " + request);
                 return ResponseEntity.internalServerError().body("Unable to generate prediction");
             }
 
-            // Log successful prediction
-            System.out.println("Predicted price: " + predictedPrice);
-
-            PredictionResponse response = new PredictionResponse();
-            response.setPredictedPrice(predictedPrice);
-            response.setMessage("Prediction successful using current weather conditions");
+            PredictionResponse response = PredictionResponse.from(range,
+                    "Prediction based on historical seasonal trends for this commodity.");
 
             return ResponseEntity.ok(response);
+        } catch (IllegalArgumentException e) {
+            // Thrown by CropPriceModel when the commodity wasn't in the training data
+            return ResponseEntity.badRequest().body(e.getMessage());
         } catch (Exception e) {
             System.err.println("Prediction error: " + e.getMessage());
             e.printStackTrace();
@@ -64,13 +46,9 @@ public class PredictionController {
         }
     }
 
-    @GetMapping("/weather")
-    public ResponseEntity<?> getCurrentWeather(@RequestParam(defaultValue = "Kathmandu,NP") String location) {
-        try {
-            Map<String, Object> weather = weatherService.getCurrentWeather(location);
-            return ResponseEntity.ok(weather);
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Failed to fetch weather data: " + e.getMessage());
-        }
+    /** Lets the frontend populate the crop dropdown dynamically instead of hardcoding the list. */
+    @GetMapping("/commodities")
+    public ResponseEntity<Set<String>> getAvailableCommodities() {
+        return ResponseEntity.ok(predictionService.getAvailableCommodities());
     }
 }
