@@ -29,7 +29,7 @@ public class CropRecommendationController {
         this.featureMapper = featureMapper;
     }
 
-    @PostMapping("/predict")
+    @PostMapping("/recommend")
     public CropResponse predict(@RequestBody CropRequest request) {
 
         double[] features = {

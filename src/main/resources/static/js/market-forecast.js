@@ -23,21 +23,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
         loadingSpinner.style.display = "flex"
 
-        const formValues = {
-            Commodity: document.getElementById("cropType").value,
-            Year: document.getElementById("predictionYear").value,
-            Month: document.getElementById("month").value,
-            Location: "Kathmandu,NP"
-        }
-
+        // NOTE: the dropdown values already match the backend's trained
+        // commodity strings exactly (e.g. "Cauli Local", "Onion Dry (Indian)")
+        // -- send them RAW. Do not reformat/re-case this string. The old
+        // version ran it through formatName() before sending, which
+        // lowercased everything after the first letter and would silently
+        // break multi-word commodity names (e.g. "Cauli Local" -> "Cauli
+        // local"), causing the backend to reject it as an unknown commodity.
         const predictionData = {
-            Commodity: formatName(formValues.Commodity),
-            Year: Number.parseInt(formValues.Year),
-            Month: Number.parseInt(formValues.Month),
-            Location: formValues.Location,
+            Commodity: document.getElementById("cropType").value,
+            Year: Number.parseInt(document.getElementById("predictionYear").value),
+            Month: Number.parseInt(document.getElementById("month").value),
         }
 
-        console.log("Sending prediction request with current weather:", predictionData)
+        console.log("Sending prediction request:", predictionData)
 
         const controller = new AbortController()
         const timeoutId = setTimeout(() => controller.abort(), 15000)
@@ -49,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
             signal: controller.signal,
         })
             .then(handleResponse)
-            .then((data) => displayPredictionResult(data.predictedPrice, predictionData.Commodity, data.message))
+            .then((data) => displayPredictionResult(data, predictionData.Commodity))
             .catch(handleError)
             .finally(() => {
                 clearTimeout(timeoutId)
@@ -57,8 +56,12 @@ document.addEventListener("DOMContentLoaded", () => {
             })
     })
 
-    function formatName(str) {
-        return str ? str.charAt(0).toUpperCase() + str.slice(1).toLowerCase() : ""
+    // Only used for display -- title-cases each word without touching
+    // parenthesized content, so "onion dry (indian)" -> "Onion Dry (Indian)"
+    // but a value that's already correctly cased passes through unchanged.
+    function formatDisplayName(str) {
+        if (!str) return ""
+        return str.replace(/\b\w/g, (ch) => ch.toUpperCase())
     }
 
     function handleResponse(response) {
@@ -89,11 +92,23 @@ document.addEventListener("DOMContentLoaded", () => {
         `
     }
 
-    function displayPredictionResult(price, crop, message) {
-        const resultContainer = predictionResult.querySelector(".result-container")
-        const numericPrice = typeof price === "string" ? Number.parseFloat(price) : price
+    function confidenceColor(label) {
+        switch ((label || "").toLowerCase()) {
+            case "high": return "#2e7d32"   // green
+            case "medium": return "#e6a700" // amber
+            case "low": return "#c62828"    // red
+            default: return "#666"
+        }
+    }
 
-        if (isNaN(numericPrice)) {
+    function displayPredictionResult(data, crop) {
+        const resultContainer = predictionResult.querySelector(".result-container")
+
+        const min = Number.parseFloat(data.minPrice)
+        const avg = Number.parseFloat(data.avgPrice)
+        const max = Number.parseFloat(data.maxPrice)
+
+        if ([min, avg, max].some((n) => isNaN(n))) {
             resultContainer.innerHTML = `
                 <div class="error-message">
                     <h3>Prediction Unavailable</h3>
@@ -104,13 +119,19 @@ document.addEventListener("DOMContentLoaded", () => {
             return
         }
 
+        const badgeColor = confidenceColor(data.confidenceLabel)
+
         resultContainer.innerHTML = `
-            <h3>${formatName(crop)} Price Prediction</h3>
-            <div class="predicted-price">Rs ${numericPrice.toFixed(2)}/kg</div>
-            <div class="price-range">(± Rs ${(numericPrice * 0.05).toFixed(2)})</div>
+            <h3>${formatDisplayName(crop)} Price Prediction</h3>
+            <div class="predicted-price">Rs ${avg.toFixed(2)}/kg</div>
+            <div class="price-range">Range: Rs ${min.toFixed(2)} - Rs ${max.toFixed(2)}</div>
+            <div class="confidence-badge" style="color:${badgeColor}; border: 1px solid ${badgeColor};
+                 display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.85em; margin-top: 6px;">
+                Confidence: ${data.confidenceLabel || "Unknown"} (${Math.round(data.confidenceScore || 0)}%)
+            </div>
             <p class="prediction-note">
-                ${message || "Based on current weather conditions and historical data."}<br>
-                <small>Actual prices may vary based on market conditions.</small>
+                ${data.message || "Based on historical seasonal trends for this commodity."}<br>
+                <small>Actual prices may vary based on market conditions. Further-out predictions carry lower confidence.</small>
             </p>
             <div class="prediction-meta">
                 <small>Prediction generated on ${new Date().toLocaleDateString()}</small>

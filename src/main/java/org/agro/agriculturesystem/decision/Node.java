@@ -2,11 +2,13 @@ package org.agro.agriculturesystem.decision;
 
 public class Node {
     private String feature;
-    private Object splitValue;
-    private boolean isLeaf;
+    private Object splitValue;   // Double for numeric splits, String for categorical splits
+    private boolean leaf;
     private double predictedValue;
-    private Node left;
-    private Node right;
+    private double residualStdDev;  // spread of residuals within this leaf -- only meaningful when leaf == true
+    private int sampleCount;     // how many training rows landed in this node (useful for debugging/trust)
+    private Node left;           // numeric: value <= splitValue | categorical: value == splitValue
+    private Node right;          // numeric: value >  splitValue | categorical: value != splitValue
 
     public String getFeature() { return feature; }
     public void setFeature(String feature) { this.feature = feature; }
@@ -14,11 +16,17 @@ public class Node {
     public Object getSplitValue() { return splitValue; }
     public void setSplitValue(Object splitValue) { this.splitValue = splitValue; }
 
-    public boolean isLeaf() { return isLeaf; }
-    public void setLeaf(boolean leaf) { isLeaf = leaf; }
+    public boolean isLeaf() { return leaf; }
+    public void setLeaf(boolean leaf) { this.leaf = leaf; }
 
     public double getPredictedValue() { return predictedValue; }
     public void setPredictedValue(double predictedValue) { this.predictedValue = predictedValue; }
+
+    public double getResidualStdDev() { return residualStdDev; }
+    public void setResidualStdDev(double residualStdDev) { this.residualStdDev = residualStdDev; }
+
+    public int getSampleCount() { return sampleCount; }
+    public void setSampleCount(int sampleCount) { this.sampleCount = sampleCount; }
 
     public Node getLeft() { return left; }
     public void setLeft(Node left) { this.left = left; }

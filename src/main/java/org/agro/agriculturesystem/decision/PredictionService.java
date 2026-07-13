@@ -13,22 +13,25 @@ import java.util.*;
 @Service
 public class PredictionService {
 
-    private DecisionTree decisionTree;
-    private List<Map<String, Object>> historicalData;
-    private static final String CSV_FILE_PATH = "datasets/train.csv";
+    private CropPriceModel model;
+    private static final String CSV_FILE_PATH = "datasets/train_monthly.csv";
 
     @PostConstruct
     public void init() {
         try {
-            historicalData = loadHistoricalDataFromCSV();
+            List<Map<String, Object>> historicalData = loadHistoricalDataFromCSV();
 
             if (historicalData.isEmpty()) {
                 throw new IllegalStateException("No valid data loaded from CSV");
             }
 
-            System.out.println("Building decision tree with " + historicalData.size() + " data points");
-            decisionTree = new DecisionTree();
-            decisionTree.buildTree(historicalData);
+            System.out.println("Training crop price model with " + historicalData.size() + " monthly data points");
+            model = new CropPriceModel();
+            // Train on ALL available history for production use -- the
+            // chronological train/test split is only for offline evaluation
+            // (see CropPriceModel.main), not for the live deployed model.
+            model.train(historicalData);
+            System.out.println("Model ready. Known commodities: " + model.getKnownCommodities());
         } catch (Exception e) {
             System.err.println("Error initializing PredictionService: " + e.getMessage());
             e.printStackTrace();
@@ -36,19 +39,26 @@ public class PredictionService {
         }
     }
 
-    public double predictCropPrice(PredictionRequest request) {
+    /**
+     * @return the predicted Min/Avg/Max price range plus a confidence score,
+     *         or throws IllegalArgumentException if the commodity wasn't in
+     *         the training data.
+     */
+    public CropPriceModel.PriceRange predictCropPrice(PredictionRequest request) {
+        String commodity = request.getCommodity();
+        int year = (int) request.getYear();
+        int month = (int) request.getMonth();
 
-        Map<String, Object> inputData = new HashMap<>();
-        inputData.put("Commodity", request.getCommodity());
-        inputData.put("Year", request.getYear());
-        inputData.put("Month", request.getMonth());
-        inputData.put("Temp", request.getTemperature());
-        inputData.put("Humidity", request.getHumidity());
-        inputData.put("Precipitation", request.getPrecipitation());
+        System.out.println("Prediction request: Commodity=" + commodity + ", Year=" + year + ", Month=" + month);
 
-        System.out.println("Input data for prediction: " + inputData);
+        CropPriceModel.PriceRange result = model.predictPriceRange(commodity, year, month);
 
-        return decisionTree.predict(inputData);
+        System.out.println("Predicted range: " + result);
+        return result;
+    }
+
+    public Set<String> getAvailableCommodities() {
+        return model.getKnownCommodities();
     }
 
     private List<Map<String, Object>> loadHistoricalDataFromCSV() throws IOException {
@@ -60,17 +70,14 @@ public class PredictionService {
         try (InputStream inputStream = resource.getInputStream();
              BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
 
-            // Read header line
             String headerLine = reader.readLine();
             if (headerLine == null) {
                 throw new IOException("CSV file is empty");
             }
 
-            // Clean headers
             String[] headers = headerLine.trim().split("\\s*,\\s*");
             System.out.println("Headers: " + Arrays.toString(headers));
 
-            // Read data lines
             String line;
             int lineNum = 1;
             while ((line = reader.readLine()) != null) {
@@ -90,20 +97,14 @@ public class PredictionService {
                         String header = headers[i];
                         String value = values[i].trim();
 
-                        // Handle numeric fields
-                        if (header.equals("Average") ||
-                                header.equals("Temp") ||
-                                header.equals("Humidity") ||
-                                header.equals("Precipitation") ||
-                                header.equals("Year") ||
-                                header.equals("Month")) {
+                        // Commodity is the only non-numeric column in prices_monthly_v2.csv
+                        if (header.equals("Commodity")) {
+                            dataPoint.put(header, value);
+                        } else {
                             dataPoint.put(header, value.isEmpty() ? 0.0 : Double.parseDouble(value));
                         }
-                        else {
-                            dataPoint.put(header, value);
-                        }
                     }
-                    if (!dataPoint.containsKey("Average")) {
+                    if (!dataPoint.containsKey("AvgPrice")) {
                         System.err.println("Missing price in line #" + lineNum);
                         continue;
                     }
@@ -115,7 +116,7 @@ public class PredictionService {
             }
         }
 
-        System.out.println("Successfully loaded " + data.size() + " valid data points");
+        System.out.println("Successfully loaded " + data.size() + " valid monthly data points");
         if (!data.isEmpty()) {
             System.out.println("First data point: " + data.get(0));
         }
