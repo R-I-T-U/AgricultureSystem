@@ -62,15 +62,14 @@
       <form id="recommendForm">
         <!-- ===== SECTION: Auto from NARC ===== -->
         <div class="form-section-label">
-          <i class="fas fa-satellite-dish"></i> Soil Data
-          <span class="auto-badge">Auto from NARC · editable</span>
+          <i class="fas fa-soil"></i> Soil Data
         </div>
 
         <div class="form-row">
           <div class="form-group">
             <label for="nitrogen"><i class="fas fa-flask"></i> Nitrogen (N)</label>
             <div class="input-unit-wrapper">
-              <input type="number" step="any" id="nitrogen" placeholder="Auto-detecting..." required>
+              <input type="number" step="any" id="nitrogen" required>
               <span class="unit-badge">ppm</span>
             </div>
           </div>
@@ -78,7 +77,7 @@
           <div class="form-group">
             <label for="phosphorus"><i class="fas fa-flask"></i> Phosphorus (P)</label>
             <div class="input-unit-wrapper">
-              <input type="number" step="any" id="phosphorus" placeholder="Auto-detecting..." required>
+              <input type="number" step="any" id="phosphorus" required>
               <span class="unit-badge">ppm</span>
             </div>
           </div>
@@ -86,7 +85,7 @@
           <div class="form-group">
             <label for="potassium"><i class="fas fa-flask"></i> Potassium (K)</label>
             <div class="input-unit-wrapper">
-              <input type="number" step="any" id="potassium" placeholder="Auto-detecting..." required>
+              <input type="number" step="any" id="potassium" required>
               <span class="unit-badge">ppm</span>
             </div>
           </div>
@@ -94,7 +93,7 @@
           <div class="form-group">
             <label for="ph"><i class="fas fa-vial"></i> Soil pH</label>
             <div class="input-unit-wrapper">
-              <input type="number" step="any" id="ph" placeholder="Auto-detecting..." required>
+              <input type="number" step="any" id="ph" required>
               <span class="unit-badge">0–14</span>
             </div>
           </div>
@@ -102,7 +101,7 @@
           <div class="form-group">
             <label for="organicCarbon"><i class="fas fa-leaf"></i> Organic Carbon</label>
             <div class="input-unit-wrapper">
-              <input type="number" step="any" id="organicCarbon" placeholder="Auto-detecting...">
+              <input type="number" step="any" id="organicCarbon">
               <span class="unit-badge">%</span>
             </div>
           </div>
@@ -110,7 +109,7 @@
           <div class="form-group">
             <label for="altitudeDisplay"><i class="fas fa-mountain"></i> Altitude</label>
             <div class="input-unit-wrapper">
-              <input type="number" step="any" id="altitudeDisplay" placeholder="Auto-detecting...">
+              <input type="number" step="any" id="altitudeDisplay">
               <span class="unit-badge">m</span>
             </div>
           </div>
@@ -120,14 +119,13 @@
         <!-- ===== SECTION: Auto from Weather API ===== -->
         <div class="form-section-label">
           <i class="fas fa-cloud-sun"></i> Weather Data
-          <span class="auto-badge">Auto from Location · editable</span>
         </div>
 
         <div class="form-row">
           <div class="form-group">
             <label for="temperature"><i class="fas fa-thermometer-half"></i> Temperature</label>
             <div class="input-unit-wrapper">
-              <input type="number" step="any" id="temperature" placeholder="Detecting...">
+              <input type="number" step="any" id="temperature">
               <span class="unit-badge">°C</span>
             </div>
           </div>
@@ -135,7 +133,7 @@
           <div class="form-group">
             <label for="humidity"><i class="fas fa-tint"></i> Humidity</label>
             <div class="input-unit-wrapper">
-              <input type="number" step="any" id="humidity" placeholder="Detecting...">
+              <input type="number" step="any" id="humidity">
               <span class="unit-badge">%</span>
             </div>
           </div>
@@ -143,7 +141,7 @@
           <div class="form-group">
             <label for="rainfall"><i class="fas fa-cloud-rain"></i> Rainfall</label>
             <div class="input-unit-wrapper">
-              <input type="number" step="any" id="rainfall" placeholder="Detecting...">
+              <input type="number" step="any" id="rainfall">
               <span class="unit-badge">mm</span>
             </div>
           </div>
@@ -151,7 +149,7 @@
           <div class="form-group">
             <label for="windSpeed"><i class="fas fa-wind"></i> Wind Speed</label>
             <div class="input-unit-wrapper">
-              <input type="number" step="any" id="windSpeed" placeholder="Detecting...">
+              <input type="number" step="any" id="windSpeed">
               <span class="unit-badge">m/s</span>
             </div>
           </div>
@@ -160,7 +158,6 @@
         <!-- ===== SECTION: Farmer Input (3 dropdowns only) ===== -->
         <div class="form-section-label">
           <i class="fas fa-user-farmer"></i> Farm Details
-          <span class="farmer-badge">You Select</span>
         </div>
 
         <div class="form-row">
@@ -221,14 +218,15 @@
         </button>
 
       </form>
+      <input type="hidden" id="isLogged" th:value="${session.userId != null}" />
     </div>
 
     <div class="prediction-result" id="recommendResult">
       <h2><i class="fas fa-chart-line"></i> Recommendation Result</h2>
       <div class="result-container">
         <i class="fas fa-leaf" style="font-size: 3rem; color: #4caf50; margin-bottom: 1rem;"></i>
-        <p>Enter soil parameters and click "Recommend Crop" to get powered suggestions.</p>
-        <small>Weather data will be automatically fetched from your location</small>
+        <p>Enter required details and click "Recommend Crop" to get suggestions.</p>
+<!--        <small>Weather data will be automatically fetched from your location</small>-->
       </div>
     </div>
   </main>
