@@ -14,7 +14,7 @@ import java.util.*;
 public class PredictionService {
 
     private CropPriceModel model;
-    private static final String CSV_FILE_PATH = "datasets/train_monthly.csv";
+    private static final String CSV_FILE_PATH = "datasets/MonthlyAveragePrice.csv";
 
     @PostConstruct
     public void init() {
