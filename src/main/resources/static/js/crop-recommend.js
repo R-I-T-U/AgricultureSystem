@@ -3,6 +3,21 @@ const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q="
 const forecastUrl = "https://api.openweathermap.org/data/2.5/forecast?units=metric&q=";
 
 document.addEventListener("DOMContentLoaded", () => {
+    const isLoggedIn = document.getElementById("isLogged").value === "true";
+
+    if (!isLoggedIn) {
+        Swal.fire({
+            icon: "warning",
+            title: "Hold on!",
+            text: "Please login to use crop recommendation.",
+            confirmButtonText: "Login Now",
+            confirmButtonColor: "#3085d6",
+            footer: '<a href="/login">Click here to login</a>',
+        });
+        // Do NOT fetch weather/soil data for a logged-out visitor.
+        return;
+    }
+
     getCurrentLocationWeather();
 });
 
@@ -31,7 +46,7 @@ async function loadWeatherData(location) {
 
     autoFillWeatherForm(current, forecast);
 
-    // ⭐ IMPORTANT: get lat/lon from weather
+    // IMPORTANT: get lat/lon from weather
     loadSoilData(current.coord.lat, current.coord.lon);
 }
 
@@ -49,7 +64,7 @@ async function loadWeatherByCoords(lat, lon) {
 
     autoFillWeatherForm(current, forecast);
 
-    // ⭐ SAME coords to soil API
+    // SAME coords to soil API
     loadSoilData(lat, lon);
 }
 
@@ -69,6 +84,21 @@ function autoFillWeatherForm(weather, forecast) {
 // ================= FORM SUBMIT — collect all fields =================
 document.getElementById("recommendForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    // Safety net: in case a logged-out user somehow still has the form
+    // (e.g. stale page state), keep this check here too.
+    const isLoggedIn = document.getElementById("isLogged").value === "true";
+    if (!isLoggedIn) {
+        Swal.fire({
+            icon: "warning",
+            title: "Hold on!",
+            text: "Please login to predict prices.",
+            confirmButtonText: "Login Now",
+            confirmButtonColor: "#3085d6",
+            footer: '<a href="/login">Click here to login</a>',
+        })
+        return
+    }
 
     const payload = {
         N:               parseFloat(document.getElementById("nitrogen").value),
@@ -135,13 +165,13 @@ document.getElementById("recommendForm").addEventListener("submit", async (e) =>
             </div>
         `;
 
-        showSuccessToast(`✅ ${result.recommendedCrop} recommended!`);
+        showSuccessToast(`${result.recommendedCrop} recommended!`);
     } catch (err) {
         console.error("Prediction request failed:", err);
         resultBox.innerHTML = `
             <h2><i class="fas fa-chart-line"></i> Recommendation Result</h2>
             <div class="result-container">
-                <p>⚠️ Could not get a recommendation right now. Please try again.</p>
+                <p>Could not get a recommendation right now. Please try again.</p>
             </div>
         `;
     } finally {
@@ -153,7 +183,7 @@ async function loadSoilData(lat, lon) {
     try {
         const res = await fetch(`/api/soil?lat=${lat}&lon=${lon}`);
         if (!res.ok) {
-            showSoilNotice("⚠️ Could not reach soil service. Please fill values manually.", "warning");
+            showSoilNotice("Could not reach soil service. Please fill values manually.", "warning");
             return;
         }
 
@@ -180,18 +210,18 @@ async function loadSoilData(lat, lon) {
 
         if (soil.needsManualLocation) {
             showSoilNotice(
-                "📍 No soil data found for this exact location (common in urban areas). " +
+                "No soil data found for this exact location (common in urban areas). " +
                 "Please fill soil values manually.",
                 "warning"
             );
         } else if (soil.source === "narc" || soil.source === "narc-cache") {
             const loc = soil.district ? ` (${soil.district}, ${soil.province})` : "";
-            showSoilNotice(`✅ Soil data loaded from NARC${loc}`, "success");
+            showSoilNotice(`Soil data loaded from NARC${loc}`, "success");
         }
 
     } catch (err) {
         console.error("Soil API error:", err);
-        showSoilNotice("⚠️ Soil data unavailable. Please enter values manually.", "warning");
+        showSoilNotice("Soil data unavailable. Please enter values manually.", "warning");
     }
 }
 

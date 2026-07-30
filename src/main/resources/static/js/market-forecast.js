@@ -5,21 +5,31 @@ document.addEventListener("DOMContentLoaded", () => {
     const predictBtn = document.getElementById("predictBtn")
     const Swal = window.Swal
 
+    const isLoggedIn = document.getElementById("isLoggedIn").value === "true"
+
+    if (!isLoggedIn) {
+        Swal.fire({
+            icon: "warning",
+            title: "Hold on!",
+            text: "Please login to predict prices.",
+            confirmButtonText: "Login Now",
+            confirmButtonColor: "#3085d6",
+            footer: '<a href="/login">Click here to login</a>',
+        })
+
+        // Disable the form so a logged-out visitor can't interact with it
+        // at all -- no point wiring up submit handling for someone who
+        // will just get bounced back to this same check.
+        if (predictBtn) predictBtn.disabled = true
+        Array.from(predictionForm.elements).forEach((el) => {
+            el.disabled = true
+        })
+
+        return
+    }
+
     predictionForm.addEventListener("submit", (e) => {
         e.preventDefault()
-
-        const isLoggedIn = document.getElementById("isLoggedIn").value === "true"
-        if (!isLoggedIn) {
-            Swal.fire({
-                icon: "warning",
-                title: "Hold on!",
-                text: "Please login to predict prices.",
-                confirmButtonText: "Login Now",
-                confirmButtonColor: "#3085d6",
-                footer: '<a href="/login">Click here to login</a>',
-            })
-            return
-        }
 
         loadingSpinner.style.display = "flex"
 
