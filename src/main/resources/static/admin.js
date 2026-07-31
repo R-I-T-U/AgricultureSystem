@@ -1,4 +1,3 @@
-// Wait for the DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', function() {
   // User Menu Dropdown Functionality
   const userMenuButton = document.getElementById('userMenuButton');
@@ -65,6 +64,126 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     });
   }
+
+
+  const guideForm = document.getElementById('addGuideForm');
+
+  if (!guideForm) {
+    console.log('addGuideForm not found');
+    return;
+  }
+
+  guideForm.addEventListener('submit', async function (event) {
+
+    // Prevent normal form submission
+    // This prevents the page from reloading
+    event.preventDefault();
+
+    const submitButton = guideForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    const originalButtonText = submitButton
+        ? submitButton.innerHTML
+        : '';
+
+    // Remove any previous error
+    const oldError = document.getElementById('guideFormError');
+
+    if (oldError) {
+      oldError.remove();
+    }
+
+    // Disable button while saving
+    if (submitButton) {
+      submitButton.disabled = true;
+
+      submitButton.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Saving...';
+    }
+
+    try {
+
+      // FormData collects ALL form fields,
+      // including the selected image
+      const formData = new FormData(guideForm);
+
+      const response = await fetch(guideForm.action, {
+        method: 'POST',
+        body: formData
+      });
+
+      /*
+       * Spring Boot may redirect to:
+       *
+       * /adminGuides
+       *
+       * OR
+       *
+       * /adminGuides?error=Something...
+       *
+       * fetch() follows that redirect automatically.
+       */
+
+      const finalUrl = new URL(
+          response.url,
+          window.location.origin
+      );
+
+      const errorMessage = finalUrl.searchParams.get('error');
+
+      // ==========================================
+      // ERROR
+      // ==========================================
+
+      if (errorMessage) {
+
+        console.error(
+            'Guide creation failed:',
+            errorMessage
+        );
+
+        showGuideFormError(errorMessage);
+
+        // IMPORTANT:
+        // Do NOT reload the page.
+        // Do NOT reset the form.
+        //
+        // Therefore all entered information
+        // stays exactly as it is.
+
+        return;
+      }
+
+      // ==========================================
+      // SUCCESS
+      // ==========================================
+
+      // If there is no error parameter,
+      // assume the guide was created successfully.
+
+      window.location.href = finalUrl.href;
+
+    } catch (error) {
+
+      console.error(
+          'Guide submission error:',
+          error
+      );
+
+      showGuideFormError(
+          'Unable to save the guide. Please check your information and try again.'
+      );
+
+    } finally {
+
+      // Re-enable button
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonText;
+      }
+    }
+  });
 });
 
 // User Management Functions
@@ -326,4 +445,81 @@ function showErrorNotification(message) {
   // Implement your notification system here
   console.error(message);
   alert(message); // Simple fallback
+}
+
+
+// ==========================================
+// SHOW GUIDE FORM ERROR
+// ==========================================
+
+function showGuideFormError(message) {
+
+  // Remove existing error
+  const existingError =
+      document.getElementById('guideFormError');
+
+  if (existingError) {
+    existingError.remove();
+  }
+
+  const errorBox = document.createElement('div');
+
+  errorBox.id = 'guideFormError';
+
+  errorBox.className = 'guide-form-error';
+
+  errorBox.innerHTML = `
+        <div class="guide-form-error-icon">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+
+        <div class="guide-form-error-content">
+            <strong>Unable to save guide</strong>
+
+            <span>${escapeGuideError(message)}</span>
+        </div>
+
+        <button type="button"
+                class="guide-form-error-close"
+                aria-label="Close error">
+            <i class="fas fa-times"></i>
+        </button>
+    `;
+
+  // Try to place the error at the top of the guide form
+  const form = document.getElementById('addGuideForm');
+
+  if (form) {
+    form.prepend(errorBox);
+  }
+
+  // Close button
+  const closeButton =
+      errorBox.querySelector('.guide-form-error-close');
+
+  if (closeButton) {
+    closeButton.addEventListener('click', function () {
+      errorBox.remove();
+    });
+  }
+
+  // Scroll to top of form
+  if (form) {
+    form.scrollTop = 0;
+  }
+}
+
+
+// ==========================================
+// ESCAPE ERROR MESSAGE
+// Prevent raw HTML from being inserted
+// ==========================================
+
+function escapeGuideError(message) {
+
+  const div = document.createElement('div');
+
+  div.textContent = message;
+
+  return div.innerHTML;
 }

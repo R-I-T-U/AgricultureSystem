@@ -24,6 +24,9 @@ public class FarmGuideController {
     public String createFarmGuide(@ModelAttribute("farmGuide") FarmGuideDTO farmGuideDTO, HttpSession session) {
         try{
             Integer userId = (Integer) session.getAttribute("userId");
+            if (userId == null) {
+                return "redirect:/adminLogin";
+            }
 
             farmGuideService.addFarmGuide(farmGuideDTO, userId);
             return "redirect:/adminGuides";
@@ -54,6 +57,9 @@ public class FarmGuideController {
     public String updateFarmGuideById(@PathVariable int id, @ModelAttribute("guide") FarmGuideDTO farmGuideDTO, HttpSession session) {
         try{
             Integer userId = (Integer) session.getAttribute("userId");
+            if (userId == null) {
+                return "redirect:/adminLogin";
+            }
             farmGuideService.updateFarmGuide(farmGuideDTO, id, userId);
             return "redirect:/adminGuides";
         }catch (Exception e){

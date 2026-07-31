@@ -1,5 +1,6 @@
 package org.agro.agriculturesystem.decision;
 
+import java.io.Serializable;
 import java.util.*;
 
 /**
@@ -19,10 +20,13 @@ import java.util.*;
  *
  * Final prediction = trend(commodity, futureTime) + tree.predict(seasonalFeatures)
  */
-public class TrendCalculator {
+public class TrendCalculator implements Serializable {
+    private static final long serialVersionUID = 1L;
+    // ... rest unchanged
 
     /** slope = price change per year, intercept = price at fractionalYear == 0 */
-    public static class Trend {
+    public static class Trend implements Serializable {
+        private static final long serialVersionUID = 1L;
         public final double slope;
         public final double intercept;
 

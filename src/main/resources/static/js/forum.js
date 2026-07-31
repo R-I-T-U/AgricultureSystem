@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const searchResults = document.getElementById('searchResults');
     const resultsContainer = document.getElementById('resultsContainer');
     const noResults = document.getElementById('noResults');
-    const originalTopics = document.querySelector('.forum-topics');
+    const originalTopics = document.getElementById('forumTopics');
 
 // Get all topics data from the page
     function getAllTopics() {
@@ -151,14 +151,127 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-// Clear search when clicking on category tabs
-    document.querySelectorAll('.category-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-            if (searchInput) searchInput.value = '';
-            if (searchResults) searchResults.style.display = 'none';
-            if (originalTopics) originalTopics.style.display = 'block';
+// Category filtering
+    // ==========================================
+// CATEGORY FILTERING
+// ==========================================
+
+    const categoryTabs = document.querySelectorAll('.category-tab');
+    const forumTopics = document.getElementById('forumTopics');
+    const noCategoryResults = document.getElementById('noCategoryResults');
+
+    if (categoryTabs.length > 0 && forumTopics) {
+
+        categoryTabs.forEach(tab => {
+
+            tab.addEventListener('click', function () {
+
+                const selectedCategory = this.dataset.category;
+
+                console.log("=================================");
+                console.log("Selected category:", selectedCategory);
+
+                // ------------------------------------------
+                // Set active tab
+                // ------------------------------------------
+
+                categoryTabs.forEach(t => {
+                    t.classList.remove('active');
+                });
+
+                this.classList.add('active');
+
+
+                // ------------------------------------------
+                // Clear search
+                // ------------------------------------------
+
+                if (searchInput) {
+                    searchInput.value = '';
+                }
+
+                if (searchResults) {
+                    searchResults.style.display = 'none';
+                }
+
+
+                // ------------------------------------------
+                // Get CURRENT topic cards
+                // ------------------------------------------
+
+                const topicCards =
+                    forumTopics.querySelectorAll('.topic-card');
+
+                console.log("Total topic cards:", topicCards.length);
+
+
+                let visibleTopics = 0;
+
+
+                // ------------------------------------------
+                // Filter topics
+                // ------------------------------------------
+
+                topicCards.forEach(card => {
+
+                    const topicCategory = card.dataset.category;
+
+                    console.log(
+                        "Topic:",
+                        card.querySelector('h3')?.textContent,
+                        "| Category:",
+                        topicCategory,
+                        "| Selected:",
+                        selectedCategory
+                    );
+
+
+                    if (
+                        selectedCategory === 'all' ||
+                        topicCategory === selectedCategory
+                    ) {
+
+                        card.style.display = 'flex';
+
+                        visibleTopics++;
+
+                    } else {
+
+                        card.style.display = 'none';
+
+                    }
+
+                });
+
+
+                // ------------------------------------------
+                // Show / hide "No Forums Found"
+                // ------------------------------------------
+
+                if (noCategoryResults) {
+
+                    if (visibleTopics === 0) {
+
+                        noCategoryResults.style.display = 'block';
+
+                    } else {
+
+                        noCategoryResults.style.display = 'none';
+
+                    }
+
+                }
+
+
+                console.log("Visible topics:", visibleTopics);
+                console.log("=================================");
+
+            });
+
         });
-    });
+
+    }
+
 });
 
 function openModal() {

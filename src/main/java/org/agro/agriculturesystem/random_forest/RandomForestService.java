@@ -3,12 +3,7 @@ package org.agro.agriculturesystem.random_forest;
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Service;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -109,10 +104,19 @@ public class RandomForestService {
     private void evaluate(List<DataRecord> testSet) {
         int correct = 0;
 
-        for (DataRecord record : testSet) {
-            int predicted = forest.predict(record.getFeatures());
-            int actual = record.getLabel();
-            if (predicted == actual) correct++;
+        try (PrintWriter writer = new PrintWriter(new FileWriter("model_cache/rf_predictions.csv"))) {
+            writer.println("actual,predicted");
+
+            for (DataRecord record : testSet) {
+                int predicted = forest.predict(record.getFeatures());
+                int actual = record.getLabel();
+
+                writer.println(actual + "," + predicted);
+
+                if (predicted == actual) correct++;
+            }
+        } catch (IOException e) {
+            System.out.println("[RandomForest] Failed to write predictions CSV: " + e.getMessage());
         }
 
         this.testAccuracy = (correct / (double) testSet.size()) * 100.0;
