@@ -50,7 +50,7 @@
                 </div>
             </div>
 
-            <div class="forum-topics">
+            <div class="forum-topics" id="forumTopics">
                 <div class="topic-card" th:each="topic : ${topicsPage}"
                      th:attr="data-category=${#strings.replace(topic.category.name.toLowerCase(), ' ', '-')}">
                     <a th:href="@{'/forum/' + ${topic.slug}}">
@@ -80,6 +80,12 @@
                         </button>
                     </div>
                 </div>
+            </div>
+
+            <div id="noCategoryResults" class="no-category-results" style="display: none;">
+                <i class="fas fa-comments"></i>
+                <h3>No Forums Found</h3>
+                <p>There are no discussions in this category yet.</p>
             </div>
 
 

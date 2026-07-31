@@ -984,3 +984,29 @@
     font-size: 18px;
     color: #666;
 }
+
+.no-category-results {
+    text-align: center;
+    padding: 60px 20px;
+    margin: 20px 0 30px;
+    background: #f9fafb;
+    border: 1px solid var(--forum-border);
+    border-radius: 8px;
+}
+
+.no-category-results i {
+    font-size: 3rem;
+    color: var(--forum-primary);
+    margin-bottom: 15px;
+}
+
+.no-category-results h3 {
+    margin: 10px 0;
+    font-size: 1.5rem;
+    color: var(--text-color);
+}
+
+.no-category-results p {
+    color: var(--text-light);
+    margin: 0;
+}

@@ -4,20 +4,29 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.util.*;
 
 @Service
 public class PredictionService {
 
-    private CropPriceModel model;
+    private static final String MODEL_PATH = "model_cache/decision_tree.model";
     private static final String CSV_FILE_PATH = "datasets/MonthlyAveragePrice.csv";
+
+    private CropPriceModel model;
+    private double avgMape = -1;
 
     @PostConstruct
     public void init() {
+        File modelFile = new File(MODEL_PATH);
+
+        if (modelFile.exists()) {
+            if (loadFromDisk(modelFile)) {
+                return; // successfully loaded — skip training entirely
+            }
+            System.out.println("[DecisionTree] Cached model unusable — retraining from scratch");
+        }
+
         try {
             List<Map<String, Object>> historicalData = loadHistoricalDataFromCSV();
 
@@ -27,15 +36,43 @@ public class PredictionService {
 
             System.out.println("Training crop price model with " + historicalData.size() + " monthly data points");
             model = new CropPriceModel();
-            // Train on ALL available history for production use -- the
-            // chronological train/test split is only for offline evaluation
-            // (see CropPriceModel.main), not for the live deployed model.
             model.train(historicalData);
             System.out.println("Model ready. Known commodities: " + model.getKnownCommodities());
+
+            saveToDisk(modelFile);
+
         } catch (Exception e) {
             System.err.println("Error initializing PredictionService: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException("Failed to initialize PredictionService: " + e.getMessage(), e);
+        }
+    }
+
+    private boolean loadFromDisk(File modelFile) {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(modelFile))) {
+            CropPriceModelBundle bundle = (CropPriceModelBundle) ois.readObject();
+            this.model = bundle.getModel();
+            this.avgMape = bundle.getAvgMape();
+            System.out.println("[DecisionTree] Loaded cached model from " + MODEL_PATH + " — skipping training");
+            return true;
+        } catch (Exception e) {
+            System.out.println("[DecisionTree] Failed to load cached model: " + e.getMessage());
+            return false;
+        }
+    }
+
+    private void saveToDisk(File modelFile) {
+        try {
+            File parent = modelFile.getParentFile();
+            if (parent != null && !parent.exists()) {
+                parent.mkdirs();
+            }
+            try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(modelFile))) {
+                oos.writeObject(new CropPriceModelBundle(model, avgMape));
+            }
+            System.out.println("[DecisionTree] Saved trained model to " + modelFile.getPath() + " for future startups");
+        } catch (IOException e) {
+            System.out.println("[DecisionTree] Failed to save model to disk: " + e.getMessage());
         }
     }
 

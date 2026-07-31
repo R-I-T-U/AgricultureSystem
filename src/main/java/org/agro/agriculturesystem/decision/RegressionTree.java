@@ -1,5 +1,6 @@
 package org.agro.agriculturesystem.decision;
 
+import java.io.Serializable;
 import java.util.*;
 
 /**
@@ -23,7 +24,8 @@ import java.util.*;
  *     than on raw price, so it never has to "invent" a Year-based split
  *     to fake a trend it structurally cannot extrapolate.
  */
-public class RegressionTree {
+public class RegressionTree implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private final int maxDepth;
     private final int minSamplesSplit;

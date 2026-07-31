@@ -90,7 +90,13 @@ public class FarmGuideService {
             farmGuide.setKeywords(farmGuideDTO.getKeywords());
             farmGuide.setFeaturedPosition(1);
             farmGuide.setSourceUrl(farmGuideDTO.getSourceUrl());
-            farmGuide.setSourceName(farmGuideDTO.getSourceName());
+            String sourceName = farmGuideDTO.getSourceName();
+
+            if (sourceName == null || sourceName.trim().isEmpty()) {
+                sourceName = "Unknown";
+            }
+
+            farmGuide.setSourceName(sourceName);
 
             Boolean isFeatured = farmGuideDTO.getFeatured() != null ? farmGuideDTO.getFeatured() : false;
             farmGuide.setFeatured(isFeatured);
@@ -193,7 +199,13 @@ public class FarmGuideService {
         guide.setMetaDescription(dto.getMetaDescription());
         guide.setUpdatedAt(LocalDateTime.now());
         guide.setSourceUrl(dto.getSourceUrl());
-        guide.setSourceName(dto.getSourceName());
+        String sourceName = dto.getSourceName();
+
+        if (sourceName == null || sourceName.trim().isEmpty()) {
+            sourceName = "Unknown";
+        }
+
+        guide.setSourceName(sourceName);
 
         if (dto.getFeatured() != null) {
             guide.setFeatured(dto.getFeatured());
