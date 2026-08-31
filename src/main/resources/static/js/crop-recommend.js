@@ -144,26 +144,73 @@ document.getElementById("recommendForm").addEventListener("submit", async (e) =>
             .map(alt => `<li>${alt.crop} — ${alt.votePercentage.toFixed(1)}%</li>`)
             .join("");
 
+        // resultBox.innerHTML = `
+        //     <h2><i class="fas fa-chart-line"></i> Recommendation Result</h2>
+        //     <div class="result-container">
+        //         <i class="fas fa-leaf" style="font-size: 3rem; color: #4caf50; margin-bottom: 1rem;"></i>
+        //         <p><strong>${result.recommendedCrop}</strong> is the recommended crop for these conditions.</p>
+        //
+        //         <p style="font-size: 0.9rem; color: #555;">
+        //             Confidence: <strong>${result.confidence.toFixed(1)}%</strong>
+        //             of trees agreed &nbsp;|&nbsp;
+        //             Model test accuracy: <strong>${result.modelAccuracy.toFixed(1)}%</strong>
+        //         </p>
+        //         ${alternativesHtml ? `
+        //             <div style="text-align:left; display:inline-block; margin-top:8px;">
+        //                 <small>Top candidates by vote share:</small>
+        //                 <ul style="margin:4px 0 0 18px; padding:0; font-size:0.85rem;">
+        //                     ${alternativesHtml}
+        //                 </ul>
+        //             </div>
+        //         ` : ""}
+        //     </div>
+        // `;
+
+
         resultBox.innerHTML = `
-            <h2><i class="fas fa-chart-line"></i> Recommendation Result</h2>
-            <div class="result-container">
-                <i class="fas fa-leaf" style="font-size: 3rem; color: #4caf50; margin-bottom: 1rem;"></i>
-                <p><strong>${result.recommendedCrop}</strong> is the recommended crop for these conditions.</p>
-                <p style="font-size: 0.9rem; color: #555;">
-                    Confidence: <strong>${result.confidence.toFixed(1)}%</strong>
-                    of trees agreed &nbsp;|&nbsp;
-                    Model test accuracy: <strong>${result.modelAccuracy.toFixed(1)}%</strong>
-                </p>
-                ${alternativesHtml ? `
-                    <div style="text-align:left; display:inline-block; margin-top:8px;">
-                        <small>Top candidates by vote share:</small>
-                        <ul style="margin:4px 0 0 18px; padding:0; font-size:0.85rem;">
-                            ${alternativesHtml}
-                        </ul>
-                    </div>
-                ` : ""}
+    <h2><i class="fas fa-chart-line"></i> Recommendation Result</h2>
+
+    <div class="result-container">
+
+        <i class="fas fa-seedling"
+           style="font-size: 3rem; color: #4caf50; margin-bottom: 1rem;">
+        </i>
+
+        <h3>${result.recommendedCrop}</h3>
+
+        <p>
+            <strong>${result.recommendedCrop}</strong>
+            is the recommended crop for your farm conditions.
+        </p>
+
+        ${alternativesHtml ? `
+            <div style="text-align:left; display:inline-block; margin-top:10px;">
+                <strong> Top 3 Suitable options:</strong>
+                <ul style="margin:6px 0 0 20px;">
+                    ${alternativesHtml}
+                </ul>
             </div>
-        `;
+        ` : ""}
+
+        <div class="prediction-note" style="
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f5f9f5;
+            text-align: left;
+        ">
+            <strong> Note:</strong>
+            <p style="margin: 6px 0 0; text-align: justify;">
+                This recommendation is based on your soil, weather,
+                season and farm details. It is a computer-based
+                suggestion to help you choose a suitable crop.
+                Please also consider local farming knowledge,
+                water availability and market conditions before planting.
+            </p>
+        </div>
+
+    </div>
+`;
 
         showSuccessToast(`${result.recommendedCrop} recommended!`);
     } catch (err) {
