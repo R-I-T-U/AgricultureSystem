@@ -132,20 +132,49 @@ document.addEventListener("DOMContentLoaded", () => {
         const badgeColor = confidenceColor(data.confidenceLabel)
 
         resultContainer.innerHTML = `
-            <h3>${formatDisplayName(crop)} Price Prediction</h3>
-            <div class="predicted-price">Rs ${avg.toFixed(2)}/kg</div>
-            <div class="price-range">Range: Rs ${min.toFixed(2)} - Rs ${max.toFixed(2)}</div>
-            <div class="confidence-badge" style="color:${badgeColor}; border: 1px solid ${badgeColor};
-                 display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.85em; margin-top: 6px;">
-                Confidence: ${data.confidenceLabel || "Unknown"} (${Math.round(data.confidenceScore || 0)}%)
-            </div>
-            <p class="prediction-note">
-                ${data.message || "Based on historical seasonal trends for this commodity."}<br>
-                <small>Actual prices may vary based on market conditions. Further-out predictions carry lower confidence.</small>
-            </p>
-            <div class="prediction-meta">
-                <small>Prediction generated on ${new Date().toLocaleDateString()}</small>
-            </div>
-        `
+    <h3>${formatDisplayName(crop)} Price Prediction</h3>
+
+    <div class="predicted-price">
+        Rs ${avg.toFixed(2)}/kg
+    </div>
+
+    <div class="price-range">
+        Likely price range:
+        Rs ${min.toFixed(2)} - Rs ${max.toFixed(2)}/kg
+    </div>
+
+    <div class="prediction-note" style="
+        margin-top: 18px;
+        padding: 14px;
+        border-radius: 8px;
+        background: #f5f9f5;
+        text-align: left;
+    ">
+
+        <strong> What does this mean?</strong>
+
+        <p style="margin: 8px 0;">
+            The system expects the price to be around
+            <strong>Rs ${avg.toFixed(2)} per kg</strong>.
+            Based on past price patterns, the actual price
+            may fall within the range shown above.
+        </p>
+
+        <p style="margin: 8px 0 0; text-align: justify;">
+            <strong> Note:</strong>
+            Actual market prices may change due to supply,
+            demand, season and other market conditions.
+            Predictions for a more distant future may be
+            less reliable.
+        </p>
+
+    </div>
+
+    <div class="prediction-meta">
+        <small>
+            Prediction generated on ${new Date().toLocaleDateString()}
+        </small>
+    </div>
+`
     }
 })
