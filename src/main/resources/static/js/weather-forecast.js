@@ -70,7 +70,7 @@ function getCurrentLocationWeather() {
         // Geolocation not supported, fallback to default location
         loadWeatherData("Kathmandu, NP");
     }
-}  // <-- Remove the "});" that was here and just keep this closing brace
+}
 
 // Load weather data by city name
 async function loadWeatherData(location) {

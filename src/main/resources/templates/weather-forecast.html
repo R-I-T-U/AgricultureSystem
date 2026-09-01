@@ -1,48 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weather Forecasting - KrishiTech</title>
-  <link rel="stylesheet" th:href="@{/css/styles.css}">
-  <link rel="stylesheet" th:href="@{/css/weather-forecast.css}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecasting - KrishiTech</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/weather-forecast.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
 <div th:replace="~{fragments/navbar :: navbar('weather')}"></div>
 
 <section class="weather-hero">
-      <div class="weather-hero-content">
-          <h1>Agricultural Weather Forecasting</h1>
-          <p>Make informed farming decisions with accurate, farm-specific weather data</p>
-          <div class="location-search">
-              <input type="text" id="locationSearch" placeholder="Enter your farm location">
-              <button id="searchButton"><i class="fas fa-search"></i></button>
-              <button id="useCurrentLocation"><i class="fas fa-map-marker-alt"></i></button>
-          </div>
-      </div>
-  </section>
+    <div class="weather-hero-content">
+        <h1>Agricultural Weather Forecasting</h1>
+        <p>Make informed farming decisions with accurate, farm-specific weather data</p>
+        <div class="location-search">
+            <input type="text" id="locationSearch" placeholder="Enter your farm location">
+            <button id="searchButton"><i class="fas fa-search"></i></button>
+            <button id="useCurrentLocation"><i class="fas fa-map-marker-alt"></i></button>
+        </div>
+    </div>
+</section>
 
-  <section class="current-weather-section">
-      <div class="container">
-          <div class="current-weather-card" id="currentWeatherCard">
-              <!-- Current weather will be populated by JavaScript -->
-              <div class="weather-loading">
-                  <i class="fas fa-spinner fa-pulse"></i>
-                  <p>Loading weather data...</p>
-              </div>
-          </div>
-      </div>
-  </section>
+<section class="current-weather-section">
+    <div class="container">
+        <div class="current-weather-card" id="currentWeatherCard">
+            <!-- Current weather will be populated by JavaScript -->
+            <div class="weather-loading">
+                <i class="fas fa-spinner fa-pulse"></i>
+                <p>Loading weather data...</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-  <section class="forecast-section">
-      <div class="container">
-          <h2>5-Day Forecast</h2>
-          <div class="forecast-container" id="forecastContainer">
-              <!-- Forecast will be populated by JavaScript -->
-          </div>
-      </div>
-  </section>
+<section class="forecast-section">
+    <div class="container">
+        <h2>5-Day Forecast</h2>
+        <div class="forecast-container" id="forecastContainer">
+            <!-- Forecast will be populated by JavaScript -->
+        </div>
+    </div>
+</section>
 
 
 
@@ -143,40 +143,40 @@
 <!--      </div>-->
 <!--  </section>-->
 
-  <div class="crop-temperature-container">
-      <h2>Crop Temperature Danger Zone Indicator</h2>
+<div class="crop-temperature-container">
+    <h2>Crop Temperature Danger Zone Indicator</h2>
 
-      <select id="cropSelect" class="crop-selector">
-          <option value="">Select a crop</option>
-          <option value="Carrot(Local)">Carrot (Local)</option>
-          <option value="Chilli Dry">Chilli Dry</option>
-          <option value="Ginger">Ginger</option>
-          <option value="Cauli Local">Cauliflower (Local)</option>
-      </select>
+    <select id="cropSelect" class="crop-selector">
+        <option value="">Select a crop</option>
+        <option value="Carrot(Local)">Carrot (Local)</option>
+        <option value="Chilli Dry">Chilli Dry</option>
+        <option value="Ginger">Ginger</option>
+        <option value="Cauli Local">Cauliflower (Local)</option>
+    </select>
 
-      <div class="temperature-display" id="temperatureInfo">
-          <p>Please select a crop to view its temperature sensitivity information.</p>
-      </div>
+    <div class="temperature-display" id="temperatureInfo">
+        <p>Please select a crop to view its temperature sensitivity information.</p>
+    </div>
 
-      <div class="temperature-scale-container">
-          <div class="temperature-scale" id="temperatureScale">
-              <!-- Dynamic markers will be added here -->
-          </div>
-          <div class="temperature-markers">
-              <span>-10°C</span>
-              <span>0°C</span>
-              <span>10°C</span>
-              <span>20°C</span>
-              <span>30°C</span>
-              <span>40°C</span>
-              <span>50°C</span>
-          </div>
-      </div>
-  </div>
+    <div class="temperature-scale-container">
+        <div class="temperature-scale" id="temperatureScale">
+            <!-- Dynamic markers will be added here -->
+        </div>
+        <div class="temperature-markers">
+            <span>-10°C</span>
+            <span>0°C</span>
+            <span>10°C</span>
+            <span>20°C</span>
+            <span>30°C</span>
+            <span>40°C</span>
+            <span>50°C</span>
+        </div>
+    </div>
+</div>
 
 <div th:replace="~{fragments/footer :: footer}"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script th:src="@{/js/weather-forecast.js}"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:src="@{/js/weather-forecast.js}"></script>
 </body>
 </html>

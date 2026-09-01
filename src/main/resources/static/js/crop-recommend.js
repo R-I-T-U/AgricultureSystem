@@ -3,7 +3,7 @@ const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q="
 const forecastUrl = "https://api.openweathermap.org/data/2.5/forecast?units=metric&q=";
 
 document.addEventListener("DOMContentLoaded", () => {
-    const isLoggedIn = document.getElementById("isLogged").value === "true";
+    const isLoggedIn = document.getElementById("isLoggedIn").value === "true";
 
     if (!isLoggedIn) {
         Swal.fire({
@@ -16,6 +16,39 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         // Do NOT fetch weather/soil data for a logged-out visitor.
         return;
+    }
+
+    // Location search functionality
+    const locationSearch = document.getElementById("locationSearch");
+    const searchButton = document.getElementById("searchButton");
+    const useCurrentLocationButton = document.getElementById("useCurrentLocation");
+
+    if (searchButton && locationSearch) {
+        searchButton.addEventListener("click", () => {
+            const location = locationSearch.value.trim();
+            if (location) {
+                loadWeatherData(location);
+            } else {
+                alert("Please enter a location");
+            }
+        });
+
+        locationSearch.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                const location = locationSearch.value.trim();
+                if (location) {
+                    loadWeatherData(location);
+                } else {
+                    alert("Please enter a location");
+                }
+            }
+        });
+    }
+
+    if (useCurrentLocationButton) {
+        useCurrentLocationButton.addEventListener("click", () => {
+            getCurrentLocationWeather();
+        });
     }
 
     getCurrentLocationWeather();
@@ -87,7 +120,7 @@ document.getElementById("recommendForm").addEventListener("submit", async (e) =>
 
     // Safety net: in case a logged-out user somehow still has the form
     // (e.g. stale page state), keep this check here too.
-    const isLoggedIn = document.getElementById("isLogged").value === "true";
+    const isLoggedIn = document.getElementById("isLoggedIn").value === "true";
     if (!isLoggedIn) {
         Swal.fire({
             icon: "warning",
@@ -143,29 +176,6 @@ document.getElementById("recommendForm").addEventListener("submit", async (e) =>
         const alternativesHtml = (result.alternatives || [])
             .map(alt => `<li>${alt.crop} — ${alt.votePercentage.toFixed(1)}%</li>`)
             .join("");
-
-        // resultBox.innerHTML = `
-        //     <h2><i class="fas fa-chart-line"></i> Recommendation Result</h2>
-        //     <div class="result-container">
-        //         <i class="fas fa-leaf" style="font-size: 3rem; color: #4caf50; margin-bottom: 1rem;"></i>
-        //         <p><strong>${result.recommendedCrop}</strong> is the recommended crop for these conditions.</p>
-        //
-        //         <p style="font-size: 0.9rem; color: #555;">
-        //             Confidence: <strong>${result.confidence.toFixed(1)}%</strong>
-        //             of trees agreed &nbsp;|&nbsp;
-        //             Model test accuracy: <strong>${result.modelAccuracy.toFixed(1)}%</strong>
-        //         </p>
-        //         ${alternativesHtml ? `
-        //             <div style="text-align:left; display:inline-block; margin-top:8px;">
-        //                 <small>Top candidates by vote share:</small>
-        //                 <ul style="margin:4px 0 0 18px; padding:0; font-size:0.85rem;">
-        //                     ${alternativesHtml}
-        //                 </ul>
-        //             </div>
-        //         ` : ""}
-        //     </div>
-        // `;
-
 
         resultBox.innerHTML = `
     <h2><i class="fas fa-chart-line"></i> Recommendation Result</h2>

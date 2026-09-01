@@ -24,6 +24,32 @@
     padding: 0 20px;
 }
 
+.btn-predict {
+    position: relative;
+}
+.btn-check {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%) scale(0.5);
+    opacity: 0;
+    color: #ffffff;
+    background: #4caf50;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+.btn-check.show {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
 /* Hero Section */
 .crop-hero {
     background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
@@ -488,7 +514,6 @@ input[type="range"] {
     gap: 16px;
 }
 
-/* Style selects to match inputs */
 select {
     width: 100%;
     padding: 10px 12px;
@@ -508,4 +533,90 @@ select:focus {
     outline: none;
     border-color: #4caf50;
     box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+}
+
+/* Location Search */
+
+.location-search {
+    display: flex;
+    align-items: center;
+    max-width: 650px;
+    margin: 0 auto;
+    gap: 0; /* Attach all elements together */
+}
+
+/* Input */
+.location-search input {
+    flex: 1;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #d5d5d5;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    outline: none;
+    font-size: 15px;
+    background: #fff;
+    transition: 0.2s ease;
+    box-sizing: border-box;
+}
+
+.location-search input:focus {
+    border-color: #1e88e5;
+    box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.12);
+}
+
+.location-search input::placeholder {
+    color: #999;
+}
+
+/* Buttons */
+.location-search button {
+    height: 48px;
+    width: 50px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s ease;
+}
+
+/* Search Button */
+#searchButton {
+    background: #1e88e5;
+    color: white;
+}
+
+/* Current Location Button */
+#useCurrentLocation {
+    background: #ff9800;
+    color: white;
+    border-radius: 0 8px 8px 0;
+}
+
+/* Hover */
+#searchButton:hover {
+    background: #1565c0;
+}
+
+#useCurrentLocation:hover {
+    background: #f57c00;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .location-search {
+        width: 100%;
+    }
+
+    .location-search input {
+        min-width: 0;
+    }
+
+    .location-search button {
+        width: 45px;
+    }
 }
