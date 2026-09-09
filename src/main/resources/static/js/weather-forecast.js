@@ -47,9 +47,21 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Optional crop dropdown — advisory works with or without it
+    const cropAlertSelect = document.getElementById("cropAlertSelect");
+    if (cropAlertSelect) {
+        cropAlertSelect.addEventListener("change", () => {
+            renderAdvisory();
+        });
+    }
+
     // Load current location weather by default
     getCurrentLocationWeather();
 });
+
+// Holds the most recently parsed 5-day forecast so the advisory panel
+// can react to crop selection without re-fetching data.
+let latestForecastDays = [];
 
 // Function to get weather for current location
 function getCurrentLocationWeather() {
@@ -62,12 +74,10 @@ function getCurrentLocationWeather() {
             },
             (error) => {
                 console.error("Error getting location:", error);
-                // Fallback to default location if geolocation fails
                 loadWeatherData("Kathmandu, NP");
             }
         );
     } else {
-        // Geolocation not supported, fallback to default location
         loadWeatherData("Kathmandu, NP");
     }
 }
@@ -75,10 +85,8 @@ function getCurrentLocationWeather() {
 // Load weather data by city name
 async function loadWeatherData(location) {
     try {
-        // Show loading state
         showLoadingState(location);
 
-        // Fetch current weather
         const currentResponse = await fetch(`${apiUrl}${location}&appid=${apiKey}`);
         const currentData = await currentResponse.json();
 
@@ -86,14 +94,12 @@ async function loadWeatherData(location) {
             throw new Error(currentData.message || "Location not found");
         }
 
-        // Fetch forecast
         const forecastResponse = await fetch(`${forecastUrl}${location}&appid=${apiKey}`);
         const forecastData = await forecastResponse.json();
 
-        // Update UI with weather data
         updateCurrentWeatherUI(location, currentData);
         updateForecastUI(forecastData);
-        loadAlerts(); // You can modify this to show real alerts if available
+        renderAdvisory();
 
     } catch (error) {
         showErrorState(error.message);
@@ -104,24 +110,19 @@ async function loadWeatherData(location) {
 // Load weather data by coordinates
 async function loadWeatherByCoords(lat, lon) {
     try {
-        // Show loading state
         showLoadingState("your location");
 
-        // Fetch current weather by coordinates
         const currentResponse = await fetch(`https://api.openweathermap.org/data/2.5/weather?units=metric&lat=${lat}&lon=${lon}&appid=${apiKey}`);
         const currentData = await currentResponse.json();
 
-        // Get location name from reverse geocoding
         const locationName = await reverseGeocode(lat, lon);
 
-        // Fetch forecast
         const forecastResponse = await fetch(`https://api.openweathermap.org/data/2.5/forecast?units=metric&lat=${lat}&lon=${lon}&appid=${apiKey}`);
         const forecastData = await forecastResponse.json();
 
-        // Update UI
         updateCurrentWeatherUI(locationName || "Your Location", currentData);
         updateForecastUI(forecastData);
-        loadAlerts();
+        renderAdvisory();
 
     } catch (error) {
         showErrorState(error.message);
@@ -181,21 +182,19 @@ function updateCurrentWeatherUI(location, data) {
         description: data.weather[0].description,
         icon: getWeatherIcon(data.weather[0].main),
         humidity: data.main.humidity,
-        windSpeed: Math.round(data.wind.speed * 3.6), // Convert m/s to km/h
+        windSpeed: Math.round(data.wind.speed * 3.6),
         windDirection: getWindDirection(data.wind.deg),
         pressure: data.main.pressure,
-        visibility: (data.visibility / 1000).toFixed(1), // Convert meters to km
+        visibility: (data.visibility / 1000).toFixed(1),
         lastUpdate: new Date()
     };
 
-    // Format last update time
     const formattedTime = weather.lastUpdate.toLocaleTimeString("en-US", {
         hour: "numeric",
         minute: "numeric",
         hour12: true
     });
 
-    // Set current weather HTML
     currentWeatherCard.innerHTML = `
     <div class="current-weather-main">
       <div class="current-weather-icon">
@@ -249,7 +248,6 @@ function updateForecastUI(forecastData) {
     const forecastContainer = document.getElementById("forecastContainer");
     if (!forecastContainer) return;
 
-    // Process forecast data - group by day
     const dailyForecasts = {};
     forecastData.list.forEach(item => {
         const date = new Date(item.dt * 1000);
@@ -261,21 +259,42 @@ function updateForecastUI(forecastData) {
                 temps: [],
                 weather: item.weather[0],
                 humidity: item.main.humidity,
-                windSpeed: item.wind.speed * 3.6, // Convert to km/h
-                precipitation: item.pop ? Math.round(item.pop * 100) : 0 // Probability of precipitation
+                humiditySamples: [],
+                windSpeed: item.wind.speed * 3.6,
+                maxWindSpeed: item.wind.speed * 3.6,
+                precipitation: item.pop ? Math.round(item.pop * 100) : 0,
+                rainAmount: 0
             };
         }
 
-        dailyForecasts[dateStr].temps.push(item.main.temp);
+        const bucket = dailyForecasts[dateStr];
+        bucket.temps.push(item.main.temp);
+        bucket.humiditySamples.push(item.main.humidity);
+
+        const windKmh = item.wind.speed * 3.6;
+        bucket.maxWindSpeed = Math.max(bucket.maxWindSpeed, windKmh);
+        bucket.rainAmount += (item.rain?.["3h"] || 0) + (item.snow?.["3h"] || 0);
+        const pop = item.pop ? Math.round(item.pop * 100) : 0;
+        bucket.precipitation = Math.max(bucket.precipitation, pop);
+
+        const priority = { Thunderstorm: 5, Snow: 4, Rain: 3, Drizzle: 2 };
+        const currentPriority = priority[bucket.weather.main] || 0;
+        const itemPriority = priority[item.weather[0].main] || 0;
+        if (itemPriority > currentPriority) {
+            bucket.weather = item.weather[0];
+        }
     });
 
-    // Get the next 5 days
-    const forecastDays = Object.values(dailyForecasts).slice(0, 5);
+    const forecastDays = Object.values(dailyForecasts).slice(0, 5).map(day => {
+        const avgHumidity = day.humiditySamples.length
+            ? Math.round(day.humiditySamples.reduce((a, b) => a + b, 0) / day.humiditySamples.length)
+            : day.humidity;
+        return { ...day, avgHumidity };
+    });
+    latestForecastDays = forecastDays;
 
-    // Clear container
     forecastContainer.innerHTML = "";
 
-    // Create forecast cards
     forecastDays.forEach((day, index) => {
         const highTemp = Math.round(Math.max(...day.temps));
         const lowTemp = Math.round(Math.min(...day.temps));
@@ -302,7 +321,7 @@ function updateForecastUI(forecastData) {
         </div>
         <div class="forecast-detail">
           <span>Humidity:</span>
-          <span>${day.humidity}%</span>
+          <span>${day.avgHumidity}%</span>
         </div>
         <div class="forecast-detail">
           <span>Wind:</span>
@@ -313,15 +332,7 @@ function updateForecastUI(forecastData) {
         forecastContainer.appendChild(forecastCard);
     });
 
-    // Prepare daily summary for impact analysis
-    const impactForecastData = forecastDays.map(day => ({
-        temp: { day: Math.round((Math.max(...day.temps) + Math.min(...day.temps)) / 2) },
-        humidity: day.humidity
-    }));
-
-    // Call the impact analysis function
-    // renderImpactAnalysis(impactForecastData);
-
+    renderAdvisory();
 }
 
 // Helper function to map OpenWeatherMap icons to Font Awesome icons
@@ -353,182 +364,254 @@ function getWindDirection(degrees) {
     return directions[index % 8];
 }
 
-// Load alerts (sample implementation)
-function loadAlerts() {
-    const alertsContainer = document.getElementById("alertsContainer");
-    if (!alertsContainer) return;
+/* ============================================================
+   SIMPLE WEATHER ADVISORY
+   One short card. Not a day-by-day breakdown — it scans the
+   whole 5-day window and prescribes what NOT to do this week,
+   worst risk first. Works with or without a crop selected.
+   ============================================================ */
 
-    // In a real app, you would fetch actual alerts from an API
-    alertsContainer.innerHTML = `
-    <div class="no-alerts">
-      <i class="fas fa-check-circle"></i>
-      <p>No active weather alerts for your area.</p>
-    </div>
-  `;
-}
+const DEFAULT_THRESHOLDS = {
+    frost: 2,
+    heat: 40,
+    heavyRain: 30,
+    wind: 50
+};
 
-const tabs = document.querySelectorAll(".impact-tab");
-tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-        // Remove active class from all tabs
-        tabs.forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
+const cropProfiles = {
 
-        const selectedCrop = tab.getAttribute("data-crop");
-        const impactCards = document.querySelectorAll(".impact-card");
+    rice: {
+        label: "Rice",
+        frost: 12,
+        heat: 38,
+        wind: 40,
+        rainHarvest: 20,
 
-        impactCards.forEach(card => {
-            const crops = card.getAttribute("data-crops").split(",");
-            if (selectedCrop === "all" || crops.includes(selectedCrop)) {
-                card.style.display = "flex";
-            } else {
-                card.style.display = "none";
-            }
-        });
-    });
-});
+        // Main rice harvest period in Nepal
+        harvestMonths: [10, 11],
 
-// function renderImpactAnalysis(forecastData) {
-//   const impactContainer = document.getElementById("impactContainer");
-//   impactContainer.innerHTML = "";
-//
-//   // Define thresholds for each crop
-//   const cropThresholds = {
-//     maize: { highTemp: 15, lowTemp: 10, highHumidity: 80 },
-//     wheat: { highTemp: 30, lowTemp: 5, highHumidity: 85 },
-//     potato: { highTemp: 28, lowTemp: 7, highHumidity: 90 },
-//     tomato: { highTemp: 32, lowTemp: 12, highHumidity: 75 },
-//     onion: { highTemp: 35, lowTemp: 10, highHumidity: 80 },
-//     all: { highTemp: 35, lowTemp: 5, highHumidity: 85 }
-//   };
-//
-//   // Get selected crop from active tab
-//   const activeTab = document.querySelector(".impact-tab.active");
-//   const selectedCrop = activeTab?.getAttribute("data-crop") || "all";
-//   const { highTemp, lowTemp, highHumidity } = cropThresholds[selectedCrop] || cropThresholds["all"];
-//
-//   let showImpact = false;
-//
-//   for (const day of forecastData) {
-//     const temp = day.temp?.day || 0;
-//     const humidity = day.humidity || 0;
-//
-//     if (temp > highTemp || temp < lowTemp || humidity > highHumidity) {
-//       showImpact = true;
-//       break;
-//     }
-//   }
-//
-//   if (showImpact) {
-//     // Show only cards related to selected crop
-//     document.querySelectorAll(".impact-card").forEach(card => {
-//       const crops = card.getAttribute("data-crops").split(",");
-//       if (selectedCrop === "all" || crops.includes(selectedCrop)) {
-//         card.style.display = "flex";
-//         impactContainer.appendChild(card);
-//       }
-//     });
-//   } else {
-//     const safeMessage = document.createElement("div");
-//     safeMessage.className = "impact-safe-message";
-//     safeMessage.innerHTML = `
-//       <div class="safe-icon"><i class="fas fa-check-circle"></i></div>
-//       <div class="safe-text">Weather is favorable for <strong>${selectedCrop === "all" ? "all crops" : selectedCrop}</strong>. No significant issues expected.</div>
-//     `;
-//     impactContainer.appendChild(safeMessage);
-//   }
-// }
+        diseaseNote: "rice blast and bacterial diseases"
+    },
 
-document.getElementById('cropSelect').addEventListener('change', function() {
-    const crop = this.value;
-    const tempInfo = document.getElementById('temperatureInfo');
-    const tempScale = document.getElementById('temperatureScale');
+    wheat: {
+        label: "Wheat",
+        frost: 2,
+        heat: 35,
+        wind: 45,
+        rainHarvest: 10,
 
-    // Clear previous markers
-    tempScale.innerHTML = '';
-    tempInfo.innerHTML = '';
+        // Wheat is generally harvested around March–April
+        harvestMonths: [3, 4],
 
-    if (!crop) {
-        tempInfo.innerHTML = '<p>Please select a crop to view its temperature sensitivity information.</p>';
+        diseaseNote: "rust and fungal diseases"
+    },
+
+    maize: {
+        label: "Maize",
+        frost: 5,
+        heat: 40,
+        wind: 45,
+        rainHarvest: 20,
+
+        // Allows for different maize production seasons
+        harvestMonths: [7, 8, 9, 10],
+
+        diseaseNote: "leaf blight and stalk rot"
+    },
+
+    tomato: {
+        label: "Tomato",
+        frost: 5,
+        heat: 35,
+        wind: 35,
+        rainHarvest: 15,
+
+        // Approximate harvest period; can vary by planting season
+        harvestMonths: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+
+        diseaseNote: "late blight, early blight and fungal diseases"
+    },
+
+    potato: {
+        label: "Potato",
+        frost: 3,
+        heat: 32,
+        wind: 40,
+        rainHarvest: 15,
+
+        // Multiple potato production seasons
+        harvestMonths: [2, 3, 4, 6, 7, 8],
+
+        diseaseNote: "late blight and tuber rot"
+    }
+};
+
+function renderAdvisory() {
+    const container = document.getElementById("advisoryContainer");
+    if (!container) return;
+
+    if (!latestForecastDays || latestForecastDays.length === 0) {
+        container.innerHTML = `
+      <div class="advisory-card severity-ok">
+        <i class="fas fa-spinner fa-pulse"></i>
+        <p>Analyzing the forecast...</p>
+      </div>
+    `;
         return;
     }
 
-    // Crop temperature data
-    const cropData = {
-        "Carrot(Local)": {
-            optimal: { min: 15, max: 20 },
-            danger: { cold: 5, heat: 30 },
-            info: "Carrots grow best in cool to moderate temperatures."
-        },
-        "Chilli Dry": {
-            optimal: { min: 20, max: 30 },
-            danger: { cold: 10, heat: 35 },
-            info: "Chilli plants thrive in warm conditions but are sensitive to frost."
-        },
-        "Ginger": {
-            optimal: { min: 22, max: 28 },
-            danger: { cold: 15, heat: 32 },
-            info: "Ginger requires warm, humid conditions and is very sensitive to cold."
-        },
-        "Cauli Local": {
-            optimal: { min: 15, max: 20 },
-            danger: { cold: 5, heat: 25 },
-            info: "Cauliflower prefers cool weather and is sensitive to extreme temperatures."
-        }
+    const cropSelect = document.getElementById("cropAlertSelect");
+    const cropKey = cropSelect ? cropSelect.value.toLowerCase() : "";
+    const cropProfile = cropProfiles[cropKey] || null;
+
+    const bullets = buildAdvisory(latestForecastDays, cropProfile);
+    renderAdvisoryCard(container, bullets, cropProfile);
+}
+
+// Scans the whole 5-day window (not day-by-day) and returns a short,
+// prioritized list of "don't" statements — worst risk first, capped at 4.
+function buildAdvisory(days, cropProfile) {
+    const t = {
+        frost: cropProfile ? cropProfile.frost : DEFAULT_THRESHOLDS.frost,
+        heat: cropProfile ? cropProfile.heat : DEFAULT_THRESHOLDS.heat,
+        wind: cropProfile ? cropProfile.wind : DEFAULT_THRESHOLDS.wind,
+        rain: cropProfile ? cropProfile.rainHarvest : DEFAULT_THRESHOLDS.heavyRain
     };
 
-    const data = cropData[crop];
+    const lows = days.map(d => Math.min(...d.temps));
+    const highs = days.map(d => Math.max(...d.temps));
+    const rain = days.map(d => Math.round(d.rainAmount || 0));
+    const wind = days.map(d => Math.round(d.maxWindSpeed || d.windSpeed || 0));
+    const humidity = days.map(d => d.avgHumidity || d.humidity || 0);
+    const pop = days.map(d => d.precipitation || 0);
+    const labelFor = (i) => i === 0 ? "tonight" : days[i].date.toLocaleDateString("en-US", { weekday: "long" });
 
-    // Calculate positions for the scale (scale goes from -10°C to 50°C)
-    const scaleMin = -10;
-    const scaleMax = 50;
-    const scaleWidth = scaleMax - scaleMin;
+    const bullets = [];
+    const cropWord = cropProfile ? `your ${cropProfile.label.toLowerCase()}` : "your crops";
 
-    const optimalStart = ((data.optimal.min - scaleMin) / scaleWidth) * 100;
-    const optimalWidth = ((data.optimal.max - data.optimal.min) / scaleWidth) * 100;
-
-    const coldDangerStart = 0;
-    const coldDangerWidth = ((data.danger.cold - scaleMin) / scaleWidth) * 100;
-
-    const heatDangerStart = ((data.danger.heat - scaleMin) / scaleWidth) * 100;
-    const heatDangerWidth = ((scaleMax - data.danger.heat) / scaleWidth) * 100;
-
-    // Create safe zone marker
-    const safeZone = document.createElement('div');
-    safeZone.className = 'safe-zone';
-    safeZone.style.left = optimalStart + '%';
-    safeZone.style.width = optimalWidth + '%';
-    tempScale.appendChild(safeZone);
-
-    // Create cold danger zone if applicable
-    if (data.danger.cold > scaleMin) {
-        const coldDanger = document.createElement('div');
-        coldDanger.className = 'danger-zone';
-        coldDanger.style.left = coldDangerStart + '%';
-        coldDanger.style.width = coldDangerWidth + '%';
-        tempScale.appendChild(coldDanger);
+    // 1. Frost
+    const frostIdx = lows.findIndex(v => v <= t.frost);
+    if (frostIdx !== -1) {
+        bullets.push({ severity: "high", icon: "fa-snowflake",
+            text: `Protect young plants from the cold. Temperatures may fall to around ${Math.round(lows[frostIdx])}°C ${labelFor(frostIdx)}.` });
     }
 
-    // Create heat danger zone if applicable
-    if (data.danger.heat < scaleMax) {
-        const heatDanger = document.createElement('div');
-        heatDanger.className = 'danger-zone';
-        heatDanger.style.left = heatDangerStart + '%';
-        heatDanger.style.width = heatDangerWidth + '%';
-        tempScale.appendChild(heatDanger);
+    // 2. Thunderstorm
+    const stormIdx = days.findIndex(d => d.weather?.main === "Thunderstorm");
+    if (stormIdx !== -1) {
+        bullets.push({ severity: "high", icon: "fa-bolt",
+            text: `Avoid working in open fields around ${labelFor(stormIdx)}. Thunderstorms may bring lightning and strong winds.` });
     }
 
-    // Create info display
-    const infoHTML = `
-                <h3>${crop}</h3>
-                <div class="crop-info">
-                    <p>${data.info}</p>
-                    <p class="optimal-info">Optimal Temperature Range: ${data.optimal.min}°C to ${data.optimal.max}°C</p>
-                    <p class="danger-info">Danger Zone: Below ${data.danger.cold}°C or Above ${data.danger.heat}°C</p>
-                </div>
-                <p>The colored bar above shows the temperature range from -10°C to 50°C. 
-                The green dashed area indicates optimal temperatures, while red areas show dangerous temperatures.</p>
-            `;
+// 3. Heavy rain near harvest season
+const currentMonth = new Date().getMonth() + 1;
 
-    tempInfo.innerHTML = infoHTML;
-});
+// A crop with an empty harvestMonths array has no fixed harvest season.
+// This is useful for vegetables because different vegetables have
+// different planting and harvesting periods.
+const isHarvestSeason =
+    !cropProfile ||
+    !cropProfile.harvestMonths ||
+    cropProfile.harvestMonths.length === 0 ||
+    cropProfile.harvestMonths.includes(currentMonth);
+
+const heavyIdx = rain.findIndex(v => v >= t.rain);
+
+if (heavyIdx !== -1 && stormIdx === -1 && isHarvestSeason) {
+
+    if (cropProfile) {
+        bullets.push({
+            severity: "high",
+            icon: "fa-cloud-showers-heavy",
+            text: `Heavy rain is expected during the ${cropProfile.label.toLowerCase()} harvest period. Consider completing harvest before the rain. Around ${rain[heavyIdx]}mm of rain may cause waterlogging and crop damage.`
+        });
+    } else {
+        bullets.push({
+            severity: "high",
+            icon: "fa-cloud-showers-heavy",
+            text: `If your crops are ready to harvest, consider harvesting before the heavy rain. Around ${rain[heavyIdx]}mm of rain may cause waterlogging.`
+        });
+    }
+}
+
+
+    // 4. Heat stress
+    const heatIdx = highs.findIndex(v => v >= t.heat);
+    if (heatIdx !== -1) {
+        bullets.push({ severity: "medium", icon: "fa-temperature-high",
+            text: `Check your crops for heat stress and provide enough water. Temperatures may reach around ${Math.round(highs[heatIdx])}°C ${labelFor(heatIdx)}.`});
+    }
+
+    // 5. Damaging wind — don't spray
+    const windIdx = wind.findIndex(v => v >= t.wind);
+    if (windIdx !== -1) {
+        bullets.push({ severity: "medium", icon: "fa-wind",
+            text: `Avoid spraying pesticides or fertilizer around ${labelFor(windIdx)}. Strong winds near ${wind[windIdx]} km/h can carry the spray away.` });
+    }
+
+    // 6. Disease-favorable stretch — 2+ consecutive humid + wet days
+    let streak = 0, diseaseStart = -1;
+    days.forEach((d, i) => {
+        const wet = humidity[i] >= 80 && (rain[i] > 0 || pop[i] >= 60);
+        if (wet) {
+            streak++;
+            if (streak === 2 && diseaseStart === -1) diseaseStart = i - 1;
+        } else {
+            streak = 0;
+        }
+    });
+
+    if (diseaseStart !== -1) {
+        const diseaseNote = cropProfile
+            ? cropProfile.diseaseNote
+            : "fungal disease";
+
+        bullets.push({
+            severity: "medium",
+            icon: "fa-disease",
+            text: `Keep the field well-drained and allow good airflow. Wet and humid weather can increase the chance of ${diseaseNote}.`
+        });
+    }
+
+    // 7. Dry stretch — don't delay irrigation
+    const dryDays = rain.filter((v, i) => v < 1 && pop[i] < 20).length;
+    if (dryDays >= 4) {
+        bullets.push({ severity: "low", icon: "fa-faucet",
+            text: `Plan irrigation carefully. Little or no rain is expected for the next ${dryDays} days.` });
+    }
+
+    const order = { high: 0, medium: 1, low: 2 };
+    bullets.sort((a, b) => order[a.severity] - order[b.severity]);
+    return bullets.slice(0, 4);
+}
+
+function renderAdvisoryCard(container, bullets, cropProfile) {
+    const heading = cropProfile ? `This Week's Advisory — ${cropProfile.label}` : "This Week's Advisory";
+
+    if (!bullets || bullets.length === 0) {
+        container.innerHTML = `
+      <div class="advisory-card severity-ok">
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <p class="advisory-title">${heading}</p>
+          <p class="advisory-line">No major weather risks this week, normal field work is fine.</p>
+        </div>
+      </div>
+    `;
+        return;
+    }
+
+    const items = bullets.map(b => `
+    <li class="severity-${b.severity}">
+      <i class="fas ${b.icon}"></i>
+      <span>${b.text}</span>
+    </li>
+  `).join("");
+
+    container.innerHTML = `
+    <div class="advisory-card">
+      <p class="advisory-title">${heading}</p>
+      <ul class="advisory-list">${items}</ul>
+    </div>
+  `;
+}
