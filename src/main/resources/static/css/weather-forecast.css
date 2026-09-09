@@ -1065,3 +1065,134 @@ h2 {
   color: #2ecc71;
   font-weight: bold;
 }
+/* ============================================================
+   Weather Advisory — one card, but with a real header:
+   title + risk badge, a one-line week snapshot, then bullets.
+   Add alongside weather-forecast.css (or merge in).
+   ============================================================ */
+
+.advisory-section {
+  padding: 24px 0;
+}
+
+.advisory-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.advisory-header-row h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.advisory-header-row h2 i {
+  color: #e53935;
+}
+
+.advisory-header-row select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.advisory-card {
+  padding: 18px 20px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.advisory-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.advisory-title {
+  font-weight: 700;
+  margin: 0;
+  color: #222;
+  font-size: 1.05rem;
+}
+
+.advisory-badge {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.advisory-badge.badge-low {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.advisory-badge.badge-moderate {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.advisory-badge.badge-high {
+  background: #fdecea;
+  color: #c62828;
+}
+
+.advisory-snapshot {
+  margin: 0 0 14px;
+  color: #777;
+  font-size: 0.88rem;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.advisory-line {
+  margin: 0;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.advisory-line i {
+  color: #4caf50;
+}
+
+.advisory-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.advisory-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.45;
+}
+
+.advisory-list li i {
+  margin-top: 2px;
+  flex: 0 0 auto;
+  width: 18px;
+  text-align: center;
+}
+
+.advisory-list li.severity-high i { color: #e53935; }
+.advisory-list li.severity-medium i { color: #f0ad4e; }
+.advisory-list li.severity-low i { color: #2196f3; }
