@@ -1,6 +1,6 @@
 # KrishiTech - An Agricultural System
 
-A system where users can view farm guides, join discussions in forums, predict crop prices, and view real-time weather data with a 5-day forecast.
+A system where users can view farm guides, join discussions in forums, predict crop prices, get crop recommendation and view real-time weather data with a 5-day forecast.
 
 ---
 
@@ -8,6 +8,7 @@ A system where users can view farm guides, join discussions in forums, predict c
 - 📚 **Farm Guides** – Learn about various crops and best practices.
 - 💬 **Forum Discussions** – Connect with other farmers and enthusiasts.
 - 📈 **Price Prediction** – Predict commodity prices based on historical and weather data.
+- 🌱 Crop Recommendation – Recommend crop based on historical soil data and weather data of your location.
 - 🌦 **Weather Forecast** – Get real-time weather updates.
 
 ---
